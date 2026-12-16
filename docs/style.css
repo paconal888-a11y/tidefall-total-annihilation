@@ -1,0 +1,28 @@
+:root{color-scheme:dark;--sand:#efc472;--ink:#0d1418;--text:#f3f1e7;--quiet:#adbec5;--line:#30434b}
+*{box-sizing:border-box}html{scroll-padding-top:32px}body{margin:0;background:var(--ink);color:var(--text);font:17px/1.64 "Segoe UI",Arial,"Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+main,nav,footer{width:min(1240px,90vw);margin:0 auto}nav,footer,.bar,.buttons,.wordmark{display:flex;justify-content:space-between;align-items:center;gap:20px}
+nav{min-height:80px}.wordmark{letter-spacing:.24em;font-size:15px;font-weight:700;gap:12px}.wordmark svg{width:32px;color:var(--sand)}
+a{color:var(--sand);text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:white}a:focus-visible{outline:3px solid #fff;outline-offset:6px}
+nav a,footer a{font-size:14px;color:var(--text)}nav a{text-decoration:none}
+code{font-family:"Cascadia Mono",Consolas,monospace;color:white;word-break:break-all}
+.hero{position:relative;isolation:isolate;background:#152530;display:grid;min-height:clamp(510px,45vw,668px);align-items:center;border-bottom:1px solid var(--line);overflow:hidden}
+.hero img{position:absolute;inset:0 0 0 auto;width:81%;height:100%;object-fit:cover;z-index:-2}
+.hero:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0c171e 1%,#0c171efc 20%,#0c171ed9 33%,#0c171e50 56%,transparent 80%),linear-gradient(0deg,#0b141c99,transparent 35%);z-index:-1}
+.lead{width:53%;padding:6.5% 0 6.5% 5%}.kicker,.caption,.tag{font:600 12px/1.6 "Cascadia Mono",Consolas,monospace;letter-spacing:.12em;color:var(--sand);text-transform:uppercase}
+h1{font-size:clamp(66px,7.6vw,114px);letter-spacing:-.036em;line-height:1.02;margin:18px 0 14px;font-weight:750}
+.lead p{color:#e7edf1;font-size:clamp(17px,1.45vw,21px);max-width:415px;line-height:1.5;margin:0}
+.buttons{margin-top:32px;justify-content:flex-start;flex-wrap:wrap;gap:18px}.buttons a{font-size:15px;font-weight:640}
+.action{border:1px solid var(--sand);background:var(--sand);color:#141a1e;padding:14px 22px;text-decoration:none;display:inline-flex;gap:26px;align-items:center;justify-content:space-between;line-height:1.3}
+.action:hover{background:#ffdd9c;color:#141a1e}.action svg{width:16px;height:18px}
+.hero small{display:block;color:#cad0d6;font-size:13px;margin-top:20px}
+.caption{position:absolute;right:3%;bottom:3%;color:white;text-shadow:0 2px 6px #000;font-weight:500;letter-spacing:.055em}
+section{margin:76px 0 0;padding:34px 0 0;border-top:1px solid var(--line)}
+h2,h3,p,figure{margin:0}h2{font-size:clamp(25px,3vw,42px);font-weight:580;line-height:1.18;letter-spacing:-.035em;margin-top:6px}h3{font-size:22px;margin:15px 0 7px}
+p,li,footer{color:var(--quiet)}b,strong{color:var(--text);font-weight:600}.twin{display:grid;grid-template-columns:1fr 1.6fr;gap:7%}
+ol{margin:0;padding-left:22px}li{padding-left:10px;margin:0 0 16px}li::marker{color:var(--sand);font-family:Consolas,monospace}
+.notes{font-size:15px;color:var(--quiet);margin-top:16px}.mapgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:30px 0 22px}
+.mapgrid img{display:block;width:100%;aspect-ratio:1;transition:filter .2s}.mapgrid a:hover img{filter:brightness(1.18)}.mapgrid p,.bar{font-size:15px}.tag{font-size:11px;color:var(--quiet)}
+footer{margin-top:76px;padding:28px 0 44px;border-top:1px solid var(--line);font-size:13px}footer div{max-width:700px}footer a{white-space:nowrap}
+@media(max-width:940px){.lead{width:62%}.hero img{width:86%;object-position:40% 50%}.hero:before{background:linear-gradient(90deg,#0c171e 5%,#0c171eea 28%,#0c171e66 70%,transparent)}.mapgrid{gap:15px}}
+@media(max-width:740px){body{font-size:16px}main,nav,footer{width:90vw}nav{min-height:66px}nav .bar{gap:14px}.wordmark{letter-spacing:.16em;gap:8px;font-size:13px}.wordmark svg{width:23px}.hero{display:flex;flex-direction:column;align-items:stretch}.hero img{position:static;width:100%;height:auto;aspect-ratio:1.6}.hero:before{display:none}.lead{width:auto;padding:25px 6% 34px}.lead p{font-size:17px}h1{font-size:clamp(44px,14vw,82px);margin:12px 0}.caption{display:none}.buttons{margin-top:24px}.action{padding:14px 16px}section{margin-top:48px;padding-top:23px}.twin,.mapgrid{grid-template-columns:1fr;gap:24px}.mapgrid{margin-top:20px}.mapgrid h3{margin-top:10px}.mapgrid figure{max-width:480px}footer{display:block;margin-top:45px}footer a{display:inline-block;margin-top:15px}}
+@media(max-width:410px){nav .repo{display:none}.lead .kicker{font-size:10px}.buttons{gap:16px}.buttons .action{width:100%}}
