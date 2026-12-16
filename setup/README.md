@@ -1,4 +1,6 @@
-# Tidefall Setup · Public Preview 5
+# Tidefall Setup · Beta 1.1
+
+[Windows x64](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.1/Tidefall-Setup.exe) · [SHA-256](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.1/Setup-SHA256.txt) · [Source](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.1/Tidefall-Setup-source.zip) · [설치 시험 기록](qa-report.md)
 
 ## 한국어
 
@@ -8,7 +10,7 @@
 2. 설치가 끝나면 **폴더 열기**를 누르고 `Tidefall.exe`를 실행하세요. 이 도우미는 게임을 자동으로 실행하지 않습니다.
 3. 원작 TA와 TA Reborn 폴더가 맞는지 확인하세요. 경로를 직접 지정할 때는 `totala1.hpi`와 `totala2.hpi`가 있는 원작 폴더와, 설치 위치의 `TA Reborn` 폴더를 고르세요. **파일 검사**를 마친 뒤 **게임 시작**을 누르세요.
 
-기본 설치 위치는 `%LOCALAPPDATA%\Tidefall\Install\Preview5`입니다. 기존 폴더는 덮어쓰지 않습니다. 저장한 게임과 설정은 설치와 별개로 `%LOCALAPPDATA%\Tidefall\Preview5`에 남습니다. 설치 파일만 제거할 때는 새로 만든 설치 폴더를 확인하세요.
+기본 설치 위치는 `%LOCALAPPDATA%\Tidefall\Install\Beta11`입니다. 기존 폴더는 덮어쓰지 않습니다. 저장한 게임과 설정은 설치와 별개로 `%LOCALAPPDATA%\Tidefall\Beta11`에 남습니다. 베타 1의 저장과 리플레이는 이전 실행기로 여세요. 베타 1.1에서는 새 게임으로 시작하세요. 협동전 참가자도 모두 같은 버전이 필요합니다.
 
 도우미는 아래 두 ZIP에서 누락된 파일만 GitHub에서 내려받습니다. 이미 받은 파일은 공식 이름을 유지해 도우미와 같은 폴더에 두세요. 각 ZIP의 크기와 SHA-256이 맞아야 압축을 풉니다. 수동 설치 시 두 ZIP을 같은 새 폴더에 풀어 `Tidefall`과 `TA Reborn`이 나란히 놓이면 됩니다. `Tidefall\launch\Tidefall.exe`에서 시작하세요.
 
@@ -20,14 +22,14 @@ Install your own copy of Total Annihilation with expansion data first. This opti
 2. Select **Open folder** and run `Tidefall.exe`. Setup does not launch either game.
 3. Check the game paths. For TA, choose the folder with `totala1.hpi` and `totala2.hpi`. For Reborn, choose the newly installed `TA Reborn` folder. Select **Verify files**, then **Play**.
 
-The default folder is `%LOCALAPPDATA%\Tidefall\Install\Preview5`. Existing folders are never overwritten. Saves and settings remain in the separate `%LOCALAPPDATA%\Tidefall\Preview5` folder.
+The default folder is `%LOCALAPPDATA%\Tidefall\Install\Beta11`. Existing folders are never overwritten. Saves and settings remain in the separate `%LOCALAPPDATA%\Tidefall\Beta11` folder. Open Beta 1 saves and replays with the old launcher. Start a new game in Beta 1.1. All LAN players need the same build.
 
 Setup fetches only missing ZIPs from GitHub. To reuse downloads, keep their original names and place them next to the helper. It checks each file against its expected size and SHA-256 before extraction. To install manually, extract both into a new folder so that `Tidefall` and `TA Reborn` sit side by side. Open `Tidefall\launch\Tidefall.exe`.
 
 ## ZIP · SHA-256
 
-- [Tidefall-Preview-5-win64.zip](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.1.0-preview.5/Tidefall-Preview-5-win64.zip) · 100,434,556 bytes  
-  `adc8d31f429f7fa62674204c5b331512230d615ed2f7987d910786e93d3b3490`
+- [Tidefall-Beta-1.1-Windows-x64.zip](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.1/Tidefall-Beta-1.1-Windows-x64.zip) · 124,624,400 bytes
+  `4dbc2cde157c6e51e0c3fd7ad736e6d452034f17a8f8e8063fd91545b00cfb2c`
 - [TA-Reborn-1.1.4-windows-x64.zip](https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.4/TA-Reborn-1.1.4-windows-x64.zip) · 302,446,211 bytes  
   `e8139872c293f350af3db12f54fa2bd97b60490132706b9c64627b66ff936d76`
 

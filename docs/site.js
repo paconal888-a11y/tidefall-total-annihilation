@@ -122,7 +122,7 @@ share.addEventListener('click', async () => {
 });
 
 const archives = [
-  {name:'Tidefall Preview 5',bytes:100434556,sha:'adc8d31f429f7fa62674204c5b331512230d615ed2f7987d910786e93d3b3490'},
+  {name:'Tidefall Beta 1.1',bytes:124624400,sha:'4dbc2cde157c6e51e0c3fd7ad736e6d452034f17a8f8e8063fd91545b00cfb2c'},
   {name:'TA Reborn 1.1.4',bytes:302446211,sha:'e8139872c293f350af3db12f54fa2bd97b60490132706b9c64627b66ff936d76'}
 ];
 const file = $('#archive');

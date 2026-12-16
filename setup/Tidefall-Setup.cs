@@ -14,14 +14,15 @@ using System.Windows.Forms;
 using P = System.IO.Path;
 
 [assembly: AssemblyTitle("Tidefall Setup")]
-[assembly: AssemblyDescription("Tidefall Public Preview 5 and TA Reborn 1.1.4")]
+[assembly: AssemblyDescription("Tidefall Beta 1.1 and TA Reborn 1.1.4")]
 [assembly: AssemblyProduct("Tidefall")]
-[assembly: AssemblyVersion("0.1.0.5")]
+[assembly: AssemblyVersion("0.2.0.11")]
+[assembly: AssemblyInformationalVersion("0.2.0-beta.1.1")]
 
 static class Setup {
     public static bool Korean = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ko";
     public static string T(string en, string ko) { return Korean ? ko : en; }
-    public static readonly string DefaultFolder = P.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Tidefall\Install\Preview5");
+    public static readonly string DefaultFolder = P.Combine(Environment.GetEnvironmentVariable("LOCALAPPDATA") ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Tidefall\Install\Beta11");
     public static readonly string Here = AppDomain.CurrentDomain.BaseDirectory;
     public const string Launcher = @"Tidefall\launch\Tidefall.exe";
 
@@ -34,10 +35,10 @@ static class Setup {
         }
     }
     static readonly Package[] Packages = {
-        new Package("Tidefall Preview 5",
-            "https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.1.0-preview.5/",
-            "Tidefall-Preview-5-win64.zip", 100434556, 293881774,
-            "adc8d31f429f7fa62674204c5b331512230d615ed2f7987d910786e93d3b3490"),
+        new Package("Tidefall Beta 1.1",
+            "https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.1/",
+            "Tidefall-Beta-1.1-Windows-x64.zip", 124624400, 354459844,
+            "4dbc2cde157c6e51e0c3fd7ad736e6d452034f17a8f8e8063fd91545b00cfb2c"),
         new Package("TA Reborn 1.1.4",
             "https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.4/",
             "TA-Reborn-1.1.4-windows-x64.zip", 302446211, 656709108,
@@ -78,7 +79,7 @@ static class Setup {
                 throw new IOException(T("Unexpected download host.", "예상하지 않은 다운로드 주소입니다."));
             var request = (HttpWebRequest)WebRequest.Create(url);
             request.AllowAutoRedirect = false;
-            request.UserAgent = "Tidefall-Setup/0.1.0.5";
+            request.UserAgent = "Tidefall-Setup/0.2.0.11";
             request.Timeout = 120000;
             request.ReadWriteTimeout = 120000;
             using (stop.Register(request.Abort))
@@ -191,7 +192,7 @@ static class Setup {
                 done += p.Bytes+p.Expanded;
                 if (!local) File.Delete(zip);
             }
-            foreach (var path in new[]{Launcher,@"Tidefall\release\tidefall-review.exe",@"TA Reborn\ta-reborn.exe"})
+            foreach (var path in new[]{Launcher,@"Tidefall\release\tidefall-beta.exe",@"TA Reborn\ta-reborn.exe"})
                 if (!File.Exists(P.Combine(stage,path))) throw new FileNotFoundException(path);
             stop.ThrowIfCancellationRequested();
             // Never rename into an existing path, even if another process created it mid-install.
@@ -259,7 +260,7 @@ sealed class SetupWindow : Form {
     static string T(string en, string ko) { return Setup.T(en,ko); }
 
     public SetupWindow() {
-        Text = "Tidefall   /   Public Preview 5";
+        Text = "Tidefall   /   Beta 1.1";
         Font = SystemFonts.MessageBoxFont;
         StartPosition = FormStartPosition.CenterScreen;
         AutoScaleMode = AutoScaleMode.Dpi;
@@ -313,9 +314,9 @@ sealed class SetupWindow : Form {
         CancelButton = close;
         browse.Click += (s,e)=>{
             using (var picker = new FolderBrowserDialog()) {
-                picker.Description=T("Choose where to create the Tidefall Preview 5 folder.","Tidefall Preview 5 폴더를 만들 위치를 고르세요.");
+                picker.Description=T("Choose where to create the Tidefall Beta 1.1 folder.","Tidefall Beta 1.1 폴더를 만들 위치를 고르세요.");
                 picker.ShowNewFolderButton=false;
-                if (picker.ShowDialog(this)==DialogResult.OK) path.Text=P.Combine(picker.SelectedPath,"Tidefall Preview 5");
+                if (picker.ShowDialog(this)==DialogResult.OK) path.Text=P.Combine(picker.SelectedPath,"Tidefall Beta 1.1");
             }
         };
         start.Click += (s,e)=>{
@@ -343,7 +344,7 @@ sealed class SetupWindow : Form {
             : T("You'll need your own copy of Total Annihilation.\nSetup downloads missing ZIPs from GitHub and checks each file with SHA-256.",
                 "원작 Total Annihilation을 먼저 설치하세요.\n없는 ZIP만 GitHub에서 받습니다. 압축을 풀기 전에 각 파일의 SHA-256을 검사합니다.");
         packages.Text=ready
-            ? T("Both ZIPs passed SHA-256 verification.\nTidefall Preview 5    +    TA Reborn 1.1.4","두 ZIP의 SHA-256 검사 통과\nTidefall Preview 5    +    TA Reborn 1.1.4")
+            ? T("Both ZIPs passed SHA-256 verification.\nTidefall Beta 1.1    +    TA Reborn 1.1.4","두 ZIP의 SHA-256 검사 통과\nTidefall Beta 1.1    +    TA Reborn 1.1.4")
             : Setup.Sources(Setup.Here);
         caption.Text=ready ? T("Launcher","실행기 경로") : T("New installation folder","새로 만들 설치 폴더");
         browse.Text=T("Browse…","찾기…");

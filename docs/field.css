@@ -1,4 +1,4 @@
-/* Preview 5. Interactive match views and field notes */
+/* Beta 1.1. Interactive match views and field notes */
 :root{--bg:#101618;--line:#374144;--dim:#c0cac8;--sea:#91e4de;--gold:#ffca76;--accent:#ffca76}
 .topbar,footer{background:#0a1012}
 nav{min-height:68px}
@@ -81,3 +81,19 @@ video::cue{font:16px "Segoe UI",sans-serif;background:#0b1013d9;color:white}
  .setup{grid-template-columns:minmax(0,1fr)}
 }
 @media(max-width:380px){.scenarios{gap:14px}.scenarios button{font-size:14px}.scenes #where{display:none}.cover .actions a{padding-inline:7px}}
+
+.beta-fronts{padding-block:clamp(38px,5vw,78px);border-top:1px solid var(--line)}
+.beta-fronts .eyeline{color:var(--gold)}
+.beta-fronts h2{margin:12px 0 20px}
+.beta-fronts>p{max-width:810px}
+.beta-fronts .terrain{margin:32px 0 18px;display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.beta-fronts figure{margin:0;display:grid;grid-template-columns:minmax(124px,42%) 1fr;gap:clamp(16px,1.8vw,32px);align-items:center}
+.beta-fronts figure a{display:block;overflow:hidden;position:relative;aspect-ratio:1;border:1px solid #647372}
+.beta-fronts figure img{display:block;position:absolute;width:320%;height:200%;max-width:none;left:-97.25%;top:-37%;object-fit:fill;transition:filter .2s}
+.beta-fronts figure a:hover img{filter:brightness(1.1)}
+.beta-fronts h3{margin:0 0 .5em;line-height:1.14;font-size:clamp(20px,1.75vw,28px)}
+.beta-fronts figcaption p{margin:0;font-size:clamp(15px,1.1vw,17px);line-height:1.58}
+.beta-fronts small{display:block;color:var(--gold);letter-spacing:.07em;margin:0 0 10px}
+.beta-fronts .inline{display:inline-block;margin:8px 24px 0 0}
+@media(max-width:950px){.beta-fronts .terrain{grid-template-columns:1fr}.beta-fronts figure{grid-template-columns:minmax(115px,31%) 1fr}}
+@media(max-width:470px){.beta-fronts figure{grid-template-columns:36% 1fr;align-items:start;gap:14px}.beta-fronts h3{font-size:19px}.beta-fronts figcaption p{font-size:14px}}

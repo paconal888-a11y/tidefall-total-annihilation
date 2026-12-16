@@ -1,38 +1,38 @@
-# Tidefall 공개판 실행기
+# 타이드폴 베타 1.1
 
-## 플레이
+보유한 Total Annihilation 설치본을 읽어 TA Reborn 1.1.4 기반의 3D 엔진으로 플레이합니다. Windows x64용 비공식 테스트 버전입니다.
 
-Windows x64와 .NET Framework 4.8에서 사용한다. 본인이 보유한 [Steam](https://store.steampowered.com/app/298030/) 또는 [GOG](https://www.gog.com/en/game/total_annihilation_commander_pack)판 Total Annihilation을 설치한다. [TA Reborn 1.1.4 Windows x64](https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.4/TA-Reborn-1.1.4-windows-x64.zip)도 별도 폴더에 한 번 풀어 둔다.
+## 처음 시작할 때
 
-1. Tidefall 압축을 별도 폴더에 풀고 launch\Tidefall.exe를 연다.
-2. 원본의 totala1.hpi와 totala2.hpi가 들어 있는 폴더, TA Reborn의 ta-reborn.exe와 assets가 들어 있는 폴더를 확인한다. 자동 검색에 실패하면 각 필드의 ‘찾기’를 누른다.
-3. ‘파일 검사’를 누른 뒤 ‘게임 시작’을 누른다. 기본 구성에는 전장 6개와 양 진영 기함, 전용 조선소가 들어 있다. ‘TA 원본’은 같은 개조 엔진에서 추가 모드를 끈다.
+1. 압축을 별도의 폴더에 모두 풀고 **launch\Tidefall.exe**를 엽니다. 기존 공개 시험판과 설치 경로를 분리해 주세요.
+2. 원작 설치 폴더와 [TA Reborn 1.1.4 Windows x64](https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.4/TA-Reborn-1.1.4-windows-x64.zip) 압축을 푼 폴더를 지정합니다. 실행기의 **파일 검사**를 누르면 필수 파일과 엔진 버전을 확인합니다.
+3. **타이드폴 → 스커미시 → 스커미시 시작**을 선택합니다. 화면은 기본 1280×800 창모드입니다. 전투 규모가 크면 실행기에서 **이번에만 낮은 그래픽으로 실행**에 체크하세요. 저장된 그래픽 설정은 유지됩니다. **TA 원본**을 선택하면 타이드폴 전장과 기함을 제외하고 같은 베타 엔진에서 플레이합니다.
+4. **저장 불러오기**와 **리플레이**는 선택한 구성의 목록을 엽니다. 프로필 위치는 %LOCALAPPDATA%\Tidefall\Beta11 아래의 base 또는 sectors입니다. 원본과 추가 콘텐츠의 기록은 별도로 보관합니다. 베타에서는 새 판으로 시작하세요.
 
-저장 및 설정은 %LOCALAPPDATA%\Tidefall\Preview5 아래에서 원본은 base, 확장은 sectors에 따로 둔다. 같은 구성에서 언어를 바꿔도 기존 저장과 설정을 이어서 쓴다. 실행기에서 고른 언어가 TA_LANG으로 전달되어 이번 실행의 UI 언어를 결정한다. 선택한 두 폴더 및 언어는 ‘게임 시작’을 누르면 로컬에 저장한다. 파일 검사와 자동 시험은 이 선택을 변경하지 않는다.
+기존 공개판이나 개인 개발판의 저장 기록을 자동으로 가져오지 않습니다. 처음 실행하면 프로필 설정이 먼저 보일 수 있습니다. 캠페인 목록과 일부 확장 유닛은 원작 설치 자료에 따라 달라집니다. Escalation과 개인 개발판의 보급 은행 및 이족 유닛은 이 패키지에 포함되지 않습니다.
 
-## 소스에서 빌드
+## 전장을 고를 때
 
-Windows에서 .NET Framework 4.x의 64비트 C# 컴파일러를 사용한다. UTF-8 소스 파일 Tidefall.cs와 build.cmd가 있는 디렉터리에서 아래 명령을 실행한다.
+- **Blackwater Divide**는 8인용입니다. 지상군은 중앙의 굽은 육로를 지나 반대편 해안에 닿습니다. 양쪽 만에는 수중 자원이 있습니다.
+- **Copper Meridian**은 호수 사이에 넓은 전선이 펼쳐진 8인용 전장입니다. 중앙 능선을 넘거나 호숫가를 우회할 수 있습니다.
+- **Caldera Reach**에서 기함을 건조하려면 건설선 또는 고급 건설기로 깊은 바다를 찾으세요. 기함 도크 양쪽에 출항할 공간을 남기세요. ARM은 펠라고스, CORE는 데우스를 생산합니다.
+- **정복전**에서는 점령할 영토를 골라 여러 전투를 이어갑니다. **캠페인**에서는 설치한 원작의 임무를 엽니다.
+- **협동 · 대전**은 [같이 플레이하는 방법](../LAN.ko.md)을 확인하세요. 같은 베타 1.1과 같은 데이터 구성을 사용하세요.
 
-~~~powershell
-.\build.cmd
-.\Tidefall.exe --help
-~~~
+## 전투 중
 
-성공하면 같은 폴더의 Tidefall.exe를 교체한다. 실행기 옆에는 defaults.toml을 두고, launch의 상위 폴더에는 release\tidefall-review.exe, release\lang\ko.toml 및 content\sectors, content\armada를 둔다. 이 빌드는 실행기만 컴파일한다.
+왼쪽 클릭으로 선택하고 오른쪽 클릭으로 명령합니다. 휠로 확대하고 F5로 시점을 바꿉니다. 경기를 다시 보려면 메뉴의 리플레이 목록을 이용하세요.
 
-## 사전 검사와 자동 시험
+- **자원 경고**는 실제 초당 지출이 수입보다 많을 때 현재 비축량이 언제 바닥날지 계산합니다. 1분 이내에는 상단에 시간을 표시합니다. 자원 막대 위에 마우스를 올려 요청량과 실제 지출을 비교하세요. 지출이 바뀌면 시간도 달라집니다.
+- **현장 수리**는 손상된 유닛과 쉬고 있는 기동 건설 유닛을 함께 선택한 뒤 화면 하단의 부대 상태 표시를 오른쪽 클릭합니다. 체력이 가장 적게 남은 비율부터 한 번에 최대 16기를 맡깁니다. 이미 다른 일을 하고 있는 건설 유닛의 명령은 유지합니다. 왼쪽 클릭하면 손상된 유닛만 선택합니다.
+- **출구 정리**는 타이드폴 스커미시에서 집결지를 지정하지 않은 현지 플레이어의 공장과 기함 도크에 적용합니다. 직접 지정한 집결지와 플레이어의 이동 명령이 우선합니다.
 
-~~~powershell
-.\Tidefall.exe --check --mode sectors --lang ko
-.\Tidefall.exe --check --mode base --lang en
-.\Tidefall.exe --prepare --mode sectors
-.\Tidefall.exe --smoke --mode sectors
-.\Tidefall.exe --smoke --mode sectors --stage .\scene.toml
-~~~
+## 문제가 생기면
 
-- 설치를 자동으로 찾지 못할 때는 --ta 및 --reborn 뒤에 각 설치 폴더를 큰따옴표로 감싸서 넣는다.
-- --check는 프로필 생성이나 게임 실행 없이 TA 아카이브 헤더, 공식 Reborn 바이너리 3개의 SHA256, 런타임 자료와 선택한 모드의 필수 파일을 검사한다. 모든 자료의 무결성이나 실제 게임 구동을 보증하지는 않는다.
-- --prepare는 검사 후 해당 구성의 기본 설정을 처음 한 번 만든다. 이미 있는 설정은 덮어쓰지 않는다.
-- --smoke는 QA 폴더의 새 프로필에서만 창 모드로 로비를 실행하고 75프레임 후 캡처하여 종료한다. --stage는 이때만 허용하며 지정한 시험 장면을 로비 대신 실행한다. 출력된 경로의 lobby.log와 lobby.png를 확인한다.
-- --play는 선택한 설정으로 일반 스커미시를 시작한다. 검사, 준비, 자동 시험, 일반 실행 중 한 번에 한 가지 동작만 지정할 수 있다.
+사용한 구성, 전장, 플레이 인원, 진영, 난이도, 발생 시점과 직전 명령을 함께 적어 주세요. 로그를 공유하기 전 개인 경로와 다른 참가자의 주소를 지우세요. 저장과 설정은 게임 폴더에서 분리되어 있습니다.
+
+실행기 소스는 같은 폴더의 Tidefall.cs입니다. Windows x64와 .NET Framework 4.8 환경에서 build.cmd를 실행하면 실행기를 다시 빌드할 수 있습니다. 엔진 빌드 방법은 함께 제공되는 Tidefall-Beta-1.1-engine-source.zip의 README.md에 있습니다. 배포 고지는 NOTICE.md와 LICENSE에 있습니다.
+
+## 베타 1.1에서 달라진 점
+
+AI 전력 수요 추정과 대규모 전투의 처리 방식을 조정했습니다. 서로 다른 베타가 섞이지 않도록 협동전 통신 버전을 구분합니다. 이전 설치본의 저장과 리플레이는 이전 실행기에서 여세요. 설치한 게임 자료와 베타의 버전이 서로 맞는지 확인한 다음 새 전투로 시작하세요.

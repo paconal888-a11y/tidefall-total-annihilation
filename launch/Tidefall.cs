@@ -15,9 +15,9 @@ using P=System.IO.Path;
 static class Tidefall {
     static readonly string Here=AppDomain.CurrentDomain.BaseDirectory;
     static readonly string Root=Directory.GetParent(Here.TrimEnd('\\')).FullName;
-    static readonly string Game=P.Combine(Root,@"release\tidefall-review.exe");
+    static readonly string Game=P.Combine(Root,@"release\tidefall-beta.exe");
     static readonly string Content=P.Combine(Root,"content");
-    static readonly string Local=P.Combine(Environment.GetEnvironmentVariable("LOCALAPPDATA")??Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Tidefall","Preview5");
+    static readonly string Local=P.Combine(Environment.GetEnvironmentVariable("LOCALAPPDATA")??Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Tidefall","Beta11");
     static readonly UTF8Encoding U=new UTF8Encoding(false);
     static bool ko=System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName=="ko";
     static string L(string en,string kr) {return ko?kr:en;}
@@ -51,6 +51,7 @@ static class Tidefall {
             if(!String.IsNullOrEmpty(a))yield return P.Combine(a,@"..\..");
             foreach(var root in new[]{Root,P.Combine(Root,".."),P.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),"Downloads")}) {
                 yield return P.Combine(root,"TA Reborn");
+                yield return P.Combine(root,"engine","TA Reborn");
                 yield return P.Combine(root,@"TA Reborn\TA Reborn");
                 yield return P.Combine(root,@"TA-Reborn-1.1.4-windows-x64\TA Reborn");
             }
@@ -63,8 +64,12 @@ static class Tidefall {
             foreach(var dir in dirs)yield return P.Combine(d.Name,dir);
         }
     }
+    static bool Matches(string folder,string file,string expected) {
+        try {return Has(folder,file)&&Hash(P.Combine(folder,file))==expected;}
+        catch(IOException) {return false;} catch(UnauthorizedAccessException) {return false;}
+    }
     static string Locate(string kind) {
-        var v=Find(kind).FirstOrDefault(p=>kind=="ta"?Has(p,"totala1.hpi")&&Has(p,"totala2.hpi"):Has(p,"ta-reborn.exe")&&Directory.Exists(P.Combine(p,@"assets\reborn")));
+        var v=Find(kind).FirstOrDefault(p=>kind=="ta"?Has(p,"totala1.hpi")&&Has(p,"totala2.hpi"):Directory.Exists(P.Combine(p??"", @"assets\reborn\maps"))&&Matches(p,"ta-reborn.exe","CC6FC40441B525E0A03B1EDF4375967832014D50449DA81E3B41B82DE0C805E6"));
         return v==null?"":P.GetFullPath(v);
     }
     static string NeedDir(string path,string label) {
@@ -84,8 +89,10 @@ static class Tidefall {
     }
     static string Run(string action,string mode,string ta,string reborn) {
         if(!Environment.Is64BitOperatingSystem)throw new Exception("Windows x64");
-        string[] mods=mode=="sectors"?new[]{"sectors","armada"}:mode=="base"?new string[0]:null;
-        if(mods==null)throw new ArgumentException("--mode base | sectors");
+        bool personal=mode=="personal";
+        if(personal && Destination=="multiplayer")throw new ArgumentException(L("Select Tidefall for multiplayer.","협동 · 대전은 게임 구성을 타이드폴로 변경해 주세요."));
+        string[] mods=personal?new[]{"sectors","armada","personal"}:mode=="sectors"?new[]{"sectors","armada"}:mode=="base"?new string[0]:null;
+        if(mods==null)throw new ArgumentException("--mode base | sectors | personal (local only)");
         ta=NeedDir(ta,"Total Annihilation");
         reborn=NeedDir(reborn,"TA Reborn");
         foreach(var f in new[]{"totala1.hpi","totala2.hpi"}) {
@@ -106,7 +113,17 @@ static class Tidefall {
             if(!Regex.IsMatch(File.ReadAllText(mf,U),"(?m)^\\s*id\\s*=\\s*\""+id+"\"\\s*$")) throw new IOException(L("Wrong mod ID","모드 ID 불일치")+" "+mf);
             foreach(var file in Files(dir))Need(file);
         }
-        if(mode=="sectors") {
+        if(personal) {
+            var dir=P.Combine(Content,"personal");
+            foreach(var id in new[]{"axaegis","cxmalus","axforge","cxforge","bank","ubank"}) {
+                var unit=P.Combine(dir,"units",id+".fbi");
+                Need(unit);Need(P.Combine(dir,"objects3d",id+".3do"));Need(P.Combine(dir,"scripts",id+".cob"));
+                if(!Regex.IsMatch(File.ReadAllText(unit,U),@"(?im)^\s*UnitName\s*=\s*"+id+@"\s*;"))
+                    throw new IOException(L("Wrong unit ID","개인판 유닛 ID 불일치")+" "+unit);
+            }
+            Need(P.Combine(dir,@"download\personal.tdf"));
+        }
+        if(mode!="base") {
             string armada=P.Combine(Content,"armada");
             foreach(string id in new[]{"cxdeus","cxdock","axpelag","axdock"}) {
                 var unit=P.Combine(armada,"units",id+".fbi");
@@ -116,7 +133,7 @@ static class Tidefall {
             }
             foreach(var f in new[]{@"download\tidefall.tdf",@"textures\cxdeus.gaf",@"textures\tfdock.gaf",@"textures\tfnaval.gaf",@"weapons\dxcrown.tdf",@"weapons\axaurora.tdf"})
                 Need(P.Combine(armada,f));
-            foreach(string map in new[]{"Caldera Reach","Frostwake Strait","Vesper Sound","Ashen Caldera","Driftglass Sound","Viridian Cross"}) {
+            foreach(string map in new[]{"Caldera Reach","Frostwake Strait","Vesper Sound","Ashen Caldera","Driftglass Sound","Viridian Cross","Blackwater Divide","Copper Meridian"}) {
                 string path=P.Combine(Content,@"sectors\maps",map);
                 Need(path+".ota");Need(path+".tnt");
                 if(!Regex.IsMatch(File.ReadAllText(path+".ota",U),@"(?im)^\s*missionname\s*=\s*"+Regex.Escape(map)+@"\s*;"))
@@ -127,18 +144,27 @@ static class Tidefall {
                 }
             }
         }
-        var detail=(mode=="sectors"?"Tidefall":mode)+"  ·  "+(ko?"한국어":"English")+"\nTA  "+ta+"\nReborn  "+reborn;
-        if(action=="--check")return L("File checks passed","파일 검사 통과")+"\n"+detail+(mode=="sectors"?L("\n6 maps · 2 flagships · 2 shipyards","\n전장 6개 · 기함 2척 · 전용 조선소 2개"):"");
+        var detail=(personal?L("Personal","개인판"):mode=="sectors"?"Tidefall":mode)+"  ·  "+(ko?"한국어":"English")+"\nTA  "+ta+"\nReborn  "+reborn;
+        if(action=="--check")return L("File checks passed","파일 검사 통과")+"\n"+detail+(personal?L("\n2 walkers · 2 assembly plants · 2 supply banks","\n이족 병기 2종 · 조립장 2종 · 지상 및 수중 보급 은행"):mode=="sectors"?L("\n8 maps · 2 flagships · 2 shipyards","\n전장 8개 · 기함 2척 · 전용 조선소 2개"):"");
         bool smoke=action=="--smoke";
         string profile=smoke?P.Combine(Local,"QA",Guid.NewGuid().ToString("N")):P.Combine(Local,mode);
         string configDir=P.Combine(profile,"TA Reborn"),config=P.Combine(configDir,"config.toml");
         Directory.CreateDirectory(configDir);
-        if(mode=="sectors")defaults=defaults.Replace("[mods]","[mods]\nextra_dir = \"../content\"");
+        if(mode!="base")defaults=defaults.Replace("[mods]","[mods]\nextra_dir = \"../content\"");
         if(!File.Exists(config))File.WriteAllText(config,defaults,U);
         string status=detail+"\n"+L("Profile","프로필")+"  "+profile;
         if(action=="--prepare")return L("Profile prepared","프로필 준비 완료")+"\n"+status;
-        string firstMap=mode=="sectors"?"Caldera Reach":"Painted Desert";
-        var start=new ProcessStartInfo(Game,"--game-dir "+Quote(ta)+" --skip-intro"+(Stage==null?" --skirmish-map "+Quote(firstMap):" --demo stage")+(mode=="base"?" --no-mods":""));
+        bool first=!File.Exists(P.Combine(profile,"skirmish.opened"));
+        string firstMap=personal?"Blackwater Divide":mode=="sectors"?"Caldera Reach":"Painted Desert";
+        string startAt;
+        switch(Destination) {
+            case "skirmish":startAt=first?" --skirmish-map "+Quote(firstMap):" --open-skirmish";break;
+            case "campaign":startAt=" --open-campaign";break;
+            case "home":startAt="";break;
+            default:startAt=" --open "+Destination;break;
+        }
+        var start=new ProcessStartInfo(Game,"--game-dir "+Quote(ta)+" --skip-intro"+(Stage==null?startAt:" --demo stage")+(mode=="base"?" --no-mods":""));
+        if(SafeGraphics)start.Arguments+=" --safe-graphics";
         start.UseShellExecute=false;
         start.WorkingDirectory=P.GetDirectoryName(Game);
         var e=start.EnvironmentVariables;
@@ -154,7 +180,12 @@ static class Tidefall {
             File.WriteAllText(P.Combine(Local,"ta.txt"),ta,U);
             File.WriteAllText(P.Combine(Local,"reborn.txt"),reborn,U);
             File.WriteAllText(P.Combine(Local,"lang.txt"),ko?"ko":"en",U);
-            Process.Start(start);return status;
+            using(var proc=Process.Start(start)) {
+                if(proc==null)throw new IOException(L("Unable to start the game.","게임을 열지 못했습니다."));
+            }
+            File.WriteAllText(P.Combine(Local,"mode.txt"),mode,U);
+            if(Destination=="skirmish")File.WriteAllText(P.Combine(profile,"skirmish.opened"),"1",U);
+            return status;
         }
         string shot=P.Combine(profile,"lobby.png"),log=P.Combine(profile,"lobby.log");
         start.Arguments+=" --frames 75 --screenshot "+Quote(shot);
@@ -181,59 +212,134 @@ static class Tidefall {
         }
         return path;
     }
-    static string DefaultMode() {return "sectors";}
+    static bool HasPersonal() {return File.Exists(P.Combine(Content,@"personal\mod.toml"));}
+    static string[] Modes() {return HasPersonal()?new[]{"base","sectors","personal"}:new[]{"base","sectors"};}
+    static string DefaultMode() {
+        string path=P.Combine(Local,"mode.txt");
+        string mode=File.Exists(path)?File.ReadAllText(path,U).Trim():"";
+        return Modes().Contains(mode)?mode:HasPersonal()?"personal":"sectors";
+    }
     const string Zip="https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.4/TA-Reborn-1.1.4-windows-x64.zip";
     static int Gui(string mode,string ta,string reborn) {
-        Console.WriteLine("Tidefall  /  Public Preview 5");
-        Console.WriteLine(L("Use the setup window to verify files or start a skirmish.","설정 창에서 파일을 확인하거나 스커미시를 시작하세요."));
         Application.EnableVisualStyles();
         using(var form=new Form()) {
-            form.Text="Tidefall   ·   Public Preview 5";
-            form.Font=System.Drawing.SystemFonts.MessageBoxFont;
+            var bg=System.Drawing.Color.FromArgb(17,24,32);
+            var panel=System.Drawing.Color.FromArgb(32,45,57);
+            var mid=System.Drawing.Color.FromArgb(54,74,89);
+            var ink=System.Drawing.Color.FromArgb(227,235,242);
+            var soft=System.Drawing.Color.FromArgb(162,185,201);
+            var gold=System.Drawing.Color.FromArgb(238,192,110);
+            var dark=System.Drawing.Color.FromArgb(25,28,30);
+            form.Text="Tidefall   ·   Beta 1.1";
+            form.Font=new System.Drawing.Font("Malgun Gothic",10f);
+            form.BackColor=bg;form.ForeColor=ink;
             form.StartPosition=FormStartPosition.CenterScreen;
-            form.MaximizeBox=false;form.FormBorderStyle=FormBorderStyle.FixedDialog;
+            form.FormBorderStyle=FormBorderStyle.FixedSingle;form.MaximizeBox=false;
             form.AutoScaleMode=AutoScaleMode.Dpi;form.AutoScaleDimensions=new System.Drawing.SizeF(96,96);
-            form.ClientSize=new System.Drawing.Size(650,336);
-            var title=new Label{Left=20,Top=19,Width=490,Height=34};
-            var language=new ComboBox{Left=520,Top=15,Width=108,DropDownStyle=ComboBoxStyle.DropDownList};
+            form.ClientSize=new System.Drawing.Size(744,546);
+            Func<int,int,int,int,Label> label=(x,y,w,h)=>new Label{Left=x,Top=y,Width=w,Height=h,TextAlign=System.Drawing.ContentAlignment.MiddleLeft,ForeColor=soft};
+            Func<int,int,int,Button> button=(x,y,w)=>{
+                var b=new Button{Left=x,Top=y,Width=w,Height=34,FlatStyle=FlatStyle.Flat,BackColor=panel,ForeColor=ink,Cursor=Cursors.Hand};
+                b.FlatAppearance.BorderColor=mid;b.FlatAppearance.MouseOverBackColor=mid;return b;
+            };
+            Func<int,int,int,ComboBox> combo=(x,y,w)=>{
+                var box=new ComboBox{Left=x,Top=y,Width=w,DropDownStyle=ComboBoxStyle.DropDownList,FlatStyle=FlatStyle.Flat,BackColor=panel,ForeColor=ink,DrawMode=DrawMode.OwnerDrawFixed,ItemHeight=24};
+                box.DrawItem+=(sender,args)=>{
+                    if(args.Index<0)return;
+                    var active=(args.State&DrawItemState.Selected)!=0;
+                    using(var brush=new System.Drawing.SolidBrush(active?mid:panel))args.Graphics.FillRectangle(brush,args.Bounds);
+                    var area=args.Bounds;area.X+=5;area.Width-=9;
+                    TextRenderer.DrawText(args.Graphics,box.Items[args.Index].ToString(),box.Font,area,ink,TextFormatFlags.VerticalCenter|TextFormatFlags.EndEllipsis|TextFormatFlags.NoPrefix);
+                };return box;
+            };
+            var title=label(25,13,228,48);title.Font=new System.Drawing.Font("Segoe UI",21f,System.Drawing.FontStyle.Bold);
+            title.Text="T I D E F A L L"; title.ForeColor=ink;
+            var tag=label(245,21,140,36);tag.Text="BETA   /   1.1";tag.ForeColor=gold;
+            var language=combo(586,25,130);
             language.Items.AddRange(new object[]{"English","한국어"});language.SelectedIndex=ko?1:0;
-            var choice=new ComboBox{Left=20,Top=51,Width=608,DropDownStyle=ComboBoxStyle.DropDownList};
-            var options=new[]{"base","sectors"};var paths=new[]{ta,reborn};
+            var choice=combo(28,97,688);
+            var version=label(27,65,552,28);
+            var section=label(27,137,511,27);
+            var destinations=new Button[Destinations.Length];
+            int selected=Array.IndexOf(Destinations,Destination);
+            var note=label(28,249,687,38);
+            var sources=label(27,296,510,26);
+            var options=Modes();var paths=new[]{ta,reborn};
             var labels=new[]{"Total Annihilation","TA Reborn 1.1.4"};
-            var inputs=new TextBox[2];var buttons=new Button[2];var names=new Label[2];
+            var inputs=new TextBox[2];var buttons=new Button[2];
             for(int i=0;i<2;i++) {
-                int n=i,y=92+i*43;
-                names[i]=new Label{Text=labels[i],Left=20,Top=y+4,Width=148};
-                inputs[i]=new TextBox{Text=paths[i],Left=170,Top=y,Width=366};
-                buttons[i]=new Button{Left=544,Top=y-2,Width=85,Height=28};
+                int n=i,y=333+i*42;
+                var name=label(28,y-1,156,26);name.Text=labels[i];
+                inputs[i]=new TextBox{Text=paths[i],Left=186,Top=y,Width=422,BackColor=panel,ForeColor=ink,BorderStyle=BorderStyle.FixedSingle};
+                buttons[i]=button(620,y-5,96);
                 buttons[i].Click+=(s,e)=>{
                     using(var dlg=new FolderBrowserDialog{Description=labels[n],ShowNewFolderButton=false,SelectedPath=inputs[n].Text})
                         if(dlg.ShowDialog(form)==DialogResult.OK)inputs[n].Text=n==1?RebornRoot(dlg.SelectedPath):dlg.SelectedPath;
                 };
-                form.Controls.AddRange(new Control[]{names[i],inputs[i],buttons[i]});
+                form.Controls.AddRange(new Control[]{name,inputs[i],buttons[i]});
             }
-            var help=new Label{Left=20,Top=184,Width=610,Height=45};
-            var link=new LinkLabel{Left=20,Top=238,Width=606,Height=31};
-            link.LinkClicked+=(s,e)=>{try {Clipboard.SetText(Zip);link.Text=L("Copied. Paste the link in your browser.","주소를 복사했습니다. 브라우저 주소창에 붙여넣으세요.");}catch{MessageBox.Show(form,Zip);}};
-            var check=new Button{Left=354,Top=282,Width=128,Height=35};
-            var play=new Button{Left=492,Top=282,Width=137,Height=35};
+            var link=new LinkLabel{Left=28,Top=416,Width=687,Height=31,LinkColor=soft,ActiveLinkColor=gold};
+            link.LinkClicked+=(s,e)=>{try {Clipboard.SetText(Zip);link.Text=L("Address copied.","주소를 복사했습니다.");}catch{MessageBox.Show(form,Zip);}};
+            var low=new CheckBox{Left=170,Top=469,Width=269,Height=36,ForeColor=ink,Checked=SafeGraphics};
+            low.CheckedChanged+=(s,e)=>{SafeGraphics=low.Checked;};
+            form.Controls.Add(low);
+            var check=button(28,470,122);var play=button(451,463,265);
+            play.Height=53;play.BackColor=gold;play.ForeColor=dark;play.Font=new System.Drawing.Font(form.Font,System.Drawing.FontStyle.Bold);
+            play.FlatAppearance.BorderSize=0;play.FlatAppearance.MouseOverBackColor=System.Drawing.Color.FromArgb(255,213,143);
+            form.AcceptButton=play;
             Action refresh=()=>{
-                help.Text=
-                    L("Use the TA folder containing totala1.hpi and totala2.hpi. Extract TA Reborn once and select its folder.","totala1.hpi와 totala2.hpi가 있는 원본 게임 폴더를 선택하세요. TA Reborn은 한 번만 압축을 풀어 해당 폴더를 지정하세요.");
+                bool personal=choice.SelectedIndex==2;
+                if(personal && selected==2)selected=0;
+                
+                var details=ko?new[]{
+                    "맵과 상대를 직접 선택합니다. 최근에 사용한 전장과 규칙이 유지됩니다.",
+                    "선택한 구성의 저장 목록을 엽니다. 원본과 타이드폴은 별도로 저장됩니다.",
+                    "같은 베타 버전과 게임 구성을 사용하는 친구와 방을 만들거나 참가합니다.",
+                    "전장 사이에서 영토를 확보하고 다음 공략 지역을 선택합니다.",
+                    "설치된 원작의 캠페인을 선택합니다. 미션은 보유 자료에 따라 다릅니다.",
+                    "이 구성으로 기록한 경기를 다시 봅니다.",
+                    "커맨더의 기본 조작과 기지 건설부터 익힙니다.",
+                    "게임의 메인 메뉴로 이동합니다."
+                }:new[]{
+                    "Choose a map and opponents. Your last setup is remembered.",
+                    "Browse saves for this configuration. Original and Tidefall profiles are separate.",
+                    "Create or join a lobby with friends on the same beta build and configuration.",
+                    "Capture territory across battles and choose your next objective.",
+                    "Choose a campaign from your installed game data.",
+                    "Browse recorded battles for this configuration.",
+                    "Learn commander controls and base building.",
+                    "Open the main menu."
+                };
+                for(int i=0;i<destinations.Length;i++){
+                    var b=destinations[i];b.ForeColor=i==selected?gold:ink;
+                    b.FlatAppearance.BorderColor=i==selected?gold:mid;b.AccessibleDescription=details[i];
+                }
+                note.Text=personal&&selected==0?L("Co-op / Versus switches to Tidefall. Your personal saves stay separate.","협동 · 대전을 누르면 타이드폴 구성으로 전환됩니다. 개인판 저장 기록은 유지됩니다."):details[selected];Destination=Destinations[selected];
+                play.Text=ko ? new[]{"스커미시 시작","저장 목록 열기","대기실 열기","정복전 열기","캠페인 선택","리플레이 목록","훈련 시작","메인 메뉴 열기"}[selected] : "Open "+destinations[selected].Text;
             };
+            for(int i=0;i<Destinations.Length;i++) {
+                int n=i;var b=destinations[i]=button(28+(i%4)*174,169+(i/4)*41,166);
+                b.Click+=(s,e)=>{if(n==2&&choice.SelectedIndex==2)choice.SelectedIndex=1;selected=n;refresh();};form.Controls.Add(b);
+            }
             Action translate=()=>{
                 ko=language.SelectedIndex==1;
                 int prev=choice.SelectedIndex;
-                title.Text=L("Choose a skirmish setup and locate your games.","스커미시 구성을 고르고 설치 폴더를 확인하세요.");
+                version.Text=L("Game data","게임 구성");section.Text=L("Play","플레이");sources.Text=L("Installation folders","설치 폴더");
                 choice.Items.Clear();
                 choice.Items.AddRange(new object[]{L("Original TA   ·   No add-ons","TA 원본   ·   추가 모드 없음"),
-                    L("Tidefall   ·   Six new maps, flagships and shipyards","타이드폴   ·   신규 전장 6개, 양 진영 기함과 전용 조선소")});
+                    L("Tidefall   ·   Eight new maps, flagships and shipyards","타이드폴   ·   신규 전장 8개, 양 진영 기함과 전용 조선소")});
+                if(options.Length>2)choice.Items.Add(L("Personal   ·   Tidefall + walkers and supply banks   ·   Offline","개인판   ·   타이드폴 + 이족 병기와 보급 은행   ·   오프라인"));
                 choice.SelectedIndex=prev>=0?prev:Array.IndexOf(options,mode);
+                string[] names=ko?new[]{"스커미시","저장 불러오기","협동 · 대전","정복전","캠페인","리플레이","훈련","메인 메뉴"}
+                   :new[]{"Skirmish","Load game","Co-op / Versus","Conquest","Campaign","Replays","Tutorial","Main menu"};
+                for(int i=0;i<names.Length;i++)destinations[i].Text=names[i];
                 foreach(var b in buttons)b.Text=L("Browse…","찾기…");
-                link.Text=L("Copy the official TA Reborn 1.1.4 download link (GitHub ZIP, Windows x64)","TA Reborn 1.1.4 Windows x64 다운로드 주소 복사 (공식 GitHub ZIP)");
-                check.Text=L("Verify files","파일 검사");play.Text=L("Play","게임 시작");refresh();
+                link.Text=L("Copy the official TA Reborn 1.1.4 download link (GitHub ZIP, Windows x64)","TA Reborn 1.1.4 공식 다운로드 주소 복사 (Windows x64)");
+                low.Text=L("Low graphics for this session","이번에만 낮은 그래픽으로 실행");
+                check.Text=L("Verify files","파일 검사");refresh();
             };
-            choice.SelectedIndexChanged+=(s,e)=>refresh();language.SelectedIndexChanged+=(s,e)=>translate();
+            choice.SelectedIndexChanged+=(s,e)=>{if(choice.SelectedIndex>=0)refresh();};
+            language.SelectedIndexChanged+=(s,e)=>translate();
             Action<bool> run=start=>{
                 try {
                     form.UseWaitCursor=true;check.Enabled=play.Enabled=false;
@@ -243,33 +349,45 @@ static class Tidefall {
                 finally {if(!form.IsDisposed){form.UseWaitCursor=false;check.Enabled=play.Enabled=true;}}
             };
             check.Click+=(s,e)=>run(false);play.Click+=(s,e)=>run(true);
-            form.Controls.AddRange(new Control[]{title,language,choice,help,link,check,play});
+            form.Controls.AddRange(new Control[]{title,tag,version,section,language,choice,note,sources,link,check,play});
+            form.Shown+=(s,e)=>{form.ActiveControl=play;};
             translate();Application.Run(form);return 0;
         }
     }
+
+    static bool SafeGraphics=false;
     static string Stage=null;
+    static string Destination="skirmish";
+    static readonly string[] Destinations={"skirmish","records","multiplayer","conquest","campaign","replays","tutorial","home"};
     [STAThread]static int Main(string[] args) {
         try {
-            Console.OutputEncoding=U;
+            Console.SetOut(new StreamWriter(Console.OpenStandardOutput(),U){AutoFlush=true});
+            Console.SetError(new StreamWriter(Console.OpenStandardError(),U){AutoFlush=true});
             var opts=new Dictionary<string,string>();string action=null;
             for(int i=0;i<args.Length;i++) {
                 string a=args[i];
+                if(a=="--safe-graphics"){SafeGraphics=true;continue;}
                 if(a=="--help"||a=="/?"){
-                    Console.WriteLine("Tidefall.exe [--check | --prepare | --smoke | --play] [--mode base|sectors] [--ta DIR] [--reborn DIR] [--lang en|ko] [--stage FILE with --smoke]");
+                    Console.WriteLine("Tidefall.exe [--check | --prepare | --smoke | --play] [--mode base|sectors|personal] [--safe-graphics] [--go skirmish|records|multiplayer|conquest|campaign|replays|tutorial|home] [--ta DIR] [--reborn DIR] [--lang en|ko] [--stage FILE with --smoke]");
                     return 0;
                 }
                 if(new[]{"--check","--prepare","--smoke","--play"}.Contains(a)&&action==null)action=a;
-                else if(new[]{"--ta","--reborn","--mode","--lang","--stage"}.Contains(a)&&i+1<args.Length&&!args[i+1].StartsWith("--"))opts.Add(a,args[++i]);
+                else if(new[]{"--ta","--reborn","--mode","--lang","--stage","--go"}.Contains(a)&&i+1<args.Length&&!args[i+1].StartsWith("--"))opts.Add(a,args[++i]);
                 else throw new ArgumentException(a+"  (--help)");
             }
+            if(opts.ContainsKey("--go")){
+                Destination=opts["--go"];
+                if(!Destinations.Contains(Destination))throw new ArgumentException("--go  "+String.Join(" | ",Destinations));
+            }
             string lastLanguage=P.Combine(Local,"lang.txt");
+            if(HasPersonal())ko=true;
             if(!opts.ContainsKey("--lang")&&File.Exists(lastLanguage))ko=File.ReadAllText(lastLanguage,U).Trim()=="ko";
             if(opts.ContainsKey("--lang")){
                 if(!new[]{"en","ko"}.Contains(opts["--lang"]))throw new ArgumentException("--lang en | ko");
                 ko=opts["--lang"]=="ko";
             }
             string mode=opts.ContainsKey("--mode")?opts["--mode"]:DefaultMode();
-            if(!new[]{"sectors","base"}.Contains(mode))throw new ArgumentException("--mode base | sectors");
+            if(!Modes().Contains(mode))throw new ArgumentException("--mode base | sectors | personal (local only)");
             if(opts.ContainsKey("--stage")){
                 if(action!="--smoke")throw new ArgumentException("--stage requires --smoke");
                 Stage=P.GetFullPath(opts["--stage"]);Need(Stage);
