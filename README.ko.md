@@ -4,7 +4,7 @@
 
 [Windows용 다운로드](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.1.0-preview.5/Tidefall-Preview-5-win64.zip)　·　[전장과 설치 안내](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html)　·　[플레이 의견](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new/choose)
 
-[펠라고스와 데우스의 교전 영상 · 16초](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#watch)　·　[플레이 후기 남기기](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions)
+[펠라고스와 데우스의 교전 영상 · 16초](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#watch)　·　[플레이 후기 남기기](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
 
 ![칼데라 열도의 CORE 도크에서 건조를 마친 데우스](docs/media/deus.png)
 
@@ -31,6 +31,8 @@ Windows x64, .NET Framework 4.8, TA Reborn을 구동할 수 있는 그래픽 카
 펠라고스는 기동성과 방공에 강합니다. 데우스는 이온 주포와 넓은 보호막을 갖추고 주변 아군을 수리합니다. 공개판에서는 일반 TA의 자원 생산량에 맞춰 비용을 조정했습니다. 위 화면은 건조 시간을 줄인 시험 장면입니다.
 
 전장은 Caldera Reach(4곳), Frostwake Strait(6곳), Vesper Sound(8곳), Ashen Caldera(8곳), Driftglass Sound(8곳), Viridian Cross(10곳)입니다. 괄호는 시작 지점 수입니다.
+
+**Open Annihilation 사용자**는 [전장을 개별로 내려받고](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/maps-oa-1.0) [시작 위치에 대한 의견을 남길 수 있습니다](https://github.com/orgs/open-annihilation/discussions/103). 개별 파일에는 전장만 담았습니다. Windows용 타이드폴에는 전장 6개와 양 진영 기함이 들어 있습니다.
 
 ## 범위와 저장
 

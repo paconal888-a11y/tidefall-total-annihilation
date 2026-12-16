@@ -4,7 +4,7 @@
 
 [Get the Windows ZIP](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.1.0-preview.5/Tidefall-Preview-5-win64.zip)　·　[Maps and installation](https://paconal888-a11y.github.io/tidefall-total-annihilation/)　·　[Feedback](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new/choose)
 
-[Watch Pelagos and Deus in combat · 16 seconds](https://paconal888-a11y.github.io/tidefall-total-annihilation/#watch)　·　[Join the playtest discussion](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions)
+[Watch Pelagos and Deus in combat · 16 seconds](https://paconal888-a11y.github.io/tidefall-total-annihilation/#watch)　·　[Join the playtest discussion](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
 
 ![Deus, a CORE flagship built at its dedicated dock on Caldera Reach](docs/media/deus.png)
 
@@ -37,6 +37,8 @@ Send a **Construction Ship** or **Adv. Construction Aircraft** to deep water. Fi
 | ![Caldera Reach](docs/media/caldera.png) | ![Frostwake Strait](docs/media/frostwake.png) | ![Vesper Sound](docs/media/vesper.png) |
 
 Also included are Ashen Caldera (8 starts), Driftglass Sound (8) and Viridian Cross (10). The screenshot above is an in-engine test with accelerated construction. Standard matches use normal build times.
+
+**Open Annihilation players** can [pick a standalone map](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/maps-oa-1.0) and [compare starts with other players](https://github.com/orgs/open-annihilation/discussions/103). The map files contain terrain only. The Tidefall Windows preview includes all six maps and both flagships.
 
 ## Scope, saves and feedback
 
