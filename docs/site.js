@@ -9,20 +9,44 @@ function showGroup(controls, panels, active) {
     panels[i].hidden = i !== active;
   });
 }
-const shotButtons = all('.frames button');
-$('.frames').hidden = false;
-shotButtons.forEach(button => button.addEventListener('click', () => {
-  const path = button.querySelector('img').getAttribute('src');
-  $('#stage').src = path;
-  $('#stage').alt = button.getAttribute('aria-label');
-  $('.caption').href = path;
-  $('.caption span').textContent = button.dataset.title;
-  shotButtons.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+const views = all('.picker button');
+const pages = all('.sample');
+$('.picker').hidden = false;
+showGroup(views, pages, 0);
+views.forEach((button, i) => button.addEventListener('click', () => {
+  showGroup(views, pages, i);
+  history.replaceState(null, '', '#' + pages[i].id);
 }));
+const video = $('.reel video');
+$('.cuebar').hidden = false;
+all('.cuebar button').forEach(cue => cue.addEventListener('click', () => {
+  const bounds = video.getBoundingClientRect();
+  if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
+    $('.reel').scrollIntoView({block:'center'});
+  }
+  video.currentTime = Number(cue.dataset.time);
+  video.play().catch(() => video.focus());
+}));
+const pack = $('#pack');
+const naval = $('#watch video');
+pack.addEventListener('toggle', () => {
+  if (pack.open && !naval.hasAttribute('poster')) naval.poster = naval.dataset.poster;
+  if (!pack.open) {
+    naval.pause();
+    if (pack.contains(document.getElementById(location.hash.slice(1)))) {
+      history.replaceState(null, '', '#extras');
+    }
+  }
+});
+video.addEventListener('play', () => naval.pause());
+naval.addEventListener('play', () => video.pause());
 const factions = all('.switch button');
 const ships = all('.vessel');
 $('.switch').hidden = false;
-factions.forEach((button, i) => button.addEventListener('click', () => showGroup(factions, ships, i)));
+factions.forEach((button, i) => button.addEventListener('click', () => {
+  showGroup(factions, ships, i);
+  history.replaceState(null, '', '#' + ships[i].id);
+}));
 const links = all('.choices a');
 const maps = all('.maps figure');
 const pins = $('#pins');
@@ -47,11 +71,21 @@ links.forEach((link, i) => link.addEventListener('click', event => {
 function restore() {
   const hash = location.hash;
   const id = hash.slice(1);
+  const el = document.getElementById(id);
+  const bonus = el && el !== pack && pack.contains(el);
+  if (bonus) pack.open = true;
+  const view = pages.indexOf(el);
+  if (view >= 0) showGroup(views, pages, view);
   const ship = ships.findIndex(panel => panel.id === id);
   const map = links.findIndex(link => link.hash === hash);
   if (ship >= 0 || !ships.some(item => item.hidden)) showGroup(factions, ships, Math.max(0,ship));
   if (map >= 0 || !maps.some(item => item.hidden)) chart(Math.max(0,map));
-  if (ship >= 0 || map >= 0) document.getElementById(id).scrollIntoView({behavior:'instant',block:'center'});
+  if (view >= 0 || bonus) {
+    requestAnimationFrame(() => {
+      const target = view >= 0 ? $('.examples') : el;
+      target.scrollIntoView({behavior:'instant',block:map >= 0 || ship >= 0 ? 'center' : 'start'});
+    });
+  }
 }
 restore();
 window.addEventListener('hashchange',restore);

@@ -1,27 +1,37 @@
-# 타이드폴 · 토탈 어나이얼레이션
+# 타이드폴 · 새 3D 엔진으로 즐기는 토탈 어나이얼레이션
 
 **공개 시험판 5 · Windows x64 · 싱글 스커미시**　[English](README.md)
 
-[Windows용 다운로드](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.1.0-preview.5/Tidefall-Preview-5-win64.zip)　·　[전장과 설치 안내](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html)　·　[플레이 의견](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new/choose)
+타이드폴은 PC에 설치된 **토탈 어나이얼레이션**에서 유닛과 맵을 불러와 ARM과 CORE의 스커미시를 새 3D 엔진에서 구동합니다. [TA Reborn 1.1.4](https://github.com/Jared-woodruff/TA-Reborn/releases/tag/v1.1.4)를 수정한 비공식 Windows용 싱글 플레이 시험판입니다.
 
-[펠라고스와 데우스의 교전 영상 · 16초](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#watch)　·　[플레이 후기 남기기](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
+[게임 영상 · 16초](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay) · [게임 화면과 조작법](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#interface) · [설치 안내](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#install) · [플레이 후기](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
 
-[기함 비교](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#fleet)　·　[전장 여섯 곳 살펴보기](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#maps)
+[![Painted Desert에서 맞붙은 ARM과 CORE](docs/media/painted-desert.png)](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay)
 
-[![데우스의 함대 보호막 · 교전 영상 보기](docs/media/broadside.png)](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#watch)
+공개판에서 추가 모드를 끄고 촬영했습니다. 유닛을 미리 배치하고 건설 시간을 줄인 두 장면이며 AI는 끄고 자원은 무제한으로 설정했습니다. 무음 영상이며 섬광이 포함됩니다.
 
-타이드폴은 **토탈 어나이얼레이션** 보유자를 위한 비공식 무료 모드입니다. [TA Reborn 1.1.4](https://github.com/Jared-woodruff/TA-Reborn/releases/tag/v1.1.4)를 수정한 엔진에서 실행합니다. 40 × 40 크기 전장 여섯 곳과 양 진영의 기함, 전용 도크를 추가했습니다. 컴퓨터 상대의 행동, 생산 상태 표시, 보호막과 전투 연출, 모델 재사용, 한국어 문구도 손봤습니다.
+실행기에서 **TA 원본**을 고르면 추가 모드 없이 Painted Desert에서 시작합니다. 기본 선택인 **타이드폴**은 같은 엔진에 섬 맵 6개와 기함 2척, 전용 도크를 추가합니다. 저장과 설정은 구성별로 분리됩니다.
+
+## 새 엔진에서 플레이하기
+
+- Steam Commander Pack 설치 PC 한 대에서 원본 구성으로 유닛·건물 278종과 스커미시 맵 128개를 불러왔습니다. 설치된 데이터에 따라 수가 다를 수 있습니다.
+- 마우스 왼쪽 버튼으로 선택하고 오른쪽 버튼으로 명령합니다. 휠로 확대하고 F5로 고전 시점과 자유 시점을 전환합니다.
+- 생산 대기열, 자원 소모량과 남은 시간을 확인할 수 있습니다. 컴퓨터 상대의 난이도와 행동 유형도 따로 정할 수 있습니다.
 
 ## 설치
 
 1. [Steam](https://store.steampowered.com/app/298030/Total_Annihilation/) 또는 [GOG](https://www.gog.com/en/game/total_annihilation_commander_pack)에서 보유한 Total Annihilation을 설치하세요. 확장 데이터가 포함된 Commander Pack을 권장합니다. Steam판이 설치된 PC 한 대에서 시험했습니다.
 2. [TA Reborn 1.1.4 Windows x64 공식 압축](https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.4/TA-Reborn-1.1.4-windows-x64.zip)과 [타이드폴](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.1.0-preview.5/Tidefall-Preview-5-win64.zip)을 **각각 다른 폴더**에 풀어 두세요. 실행기는 이 버전의 Reborn을 검사합니다.
-3. 타이드폴 폴더에서 **launch\Tidefall.exe**를 열고 언어와 타이드폴 모드를 선택하세요. TA는 **totala1.hpi**, **totala2.hpi**가 함께 있는 폴더, Reborn은 **ta-reborn.exe**와 **assets**가 있는 폴더를 지정하세요.
-4. **파일 검사** 후 **게임 시작**을 누르세요. 첫 판은 **Caldera Reach**에서 컴퓨터 한 명을 추가해 시작하는 걸 권장합니다. 처음에는 모델 준비에 몇 분이 걸릴 수 있습니다. 좌클릭은 선택, 우클릭은 명령입니다.
+3. 타이드폴 폴더에서 **launch\Tidefall.exe**를 열고 언어와 구성을 선택하세요. TA는 **totala1.hpi**, **totala2.hpi**가 함께 있는 폴더, Reborn은 **ta-reborn.exe**와 **assets**가 있는 폴더를 지정하세요.
+4. **파일 검사** 후 **게임 시작**을 누르세요. 처음에는 보통 난이도의 컴퓨터 한 명이 설정돼 있습니다. 처음에는 모델 준비에 몇 분이 걸릴 수 있습니다. 좌클릭은 선택, 우클릭은 명령입니다.
 
 Windows x64, .NET Framework 4.8, TA Reborn을 구동할 수 있는 그래픽 카드가 필요합니다. 시험판에는 코드 서명이 없습니다. PowerShell에서 Get-FileHash로 압축 파일 값을 구해 [공개 SHA-256](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.1.0-preview.5/SHA256SUMS.txt)과 비교할 수 있습니다. 관리자 권한은 필요 없습니다. TA와 Reborn 설치 폴더에 덮어쓰지 마세요.
 
-## 기함 건조
+<details>
+<summary>선택 콘텐츠 · 섬 맵과 기함 건조</summary>
+
+[맵 미리보기](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#maps) · [기함 비교](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#fleet) · [해전 영상](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#watch)
+
 
 **건설선** 또는 **고급 건설기**의 건설 목록에서 **기함 도크**를 찾으세요. 깊은 바다에 양쪽 출항로를 비워 두고 도크를 완성한 뒤 기함을 주문하세요. 도크 건설에는 양쪽 모두 메탈 6,800과 에너지 57,200이 듭니다.
 
@@ -30,11 +40,13 @@ Windows x64, .NET Framework 4.8, TA Reborn을 구동할 수 있는 그래픽 카
 | ARM | 펠라고스 | 241,000 | 121,000 | 44,500 | 795,000 |
 | CORE | 데우스 | 320,000 | 96,000 | 48,000 | 820,000 |
 
-펠라고스는 기동성과 방공에 강합니다. 데우스는 이온 주포와 넓은 보호막을 갖추고 주변 아군을 수리합니다. 공개판에서는 일반 TA의 자원 생산량에 맞춰 비용을 조정했습니다. 위 화면은 건조 시간을 줄인 시험 장면입니다.
+펠라고스는 기동성과 방공에 강합니다. 데우스는 이온 주포와 넓은 보호막을 갖추고 주변 아군을 수리합니다. 공개판에서는 일반 TA의 자원 생산량에 맞춰 비용을 조정했습니다.
 
 전장은 Caldera Reach(4곳), Frostwake Strait(6곳), Vesper Sound(8곳), Ashen Caldera(8곳), Driftglass Sound(8곳), Viridian Cross(10곳)입니다. 괄호는 시작 지점 수입니다.
 
 **Open Annihilation 사용자**는 [전장을 개별로 내려받고](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/maps-oa-1.0) [시작 위치에 대한 의견을 남길 수 있습니다](https://github.com/orgs/open-annihilation/discussions/103). 개별 파일에는 전장만 담았습니다. Windows용 타이드폴에는 전장 6개와 양 진영 기함이 들어 있습니다.
+
+</details>
 
 ## 범위와 저장
 
