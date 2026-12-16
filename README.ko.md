@@ -6,7 +6,9 @@
 
 [펠라고스와 데우스의 교전 영상 · 16초](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#watch)　·　[플레이 후기 남기기](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
 
-![칼데라 열도의 CORE 도크에서 건조를 마친 데우스](docs/media/deus.png)
+[기함 비교](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#fleet)　·　[전장 여섯 곳 살펴보기](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#maps)
+
+[![데우스의 함대 보호막 · 교전 영상 보기](docs/media/broadside.png)](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#watch)
 
 타이드폴은 **토탈 어나이얼레이션** 보유자를 위한 비공식 무료 모드입니다. [TA Reborn 1.1.4](https://github.com/Jared-woodruff/TA-Reborn/releases/tag/v1.1.4)를 수정한 엔진에서 실행합니다. 40 × 40 크기 전장 여섯 곳과 양 진영의 기함, 전용 도크를 추가했습니다. 컴퓨터 상대의 행동, 생산 상태 표시, 보호막과 전투 연출, 모델 재사용, 한국어 문구도 손봤습니다.
 

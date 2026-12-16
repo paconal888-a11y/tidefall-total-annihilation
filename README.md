@@ -6,7 +6,9 @@
 
 [Watch Pelagos and Deus in combat · 16 seconds](https://paconal888-a11y.github.io/tidefall-total-annihilation/#watch)　·　[Join the playtest discussion](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
 
-![Deus, a CORE flagship built at its dedicated dock on Caldera Reach](docs/media/deus.png)
+[Compare the flagships](https://paconal888-a11y.github.io/tidefall-total-annihilation/#fleet)　·　[Explore all six maps](https://paconal888-a11y.github.io/tidefall-total-annihilation/#maps)
+
+[![Deus under its fleet shield · Watch the skirmish](docs/media/broadside.png)](https://paconal888-a11y.github.io/tidefall-total-annihilation/#watch)
 
 On Caldera Reach, the two main islands face each other across a chain of narrow channels. Secure the crossing with aircraft or build your fleet in the open water to the south.
 
