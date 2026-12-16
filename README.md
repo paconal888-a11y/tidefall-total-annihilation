@@ -10,6 +10,10 @@ Play ARM or CORE with the units and maps from your own **Total Annihilation** in
 
 [90-second trailer](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay) · [Interface comparison](https://paconal888-a11y.github.io/tidefall-total-annihilation/#compare) · [36 AI test games](https://paconal888-a11y.github.io/tidefall-total-annihilation/#lab) — all from **Preview 5**. The trailer uses staged forces, some accelerated construction and unlimited resources, with music and effects added. Contains flashing lights.
 
+**Help test the beta.** [First game](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=first-game.yml) · [Two-PC co-op](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=lan-test.yml) · [Report a bug](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=playtest.md)
+
+Each playtest form takes two selections. Setup failures are useful too. These reports are public, so please leave out names, addresses and logs.
+
 ## Your first match
 
 Choose **Original TA** to play with your installed roster and maps. **Tidefall** adds eight maps, two flagships and their docks. The first Tidefall skirmish opens on Caldera Reach. For the two new eight-player maps, search for **Blackwater Divide** to fight across a winding land bridge or **Copper Meridian** for a broad front between lakes.

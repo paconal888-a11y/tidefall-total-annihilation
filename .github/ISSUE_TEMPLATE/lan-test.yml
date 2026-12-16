@@ -1,0 +1,37 @@
+name: "Two-PC LAN test / PC 두 대로 LAN 시험"
+description: "Beta 1.1 · One report per pair / 두 분 중 한 분만 제출해 주세요."
+title: "[Beta 1.1] Two-PC LAN / PC 두 대로 LAN"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public issue.** No names, IP addresses, file paths or logs. For two separate PCs on the same LAN running Beta 1.1, only the host should post. Add retries to the same issue.
+
+        **공개 게시글입니다.** 이름, IP 주소, 파일 경로, 로그는 올리지 마세요. 같은 LAN에서 별도 PC 두 대로 베타 1.1을 시험한 경우에만 호스트 한 분이 작성해 주세요. 재시도 결과는 기존 글에 추가하세요.
+  - type: dropdown
+    id: join
+    attributes:
+      label: "How did the second PC join? / 두 번째 PC는 어떻게 참가했나요?"
+      options:
+        - "Lobby list / 대기실 목록"
+        - "Direct connection / 주소로 참가"
+        - "Could not host or join / 방 생성 또는 참가 실패"
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: "What happened? / 진행 결과는 어땠나요?"
+      options:
+        - "Could not start a match / 전투를 시작하지 못했어요"
+        - "Played part of a match / 전투 도중 직접 종료했어요"
+        - "Finished a match / 한 판을 끝냈어요"
+        - "Disconnected or crashed / 연결이 끊기거나 게임이 종료됐어요"
+        - "Desync warning or different game states / 동기화 경고가 뜨거나 양쪽 전투 상황이 달랐어요"
+    validations:
+      required: true
+  - type: input
+    id: match
+    attributes:
+      label: "Map, mode and minutes played / 전장, 모드와 플레이 시간"
+      placeholder: "Seven Islands · co-op · 20 min / Seven Islands · 협동 · 20분"

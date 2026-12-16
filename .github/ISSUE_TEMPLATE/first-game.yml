@@ -1,0 +1,38 @@
+name: "First skirmish / 첫 스커미시"
+description: "Beta 1.1 · How far did you get? / 싱글 첫 판을 어디까지 진행했나요?"
+title: "[Beta 1.1] First skirmish / 첫 스커미시"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Public issue.** Leave out names, IP addresses, file paths and logs. Submit once per player for Beta 1.1. Edit your first report if you try again.
+
+        **공개 게시글입니다.** 이름, IP 주소, 파일 경로, 로그는 올리지 마세요. 베타 1.1 싱글 후기는 한 사람당 한 번만 남기고 다시 시도한 결과는 기존 글에 추가해 주세요.
+  - type: dropdown
+    id: progress
+    attributes:
+      label: "How far did you get? / 어디까지 진행했나요?"
+      options:
+        - "Could not open the launcher / 실행기를 열지 못했어요"
+        - "Launcher only / 실행기까지 열었어요"
+        - "Skirmish lobby / 스커미시 대기실에 들어갔어요"
+        - "Started a match / 전투를 시작했어요"
+        - "Finished a match / 한 판을 끝냈어요"
+    validations:
+      required: true
+  - type: dropdown
+    id: replay-interest
+    attributes:
+      label: "Would you play again? / 다시 해 보고 싶나요?"
+      options:
+        - "Yes / 네"
+        - "Maybe / 고민 중이에요"
+        - "No / 아니요"
+        - "Too early to tell / 아직 판단하기 어려워요"
+    validations:
+      required: true
+  - type: input
+    id: first-impression
+    attributes:
+      label: "One thing that stood out / 가장 기억에 남는 점 한 가지"
+      description: "What worked well or got in the way? / 좋았거나 막혔던 부분을 한 줄로 알려 주세요."

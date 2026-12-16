@@ -97,3 +97,18 @@ video::cue{font:16px "Segoe UI",sans-serif;background:#0b1013d9;color:white}
 .beta-fronts .inline{display:inline-block;margin:8px 24px 0 0}
 @media(max-width:950px){.beta-fronts .terrain{grid-template-columns:1fr}.beta-fronts figure{grid-template-columns:minmax(115px,31%) 1fr}}
 @media(max-width:470px){.beta-fronts figure{grid-template-columns:36% 1fr;align-items:start;gap:14px}.beta-fronts h3{font-size:19px}.beta-fronts figcaption p{font-size:14px}}
+
+.cover .release{width:fit-content;text-decoration:none;flex-wrap:wrap}
+.cover .release:hover{text-decoration:underline;text-underline-offset:4px}
+.trial{padding-block:var(--space);border-top:1px solid var(--line);background:linear-gradient(100deg,#182327,#101719)}
+.trial .eyeline{color:var(--gold)}
+.trial h2{margin:12px 0 32px}
+.missions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,6vw,92px)}
+.missions article{display:flex;flex-direction:column;border-top:2px solid #527477;padding-top:20px}
+.missions h3{margin:0;font-size:clamp(22px,2.4vw,30px)}
+.missions article p{max-width:48ch;margin:10px 0 22px}
+.missions article>div,.trial-links{margin-top:auto;display:flex;align-items:center;flex-wrap:wrap;gap:16px 24px}
+.missions .inline{margin:0}
+.trial .fine{margin:36px 0 14px}
+.trial-links a{color:var(--sea);text-decoration:underline;text-underline-offset:4px}
+@media(max-width:840px){.missions{grid-template-columns:1fr}.trial-links{font-size:14px}.missions .cta{font-size:15px}}

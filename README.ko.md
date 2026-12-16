@@ -10,6 +10,10 @@ PC에 설치한 **토탈 어나이얼레이션**의 유닛과 전장을 불러�
 
 [90초 트레일러](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay) · [화면 비교](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#compare) · [AI 스커미시 36판 기록](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#lab)은 모두 **공개 시험판 5**의 자료입니다. 영상은 병력을 미리 배치하고 일부 장면에 건설 가속과 무제한 자원을 적용했습니다. 음악과 효과음을 따로 넣었습니다. 섬광에 주의하세요.
 
+**첫 플레이를 도와주세요.** [첫 판 후기](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=first-game.yml) · [두 PC 협동전](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=lan-test.yml) · [버그 신고](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=playtest.md)
+
+설치가 막힌 경우에도 알려 주세요. 두 설문 모두 두 항목을 선택하면 제출할 수 있습니다. 공개 글에는 이름, 주소와 로그를 올리지 마세요.
+
 ## 첫 전투
 
 **TA 원본**을 고르면 설치한 원작의 유닛과 전장으로 플레이합니다. **타이드폴**을 고르면 전장 8개와 양 진영의 기함 및 전용 도크가 추가됩니다. 첫 스커미시는 Caldera Reach에서 열립니다. 새 8인용 전장을 찾는다면 굽은 육로를 놓고 겨루는 **Blackwater Divide**나 호수 사이로 넓은 전선이 펼쳐지는 **Copper Meridian**을 검색해 보세요.
