@@ -43,7 +43,7 @@ Use PowerShell’s `Get-FileHash` to compare the Tidefall ZIP with [SHA256SUMS.t
 
 Choose **Co-op / Versus** on both PCs with matching Beta 1.1 packages, TA data and game settings. Use different player names. Host a LAN game and have the second player join. With two seated players and at least four starting positions, use the two-player co-op preset to add two computer opponents. Ready up after changes.
 
-We checked synchronization between two game processes on one PC. Separate PCs and internet play remain untested. [Korean LAN guide](LAN.ko.md) · [Optional log comparison tool](Tidefall-LAN.ps1)
+We checked synchronization between two game processes on one PC. Separate PCs and internet play remain untested. [LAN guide](LAN.md) · [한국어](LAN.ko.md) · [Optional log comparison tool](Tidefall-LAN.ps1)
 
 <details>
 <summary>Optional maps and flagships</summary>
@@ -65,7 +65,7 @@ Send a **Construction Ship** or **Adv. Construction Aircraft** to deep water. Fi
 
 Also included are Ashen Caldera (8 starts), Driftglass Sound (8) and Viridian Cross (10).
 
-**Open Annihilation players** can [pick a standalone map](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/maps-oa-1.0) and [compare starts with other players](https://github.com/orgs/open-annihilation/discussions/103). The map files contain terrain only. Beta 1.1 includes these six maps plus Blackwater Divide and Copper Meridian.
+**Open Annihilation players** can [pick a standalone map](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/maps-oa-1.0) and [compare starts with other players](https://github.com/orgs/open-annihilation/discussions/103). The map files contain terrain only. All eight are included in Beta 1.1.
 
 </details>
 

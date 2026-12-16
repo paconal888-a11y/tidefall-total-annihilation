@@ -20,7 +20,7 @@ To rebuild the launcher, run `build.cmd` in the `launch` directory on Windows x6
 
 Tidefall contributors supply their independently created maps, 3D models, textures, original audio, screenshots and videos for personal play and viewing. For questions about reusing these materials in another project or redistributing them, visit [Tidefall Discussions](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions).
 
-The [six standalone Open Annihilation maps](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/maps-oa-1.0) by Tidefall contributors are free for personal play. Core Prime may list the maps and distribute the unmodified packages free of charge through its official catalogue. The permission and reservation of other rights in that release remain unchanged.
+The [eight standalone Open Annihilation maps](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/maps-oa-1.0) by Tidefall contributors are free for personal play. Core Prime may list the maps and distribute the unmodified packages free of charge through its official catalogue. The permission and reservation of other rights in that release remain unchanged.
 
 This notice preserves all rights already granted to users and contributors, including those under the GPL, other applicable licences and [GitHub’s terms](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#5-license-grant-to-other-users). It places no additional restrictions on GPL-covered code or uses permitted by law.
 
@@ -46,7 +46,7 @@ Total Annihilation belongs to its respective rights holders. This unofficial fan
 
 타이드폴 기여자가 독립적으로 제작한 전장, 3D 모델, 텍스처, 자체 음향, 스크린샷과 영상은 개인 플레이와 감상용으로 제공합니다. 다른 프로젝트에서 이 자료를 사용하거나 재배포하는 데 궁금한 점이 있다면 [타이드폴 토론 게시판](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions)으로 문의해 주세요.
 
-타이드폴 기여자가 공개한 [Open Annihilation용 개별 전장 6개](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/maps-oa-1.0)는 개인이 무료로 플레이할 수 있습니다. Core Prime은 이 전장들을 공식 카탈로그에 등록하고 원래 패키지를 변경 없이 무료로 배포할 수 있습니다. 해당 배포판에 명시된 이용 허락과 나머지 권리 유보 조건은 그대로 유지됩니다.
+타이드폴 기여자가 공개한 [Open Annihilation용 개별 전장 8개](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/maps-oa-1.0)는 개인이 무료로 플레이할 수 있습니다. Core Prime은 이 전장들을 공식 카탈로그에 등록하고 원래 패키지를 변경 없이 무료로 배포할 수 있습니다. 해당 배포판에 명시된 이용 허락과 나머지 권리 유보 조건은 그대로 유지됩니다.
 
 이 고지는 이용자와 기여자가 이미 부여받은 권리를 그대로 보장합니다. 여기에는 GPL과 그 밖의 적용 라이선스, [GitHub 약관](https://docs.github.com/en/site-policy/github-terms/github-terms-of-service#5-license-grant-to-other-users)에 따른 권리가 포함됩니다. GPL 적용 코드와 법률상 허용되는 이용에는 추가 제한을 두지 않습니다.
 

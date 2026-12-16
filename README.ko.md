@@ -61,7 +61,7 @@ PowerShell의 `Get-FileHash`로 타이드폴 ZIP의 해시를 구해 [SHA256SUMS
 
 기존 섬 전장은 Caldera Reach(4곳), Frostwake Strait(6곳), Vesper Sound(8곳), Ashen Caldera(8곳), Driftglass Sound(8곳), Viridian Cross(10곳)입니다. 괄호는 시작 지점 수입니다.
 
-**Open Annihilation 사용자**는 [전장을 개별로 내려받고](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/maps-oa-1.0) [시작 위치에 대한 의견을 남길 수 있습니다](https://github.com/orgs/open-annihilation/discussions/103). 개별 파일에는 전장만 담았습니다. Windows용 베타 1.1에는 위 여섯 전장에 Blackwater Divide와 Copper Meridian을 더했습니다.
+**Open Annihilation 사용자**는 [전장을 개별로 내려받고](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/maps-oa-1.0) [시작 위치에 대한 의견을 남길 수 있습니다](https://github.com/orgs/open-annihilation/discussions/103). 개별 파일에는 전장만 담았습니다. Windows용 베타 1.1에는 전장 여덟 곳이 모두 들어 있습니다.
 
 </details>
 
