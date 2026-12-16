@@ -121,6 +121,50 @@ share.addEventListener('click', async () => {
   }
 });
 
+// 공유할 때 전장 이름과 접속 조건만 담고 현재 URL의 검색어나 해시는 넘기지 않는다.
+const invites = $('#invite');
+if (invites) {
+  const page = $('link[rel="canonical"]').href;
+  const title = 'Tidefall Beta 1.1 · Total Annihilation';
+  const texts = {
+    beta: tr(
+      '원작 토탈 어나이얼레이션을 3D로 즐기는 무료 팬 모드 타이드폴 베타 1.1이 나왔어요. TA Reborn 기반이며 Windows 64비트와 원작 및 확장팩이 필요합니다. Seven Islands에서 첫 공격이 언제 왔는지 알려 주세요!',
+      'Tidefall Beta 1.1 is a free, unofficial TA Reborn mod that plays your copy of Total Annihilation in 3D. You’ll need Windows x64 and TA with its expansions. Try Seven Islands on Hard. When did the first attack hit your base?'),
+    lan: tr(
+      '타이드폴 베타 1.1에서 한 팀으로 컴퓨터 둘을 상대해 볼래요? 같은 네트워크에 연결된 Windows 64비트 PC 두 대와 각자 토탈 어나이얼레이션 원작 및 확장팩이 필요해요. LAN 협동전은 아직 시험 중이에요.',
+      'Want to team up against two AIs in Tidefall Beta 1.1? LAN co-op is experimental. We’ll need two Windows x64 PCs on the same network, each with Total Annihilation and its expansions.')
+  };
+  invites.hidden = false;
+  const status = invites.querySelector('p');
+  const hint = status.textContent;
+  status.setAttribute('role', 'status');
+  invites.querySelectorAll('[data-invite]').forEach(button => {
+    button.addEventListener('click', async () => {
+      status.textContent = hint;
+      const kind = button.dataset.invite;
+      const text = texts[kind];
+      const url = page + (kind === 'lan' ? '#playtest' : '');
+      if (typeof navigator.share === 'function') {
+        try {
+          await navigator.share({title, text, url});
+          return;
+        } catch (error) {
+          if (error.name === 'AbortError') return;
+        }
+      }
+      const message = text + '\n' + url;
+      try {
+        await navigator.clipboard.writeText(message);
+        status.textContent = kind === 'lan'
+          ? tr('협동전 초대 문구와 링크를 복사했어요.', 'LAN invitation and link copied.')
+          : tr('베타 소개와 링크를 복사했어요.', 'Beta message and link copied.');
+      } catch {
+        window.prompt(tr('아래 내용을 복사해 주세요.', 'Copy the message below.'), message);
+      }
+    });
+  });
+}
+
 const archives = [
   {name:'Tidefall Beta 1.1',bytes:124624400,sha:'4dbc2cde157c6e51e0c3fd7ad736e6d452034f17a8f8e8063fd91545b00cfb2c'},
   {name:'TA Reborn 1.1.4',bytes:302446211,sha:'e8139872c293f350af3db12f54fa2bd97b60490132706b9c64627b66ff936d76'}

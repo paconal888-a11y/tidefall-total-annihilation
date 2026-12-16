@@ -111,4 +111,11 @@ video::cue{font:16px "Segoe UI",sans-serif;background:#0b1013d9;color:white}
 .missions .inline{margin:0}
 .trial .fine{margin:36px 0 14px}
 .trial-links a{color:var(--sea);text-decoration:underline;text-underline-offset:4px}
+#invite{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:center;justify-content:space-between;margin-top:34px;padding-top:26px;border-top:1px solid var(--line);scroll-margin-top:100px}
+#invite h3{font-size:20px;margin:0}
+#invite p{color:var(--dim);font-size:14px;margin:4px 0 0;max-width:52ch}
+.invite-actions{display:flex;gap:10px;flex-wrap:wrap}
+.invite-actions button{border:1px solid #668181;color:var(--sea);font-size:15px;font-weight:600;min-height:46px;padding:10px 16px;border-radius:3px}
+.invite-actions button:is(:hover,:focus-visible){border-color:var(--accent);color:var(--accent)}
+@media(max-width:520px){.invite-actions{width:100%}.invite-actions button{padding-inline:9px;flex:auto}}
 @media(max-width:840px){.missions{grid-template-columns:1fr}.trial-links{font-size:14px}.missions .cta{font-size:15px}}
