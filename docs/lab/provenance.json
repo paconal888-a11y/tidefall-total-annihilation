@@ -1,0 +1,40 @@
+{
+  "upstream": "v1.1.4",
+  "stock_archive": "e8139872c293f350af3db12f54fa2bd97b60490132706b9c64627b66ff936d76",
+  "stock_tool": "b3087a17d8e135b5fd65ddb79c7fb61dced6c6956a5509ba2ab1013cf2028ead",
+  "source_archive": "038c5ee1efca6336b59cb8f970850f41c5d7b7ef3f58e155e6730bdbf66a4b6a",
+  "verified_rs_files": 152,
+  "soak_cli": "0ed2c0dcf3cd310a72c04d5db47b03590fd898a573ca87853c6e5a4eede8338e",
+  "soak_runner": "1c7d8cf66cd97357b1fdb1396afa542c2e34db4158ee3df87d07b1ca082d9ab4",
+  "comparison_cli": "83dd5d140365c9be1c7a71efd4aa21fa5bab7ff6e5e6f4f7fe78ab95124770b4",
+  "deps": {
+    "anyhow": [
+      "libanyhow-23e0100330c7cea2.rlib",
+      "517c374fb2fcd38511dcf84220efee4e4048bf9dd27737280c2994ca55f99656"
+    ],
+    "log": [
+      "liblog-9324390c57ece389.rlib",
+      "de776049d64d682f1a0b2e0b29beb73d5193c46f5cbff75649c0085ef4e1d349"
+    ],
+    "serde": [
+      "libserde-5db027b8f4295ba3.rlib",
+      "17c1e574380579d5d99d0bcd44f95f32e04ad3649f0c1b429311c3668232404c"
+    ],
+    "serde_json": [
+      "libserde_json-0c73be5f3bd94acb.rlib",
+      "cbeab866a079f3f9b786800a4ec8fc2bcb11a33c4c639474f2fd3bbfed1b13ea"
+    ],
+    "ta_ai": [
+      "libta_ai-b85b850dff9edecd.rlib",
+      "903d89b4362f50033689547819103cacc29c5e58258cd0088adc6d9c10465f18"
+    ],
+    "ta_formats": [
+      "libta_formats-cb277afa6a99c372.rlib",
+      "0505f9beecdf829d23eecb5701c2a9ed7c82a8b4b90aa420526e3a3c00b812b3"
+    ],
+    "ta_vfs": [
+      "libta_vfs-75bb062d67d3308d.rlib",
+      "9ef7d2cc76d2a55e8442738399db7837268b91cbdb2e6c58ed8dddc1f706e528"
+    ]
+  }
+}

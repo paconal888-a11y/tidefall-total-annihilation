@@ -18,13 +18,25 @@ views.forEach((button, i) => button.addEventListener('click', () => {
   history.replaceState(null, '', '#' + pages[i].id);
 }));
 const video = $('.reel video');
+let pendingChapter = null;
+function seekChapter(){
+  if (pendingChapter === null || video.readyState < 1) return;
+  const seconds = pendingChapter;
+  if (seconds && (!video.seekable.length || video.seekable.end(video.seekable.length-1) < seconds)) return;
+  pendingChapter = null;
+  video.currentTime = seconds;
+}
+['loadedmetadata','canplay','progress','timeupdate'].forEach(type=>video.addEventListener(type,seekChapter));
+video.addEventListener('error',()=>{pendingChapter=null;});
+video.addEventListener('seeking',()=>{pendingChapter=null;});
 $('.cuebar').hidden = false;
 all('.cuebar button').forEach(cue => cue.addEventListener('click', () => {
   const bounds = video.getBoundingClientRect();
   if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
     $('.reel').scrollIntoView({block:'center'});
   }
-  video.currentTime = Number(cue.dataset.time);
+  pendingChapter = Number(cue.dataset.time);
+  seekChapter();
   video.play().catch(() => video.focus());
 }));
 const pack = $('#pack');

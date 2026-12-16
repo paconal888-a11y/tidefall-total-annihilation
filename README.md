@@ -4,11 +4,15 @@
 
 Tidefall reads the units and maps from your own **Total Annihilation** installation and runs ARM and CORE skirmishes on our modified build of [TA Reborn 1.1.4](https://github.com/Jared-woodruff/TA-Reborn/releases/tag/v1.1.4). It’s a free, unofficial single-player preview for Windows x64.
 
-[**Watch the game · 16 seconds**](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay) · [Screens and controls](https://paconal888-a11y.github.io/tidefall-total-annihilation/#interface) · [Install](https://paconal888-a11y.github.io/tidefall-total-annihilation/#install) · [한국어 안내](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html) · [Feedback](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
+[**Watch the 90-second trailer**](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay) · [Screens and controls](https://paconal888-a11y.github.io/tidefall-total-annihilation/#interface) · [Install](https://paconal888-a11y.github.io/tidefall-total-annihilation/#install) · [한국어 안내](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html) · [Feedback](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
 
-[![ARM and CORE on Painted Desert](docs/media/painted-desert.png)](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay)
+[![ARM moves out at sunset on Painted Desert](docs/media/march.png)](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay)
 
-Captured in Preview 5 with add-ons disabled. Two staged scenes with AI off, unlimited resources and faster construction. Silent, fixed 24 fps, flashing lights.
+Staged in Preview 5 with pre-positioned forces. Some scenes use faster construction or unlimited resources. Includes flashing lights, a new score and sound effects added for this trailer.
+
+Select a factory to see what’s building, how much metal and energy it draws and when it will finish. Select a mixed squad to see how many units need repair.
+
+[Compare the same scenes with TA Reborn](https://paconal888-a11y.github.io/tidefall-total-annihilation/#compare) · [36 AI test games](https://paconal888-a11y.github.io/tidefall-total-annihilation/#lab)
 
 Choose **Original TA** in the launcher for the original roster. Your first skirmish opens on Painted Desert. **Tidefall**, selected by default, adds six maps and two flagships with dedicated docks. Both modes use the same engine and keep separate saves.
 
@@ -19,6 +23,12 @@ Choose **Original TA** in the launcher for the original roster. Your first skirm
 - Check the queue, resource drain and estimated time for the next unit. Set opponent difficulty and play style independently.
 
 ## Install
+
+Once you have TA, the optional [Windows setup helper](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.1.0-preview.5/Tidefall-Setup.exe) can fetch both packages, verify each ZIP and unpack them into a new folder. It is unsigned. If Windows blocks it, use the manual steps below.
+
+[Setup source and build steps](https://github.com/paconal888-a11y/tidefall-total-annihilation/tree/main/setup) · SHA-256 `87648480700e4043e6676b7064fc67ca6a13a56495415e3f004e51a6555a3612`
+
+### Manual installation
 
 1. Install Total Annihilation from [Steam](https://store.steampowered.com/app/298030/Total_Annihilation/) or [GOG](https://www.gog.com/en/game/total_annihilation_commander_pack). Use the Commander Pack with its expansion data. We tested the Steam copy on one PC.
 2. Extract the [official TA Reborn 1.1.4 Windows x64 ZIP](https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.4/TA-Reborn-1.1.4-windows-x64.zip) and [Tidefall for Windows](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.1.0-preview.5/Tidefall-Preview-5-win64.zip) to **different folders**. Keep both. The launcher expects the x64 ZIP of that specific Reborn release.

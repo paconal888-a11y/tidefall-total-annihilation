@@ -4,11 +4,15 @@
 
 타이드폴은 PC에 설치된 **토탈 어나이얼레이션**에서 유닛과 맵을 불러와 ARM과 CORE의 스커미시를 새 3D 엔진에서 구동합니다. [TA Reborn 1.1.4](https://github.com/Jared-woodruff/TA-Reborn/releases/tag/v1.1.4)를 수정한 비공식 Windows용 싱글 플레이 시험판입니다.
 
-[게임 영상 · 16초](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay) · [게임 화면과 조작법](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#interface) · [설치 안내](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#install) · [플레이 후기](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
+[트레일러 · 90초](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay) · [게임 화면과 조작법](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#interface) · [설치 안내](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#install) · [플레이 후기](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
 
-[![Painted Desert에서 맞붙은 ARM과 CORE](docs/media/painted-desert.png)](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay)
+[![ARM 커맨더와 지상군이 출발하는 Painted Desert](docs/media/march.png)](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay)
 
-공개판에서 추가 모드를 끄고 촬영했습니다. 유닛을 미리 배치하고 건설 시간을 줄인 두 장면이며 AI는 끄고 자원은 무제한으로 설정했습니다. 무음 영상이며 섬광이 포함됩니다.
+실제 공개 시험판 5에서 연출한 장면입니다. 배치한 병력, 일부 가속 건설과 무제한 자원을 사용했습니다. 별도로 제작한 음악과 효과음이 들어 있습니다. 섬광에 주의하세요.
+
+차량 공장을 누르면 지금 조립하는 유닛과 메탈·에너지 소모량, 남은 시간이 보입니다. 부대를 선택하면 몇 기가 손상됐는지 바로 알 수 있습니다.
+
+[같은 장면에서 TA Reborn과 비교하기](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#compare) · [AI 스커미시 36판 기록](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#lab)
 
 실행기에서 **TA 원본**을 고르면 추가 모드 없이 Painted Desert에서 시작합니다. 기본 선택인 **타이드폴**은 같은 엔진에 섬 맵 6개와 기함 2척, 전용 도크를 추가합니다. 저장과 설정은 구성별로 분리됩니다.
 
@@ -19,6 +23,12 @@
 - 생산 대기열, 자원 소모량과 남은 시간을 확인할 수 있습니다. 컴퓨터 상대의 난이도와 행동 유형도 따로 정할 수 있습니다.
 
 ## 설치
+
+원작 TA를 설치한 뒤 [Windows 설치 도우미](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.1.0-preview.5/Tidefall-Setup.exe)로 두 패키지를 받을 수 있습니다. 도우미가 각 ZIP의 SHA-256을 검사하고 새 폴더에 설치합니다. 서명되지 않은 프로그램이며, Windows가 실행을 막으면 아래 수동 설치를 이용하세요.
+
+[도우미 소스와 빌드 방법](https://github.com/paconal888-a11y/tidefall-total-annihilation/tree/main/setup) · SHA-256 `87648480700e4043e6676b7064fc67ca6a13a56495415e3f004e51a6555a3612`
+
+### 수동 설치
 
 1. [Steam](https://store.steampowered.com/app/298030/Total_Annihilation/) 또는 [GOG](https://www.gog.com/en/game/total_annihilation_commander_pack)에서 보유한 Total Annihilation을 설치하세요. 확장 데이터가 포함된 Commander Pack을 권장합니다. Steam판이 설치된 PC 한 대에서 시험했습니다.
 2. [TA Reborn 1.1.4 Windows x64 공식 압축](https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.4/TA-Reborn-1.1.4-windows-x64.zip)과 [타이드폴](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.1.0-preview.5/Tidefall-Preview-5-win64.zip)을 **각각 다른 폴더**에 풀어 두세요. 실행기는 이 버전의 Reborn을 검사합니다.
