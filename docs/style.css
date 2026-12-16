@@ -26,3 +26,7 @@ footer{margin-top:76px;padding:28px 0 44px;border-top:1px solid var(--line);font
 @media(max-width:940px){.lead{width:62%}.hero img{width:86%;object-position:40% 50%}.hero:before{background:linear-gradient(90deg,#0c171e 5%,#0c171eea 28%,#0c171e66 70%,transparent)}.mapgrid{gap:15px}}
 @media(max-width:740px){body{font-size:16px}main,nav,footer{width:90vw}nav{min-height:66px}nav .bar{gap:14px}.wordmark{letter-spacing:.16em;gap:8px;font-size:13px}.wordmark svg{width:23px}.hero{display:flex;flex-direction:column;align-items:stretch}.hero img{position:static;width:100%;height:auto;aspect-ratio:1.6}.hero:before{display:none}.lead{width:auto;padding:25px 6% 34px}.lead p{font-size:17px}h1{font-size:clamp(44px,14vw,82px);margin:12px 0}.caption{display:none}.buttons{margin-top:24px}.action{padding:14px 16px}section{margin-top:48px;padding-top:23px}.twin,.mapgrid{grid-template-columns:1fr;gap:24px}.mapgrid{margin-top:20px}.mapgrid h3{margin-top:10px}.mapgrid figure{max-width:480px}footer{display:block;margin-top:45px}footer a{display:inline-block;margin-top:15px}}
 @media(max-width:410px){nav .repo{display:none}.lead .kicker{font-size:10px}.buttons{gap:16px}.buttons .action{width:100%}}
+
+.watch{display:grid;grid-template-columns:1fr 1.6fr;gap:7%;align-items:center}
+.watch p{margin-top:20px}.watch video{width:100%;height:auto;background:#050a0f;display:block}
+@media(max-width:860px){.watch{grid-template-columns:1fr;gap:20px}}
