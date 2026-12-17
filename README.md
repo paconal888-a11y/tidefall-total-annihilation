@@ -8,7 +8,7 @@ Play ARM or CORE with the units and maps from your own **Total Annihilation** in
 
 [![ARM moves out at sunset on Painted Desert](docs/media/march.png)](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay)
 
-[90-second trailer](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay) · [Interface comparison](https://paconal888-a11y.github.io/tidefall-total-annihilation/#compare) · [36 AI test games](https://paconal888-a11y.github.io/tidefall-total-annihilation/#lab) — all from **Preview 5**. The trailer uses staged forces, some accelerated construction and unlimited resources, with music and effects added. Contains flashing lights.
+[90-second trailer](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay) · [Watch on YouTube](https://youtu.be/BhYFzWdp_BY) · [Interface comparison](https://paconal888-a11y.github.io/tidefall-total-annihilation/#compare) · [36 AI test games](https://paconal888-a11y.github.io/tidefall-total-annihilation/#lab) — all from **Preview 5**. The trailer uses staged forces, some accelerated construction and unlimited resources, with music and effects added. Contains flashing lights.
 
 **Help test the beta.** [First game](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=first-game.yml) · [Two-PC co-op](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=lan-test.yml) · [Report a bug](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=playtest.md)
 
