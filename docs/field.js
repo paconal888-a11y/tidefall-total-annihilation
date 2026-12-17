@@ -23,7 +23,7 @@
   let pick=0;
   shots.forEach((btn,i)=>btn.addEventListener('click',()=>{
     pick=i;
-    const file='media/'+btn.dataset.shot+'.png';
+    const file='media/'+btn.dataset.shot+'.jpg';
     const next = new Image();
     next.onload = () => {
       if(pick!==i)return;
@@ -70,4 +70,54 @@
   }
   window.addEventListener('hashchange',reveal);
   reveal();
+})();
+
+(() => {
+  const dlg = document.getElementById('photo');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  const links = [...document.querySelectorAll('.open-shot')];
+  const frame = document.getElementById('photo-content');
+  const caption = document.getElementById('caption');
+  const full = document.getElementById('original');
+  let index = 0;
+  const display = i => {
+    index = (i + links.length) % links.length;
+    const a = links[index];
+    frame.alt = a.getAttribute('aria-label');
+    full.href = a.href;
+    frame.src = a.href;
+    caption.textContent = frame.alt;
+    document.getElementById('photo-map').textContent = (index + 1) + ' / ' + links.length + '    ' + a.dataset.map;
+  };
+  links.forEach((a, i) => a.addEventListener('click', e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    display(i);
+    dlg.showModal();
+  }));
+  dlg.querySelector('#photo-next').onclick = () => display(index + 1);
+  dlg.querySelector('#photo-prev').onclick = () => display(index - 1);
+  dlg.querySelector('#photo-close').onclick = () => dlg.close();
+  dlg.addEventListener('keydown', e => {
+    if (e.altKey || e.metaKey || e.ctrlKey) return;
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+      e.preventDefault();
+      display(index + (e.key === 'ArrowLeft' ? -1 : 1));
+    }
+  });
+  dlg.addEventListener('click', e => {
+    if (e.target === dlg) {
+      const box = dlg.getBoundingClientRect();
+      if (e.clientX < box.left || e.clientX > box.right || e.clientY < box.top || e.clientY > box.bottom) dlg.close();
+    }
+  });
+  let start;
+  frame.addEventListener('touchstart', e => {start = e.touches.length === 1 ? e.touches[0] : null;}, {passive:true});
+  frame.addEventListener('touchend', e => {
+    if (!start || e.touches.length || !e.changedTouches.length) return;
+    const dx = e.changedTouches[0].clientX - start.clientX;
+    const dy = e.changedTouches[0].clientY - start.clientY;
+    start = null;
+    if (Math.abs(dx) > Math.max(Math.abs(dy)*1.5, 52)) display(index + (dx < 0 ? 1 : -1));
+  }, {passive:true});
 })();

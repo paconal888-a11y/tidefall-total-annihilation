@@ -119,3 +119,27 @@ video::cue{font:16px "Segoe UI",sans-serif;background:#0b1013d9;color:white}
 .invite-actions button:is(:hover,:focus-visible){border-color:var(--accent);color:var(--accent)}
 @media(max-width:520px){.invite-actions{width:100%}.invite-actions button{padding-inline:9px;flex:auto}}
 @media(max-width:840px){.missions{grid-template-columns:1fr}.trial-links{font-size:14px}.missions .cta{font-size:15px}}
+
+.field-shots{padding:clamp(40px,5vw,80px) 0;border-bottom:1px solid #454942}
+.field-shots>p{margin:12px 0 24px;line-height:1.6}
+.shot-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,32px)}
+.shot-row figure{margin:0}
+.shot-row img{display:block;width:100%;height:auto}
+.shot-row figure>a{display:block;position:relative;cursor:zoom-in;overflow:hidden}
+.shot-row figure>a:after{content:"↗";position:absolute;bottom:0;right:0;padding:5px 10px;background:#0e1112cf;color:white}
+.shot-row img:hover{filter:brightness(1.1)}
+.shot-row figcaption strong{display:block;font-size:18px;margin:14px 0 2px}
+.shot-row figcaption a{color:#dec596;line-height:1.6;font-size:15px}
+#photo{margin:auto;max-width:96vw;max-height:97dvh;width:min(94vw,151vh,1920px);background:#0e1213;color:#faf6ef;padding:0;border:1px solid #52565a}
+#photo::backdrop{background:#050709eb}
+html:has(#photo[open]){overflow:hidden}
+#photo-content{width:100%;height:auto;max-height:calc(94dvh - 128px);object-fit:contain;display:block;touch-action:pan-y pinch-zoom}
+.photo-tools{display:flex;gap:10px;align-items:center;justify-content:space-between;min-height:54px;padding:0 12px;font-size:15px}
+.photo-tools span{white-space:pre-wrap;color:#e4cfaa;margin-right:auto}
+.photo-tools button,.photo-tools a{color:inherit;border:0;background:none;cursor:pointer;min-width:44px;min-height:44px;padding:5px;display:inline-flex;align-items:center;justify-content:center}
+.photo-tools button:hover,.photo-tools a:hover{color:#f3cb88;background:#22292b}
+.photo-tools p{line-height:1.5;color:#ede9df;text-align:center;padding:6px 0;font-size:15px;margin:0}
+#photo-prev,#photo-next{font-size:24px}
+.encounter video,.vessel .portrait img{height:auto;aspect-ratio:16/9;object-fit:contain}
+@media(max-width:760px){.shot-row{grid-template-columns:1fr;gap:24px}.photo-tools{font-size:13px;padding:0 5px;gap:5px}.photo-tools p{font-size:13px}.photo-tools span{white-space:normal}}
+@media(max-height:500px) and (orientation:landscape){.photo-tools{min-height:38px}.photo-tools button,.photo-tools a{min-height:36px}#photo-content{max-height:calc(94dvh - 92px)}}

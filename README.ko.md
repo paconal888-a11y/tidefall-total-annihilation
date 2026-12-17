@@ -2,29 +2,34 @@
 
 **베타 1.1 · Windows x64 · 한국어 및 영어**　[English](README.md)
 
-PC에 설치한 **토탈 어나이얼레이션**의 유닛과 전장을 불러와 ARM과 CORE로 플레이하세요. 타이드폴은 [TA Reborn 1.1.4](https://github.com/Jared-woodruff/TA-Reborn/releases/tag/v1.1.4)를 바탕으로 만든 무료 비공식 프로젝트입니다.
+ARM과 CORE의 전선을 한눈에 살피다 전차 뒤로 시점을 낮춰 보세요. 타이드폴은 [TA Reborn 1.1.4](https://github.com/Jared-woodruff/TA-Reborn/releases/tag/v1.1.4)를 바탕으로 만든 무료 비공식 모드입니다. **토탈 어나이얼레이션 원작과 확장팩**을 설치해야 유닛과 전장, 임무를 불러올 수 있습니다.
 
-[**Windows 설치 도우미**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.1/Tidefall-Setup.exe) · [**수동 설치용 ZIP**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.1/Tidefall-Beta-1.1-Windows-x64.zip) · [배포 내역](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/v0.2.0-beta.1.1) · [협동전 안내](LAN.ko.md) · [플레이 후기](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
+[**Windows 설치 도우미**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.1/Tidefall-Setup.exe) · [**수동 설치 안내**](#수동-설치) · [배포 내역](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/v0.2.0-beta.1.1) · [협동전 안내](LAN.ko.md) · [플레이 후기](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
+
+설치 도우미는 타이드폴과 TA Reborn을 함께 내려받습니다. 다운로드는 약 407 MiB이며 빈 공간 1.5 GiB가 필요합니다. 직접 설치할 때도 ZIP 두 개가 필요합니다. Escalation은 설치하지 않아도 됩니다.
 
 [![Caldera Reach에서 이온 주포를 발사하는 데우스와 두 함대](docs/media/breakwater.jpg)](https://youtu.be/cXgJt7OKyD4)
 
-**Breakwater · 베타 1.1 트레일러 · 1분 24초** · [YouTube에서 보기](https://youtu.be/cXgJt7OKyD4) · [한국어 자막으로 바로 보기](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay)
+**Breakwater · 베타 1.1 트레일러 · 1분 24초** · [YouTube에서 보기](https://youtu.be/cXgJt7OKyD4) · [한국어 자막으로 바로 보기](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay) · [게임 화면 6장](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#shots)
 
-커맨더의 기지 건설과 전차 생산부터 Painted Desert의 528기 교전, Greenhaven의 공중전까지 따라가 보세요. 함선 100척과 항공기 52대가 모인 Caldera Reach에서 CORE 기함 데우스가 ARM 기함 펠라고스의 위상 방어막을 향해 이온포를 발사합니다.
+- [00:22 · 지상전](https://youtu.be/cXgJt7OKyD4?t=22) — Painted Desert에 집결한 528기
+- [00:36 · 공중전](https://youtu.be/cXgJt7OKyD4?t=36) — Greenhaven 숲 위를 낮게 나는 건십 편대
+- [00:49 · 함대전](https://youtu.be/cXgJt7OKyD4?t=49) — Caldera Reach에서 맞붙은 함선 100척과 항공기 52대
+- [01:08 · 이온포](https://youtu.be/cXgJt7OKyD4?t=68) — 데우스의 이온포가 펠라고스의 보호막을 강타하는 순간
 
-섬광에 주의하세요. 베타 1.1에서 병력을 미리 배치하고 자유 시점으로 촬영했습니다. 일부 장면은 건설을 앞당기거나 자원 제한을 풀었습니다. 색을 보정하고 음악과 효과음을 추가했습니다.
+**강한 섬광에 주의하세요.** 베타 1.1에서 병력 배치와 카메라 동선을 연출했습니다. 게임이 표적을 선택하고 피해를 계산합니다. 일부 장면은 건설 속도를 높이거나 자원 제한을 풀고 촬영했습니다. 편집 과정에서 색을 보정하고 음악과 효과음을 더했습니다.
 
-**공개 시험판 5 기록** · [화면 비교](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#compare) · [AI 스커미시 36판 기록](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#lab)
+[베타 1.1 AI 대전 결과](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#lab) · [공개 시험판 5와 TA Reborn 화면 비교](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#compare)
 
-**첫 플레이를 도와주세요.** [첫 판 후기](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=first-game.yml) · [두 PC 협동전](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=lan-test.yml) · [버그 신고](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=playtest.md)
+**테스트 참여** [첫 판 후기](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=first-game.yml) · [두 PC 협동전](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=lan-test.yml) · [버그 신고](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=playtest.md)
 
-설치가 막힌 경우에도 알려 주세요. 두 설문 모두 두 항목을 선택하면 제출할 수 있습니다. 공개 글에는 이름, 주소와 로그를 올리지 마세요.
+첫 판 후기와 협동전 결과는 각각 두 항목만 고르면 됩니다. 설치가 막힌 경우에도 알려 주세요. GitHub에 공개되는 글이므로 이름, IP 주소, 파일 경로와 로그는 빼 주세요.
 
 ## 첫 전투
 
-**TA 원본**을 고르면 설치한 원작의 유닛과 전장으로 플레이합니다. **타이드폴**을 고르면 전장 8개와 양 진영의 기함 및 전용 도크가 추가됩니다. 첫 스커미시는 Caldera Reach에서 열립니다. 새 8인용 전장을 찾는다면 굽은 육로를 놓고 겨루는 **Blackwater Divide**나 호수 사이로 넓은 전선이 펼쳐지는 **Copper Meridian**을 검색해 보세요.
+**TA 원본**으로 익숙한 유닛과 전장을 불러오거나, **타이드폴**로 전장 8개와 양 진영의 기함·전용 도크를 추가하세요. 해전을 원한다면 첫 전장 Caldera Reach에서 시작해 보세요. 육상전은 좁은 길목을 지키는 **Blackwater Divide**나 호수 사이로 전선이 길게 펼쳐지는 **Copper Meridian**을 추천합니다. 두 전장 모두 시작 지점이 8곳입니다.
 
-- 왼쪽 클릭으로 선택하고 오른쪽 클릭으로 명령합니다. 휠로 확대하고 F5로 자유 시점과 고전 시점을 전환합니다.
+- 왼쪽 클릭으로 선택하고 오른쪽 클릭으로 명령합니다. 휠로 확대·축소하고, 가운데 버튼을 누른 채 끌어 시점을 이동합니다. 오른쪽 버튼을 누른 채 끌면 시점이 회전합니다. F5로 자유 시점과 고전 시점을 전환합니다.
 - 공장을 선택하면 생산 대기열과 자원 소모량, 남은 시간이 보입니다. 자원 막대에 마우스를 올리면 수입과 지출을 비교할 수 있습니다.
 - 손상된 유닛과 대기 중인 기동 건설 유닛을 함께 선택하고 화면 하단의 부대 상태창을 오른쪽 클릭하면 최대 16기의 수리를 맡깁니다.
 - **정복전**에서는 영토를 골라 여러 전투를 이어갑니다. **캠페인**에서는 설치된 원작의 임무를 엽니다.
@@ -33,7 +38,7 @@ PC에 설치한 **토탈 어나이얼레이션**의 유닛과 전장을 불러�
 
 Windows x64, .NET Framework 4.8, TA Reborn을 구동할 수 있는 그래픽 카드와 확장 데이터가 포함된 원작 TA가 필요합니다. [Steam Commander Pack](https://store.steampowered.com/app/298030/Total_Annihilation/)이 설치된 PC 한 대에서 시험했습니다. [GOG판](https://www.gog.com/en/game/total_annihilation_commander_pack)은 아직 검증하지 않았습니다.
 
-[Windows 설치 도우미](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.1/Tidefall-Setup.exe)를 이용하면 필요한 ZIP 두 개를 받아 SHA-256을 확인한 뒤 새 폴더에 압축을 풉니다. 설치가 끝나면 `Tidefall\launch\Tidefall.exe`를 여세요. 실행 파일에는 코드 서명이 없습니다. Windows가 도우미 실행을 막으면 아래 순서대로 수동 설치하세요.
+[Windows 설치 도우미](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.1/Tidefall-Setup.exe)를 이용하면 필요한 ZIP 두 개를 받아 SHA-256을 확인한 뒤 새 폴더에 압축을 풉니다. 설치가 끝나면 **폴더 열기**를 누르고 `Tidefall\launch\Tidefall.exe`를 실행하세요. 두 경로를 확인한 뒤 **파일 검사 → 스커미시 → 스커미시 시작**을 선택하세요. 실행 파일에는 코드 서명이 없습니다. Windows가 도우미 실행을 막으면 아래 순서대로 수동 설치하세요.
 
 [설치 도우미 해시](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.1/Setup-SHA256.txt) · [도우미 소스](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.1/Tidefall-Setup-source.zip) · [빌드 방법](setup/README.md)
 
@@ -47,16 +52,18 @@ PowerShell의 `Get-FileHash`로 타이드폴 ZIP의 해시를 구해 [SHA256SUMS
 
 ## LAN 협동전
 
+**시험 중인 기능입니다.** 한 PC에서 게임 두 개를 연결해 동기화를 시험했습니다. 두 대의 PC 사이 연결과 인터넷 플레이는 아직 검증하지 않았습니다.
+
 두 PC에서 같은 베타 1.1과 원작 데이터, 게임 구성을 준비하고 **협동 · 대전**을 여세요. 서로 다른 이름을 입력한 뒤 한 사람이 방을 만들고 다른 사람이 참가합니다. 시작 지점이 4개 이상인 전장에서 두 사람이 자리에 앉으면 호스트가 **2인 협동 · AI 2명**을 선택할 수 있습니다. 설정을 바꾼 뒤에는 다시 준비 완료를 눌러 주세요.
 
-한 PC에서 게임 두 개를 연결해 동기화를 시험했습니다. 두 대의 PC 사이 연결과 인터넷 플레이는 아직 검증하지 않았습니다. [협동전 안내](LAN.ko.md) · [전투 기록 비교 도구](Tidefall-LAN.ps1)
+[협동전 안내](LAN.ko.md) · [전투 기록 비교 도구](Tidefall-LAN.ps1)
 
 <details>
 <summary>선택 콘텐츠 · 추가 전장과 기함 건조</summary>
 
-[맵 미리보기](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#maps) · [기함 비교](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#fleet) · [공개 시험판 5 해전 영상](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#watch)
+[맵 미리보기](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#maps) · [기함 비교](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#fleet) · [함대전 영상](https://youtu.be/cXgJt7OKyD4?t=49)
 
-**건설선** 또는 **고급 건설기**의 건설 목록에서 **기함 도크**를 찾으세요. 깊은 바다에 양쪽 출항로를 비워 두고 도크를 완성한 뒤 생산 목록 첫 페이지에서 기함을 주문하세요. 도크 건설에는 양쪽 모두 메탈 6,800과 에너지 57,200이 듭니다.
+**건설선** 또는 **고급 건설 항공기**의 건설 목록에서 **기함 도크**를 찾으세요. 깊은 바다에 양쪽 출항로를 비워 두고 도크를 완성한 뒤 생산 목록 첫 페이지에서 기함을 주문하세요. 도크 건설에는 양쪽 모두 메탈 6,800과 에너지 57,200이 듭니다.
 
 | 진영 | 기함 | 내구도 | 보호막 | 메탈 | 에너지 |
 |---|---|---:|---:|---:|---:|
