@@ -6,9 +6,15 @@ PC에 설치한 **토탈 어나이얼레이션**의 유닛과 전장을 불러�
 
 [**Windows 설치 도우미**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.1/Tidefall-Setup.exe) · [**수동 설치용 ZIP**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.1/Tidefall-Beta-1.1-Windows-x64.zip) · [배포 내역](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/v0.2.0-beta.1.1) · [협동전 안내](LAN.ko.md) · [플레이 후기](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
 
-[![해 질 무렵 Painted Desert에서 출발하는 ARM 지상군](docs/media/march.png)](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay)
+[![Caldera Reach에서 이온 주포를 발사하는 데우스와 두 함대](docs/media/breakwater.jpg)](https://youtu.be/cXgJt7OKyD4)
 
-[90초 트레일러](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay) · [화면 비교](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#compare) · [AI 스커미시 36판 기록](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#lab)은 모두 **공개 시험판 5**의 자료입니다. 영상은 병력을 미리 배치하고 일부 장면에 건설 가속과 무제한 자원을 적용했습니다. 음악과 효과음을 따로 넣었습니다. 섬광에 주의하세요.
+**Breakwater · 베타 1.1 트레일러 · 1분 24초** · [YouTube에서 보기](https://youtu.be/cXgJt7OKyD4) · [한국어 자막으로 바로 보기](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay)
+
+커맨더의 기지 건설과 전차 생산부터 Painted Desert의 528기 교전, Greenhaven의 공중전까지 따라가 보세요. 함선 100척과 항공기 52대가 모인 Caldera Reach에서 CORE 기함 데우스가 ARM 기함 펠라고스의 위상 방어막을 향해 이온포를 발사합니다.
+
+섬광에 주의하세요. 베타 1.1에서 병력을 미리 배치하고 자유 시점으로 촬영했습니다. 일부 장면은 건설을 앞당기거나 자원 제한을 풀었습니다. 색을 보정하고 음악과 효과음을 추가했습니다.
+
+**공개 시험판 5 기록** · [화면 비교](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#compare) · [AI 스커미시 36판 기록](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#lab)
 
 **첫 플레이를 도와주세요.** [첫 판 후기](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=first-game.yml) · [두 PC 협동전](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=lan-test.yml) · [버그 신고](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=playtest.md)
 

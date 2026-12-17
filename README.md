@@ -6,9 +6,15 @@ Play ARM or CORE with the units and maps from your own **Total Annihilation** in
 
 [**Windows setup**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.1/Tidefall-Setup.exe) · [**Manual download**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.1/Tidefall-Beta-1.1-Windows-x64.zip) · [Release notes](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/v0.2.0-beta.1.1) · [LAN co-op](#lan-co-op) · [Player discussion](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
 
-[![ARM moves out at sunset on Painted Desert](docs/media/march.png)](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay)
+[![Deus fires its ion cannon across the fleets at Caldera Reach](docs/media/breakwater.jpg)](https://youtu.be/cXgJt7OKyD4)
 
-[90-second trailer](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay) · [Watch on YouTube](https://youtu.be/BhYFzWdp_BY) · [Interface comparison](https://paconal888-a11y.github.io/tidefall-total-annihilation/#compare) · [36 AI test games](https://paconal888-a11y.github.io/tidefall-total-annihilation/#lab) — all from **Preview 5**. The trailer uses staged forces, some accelerated construction and unlimited resources, with music and effects added. Contains flashing lights.
+**Breakwater · Beta 1.1 trailer · 1 min 24 sec** · [Watch on YouTube](https://youtu.be/cXgJt7OKyD4) · [Watch with English or Korean subtitles](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay)
+
+Follow the Commander from the first build order to a 528-unit battle on Painted Desert. Fly over the ridge on Greenhaven, then join 100 ships and 52 aircraft at Caldera Reach as the CORE flagship Deus fires its Perihelion ion cannon at the phase shield of ARM’s Pelagos.
+
+Flashing lights. Filmed in Beta 1.1 with staged forces and a free camera. Some scenes use faster construction or unlimited resources. We graded the footage and added music and sound effects.
+
+**Preview 5 archive** · [Interface comparison](https://paconal888-a11y.github.io/tidefall-total-annihilation/#compare) · [36 AI test games](https://paconal888-a11y.github.io/tidefall-total-annihilation/#lab)
 
 **Help test the beta.** [First game](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=first-game.yml) · [Two-PC co-op](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=lan-test.yml) · [Report a bug](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=playtest.md)
 

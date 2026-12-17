@@ -52,7 +52,7 @@
   trailer.addEventListener('timeupdate',()=>{
     const now=trailer.currentTime;
     chapters.forEach((b,i)=>{
-      if(now>=+b.dataset.time && now<(+(chapters[i+1]?.dataset.time||76)))b.setAttribute('aria-current','true');
+      if(now>=+b.dataset.time && now<Number(chapters[i+1]?.dataset.time ?? trailer.duration))b.setAttribute('aria-current','true');
       else b.removeAttribute('aria-current');
     });
   });
