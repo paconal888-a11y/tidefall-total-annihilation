@@ -1,1 +1,2 @@
+4b1e8b79739ab7fd0332888dc560c3f42900f8677ef93ab740c2e99b643ed704  Tidefall-2.0-Media.zip
 cf0ce09d0332069bb0c652b7e7ad8bc44c3cf2c5156f53b405db7d916233cf1e  Tidefall-Beta-1.3-Media.zip
