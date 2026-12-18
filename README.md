@@ -1,117 +1,79 @@
 # Tidefall · Total Annihilation in 3D
 
-**Beta 1.3 · Windows x64 · English and Korean**　[한국어](README.ko.md)
+**2.0 · Windows x64 · English and Korean**　[한국어](README.ko.md)
 
-Command ARM or CORE on the maps you remember. Zoom from a classic overhead view to the waterline and watch a destroyer cover your tanks as they cross the shore. Tidefall is a free, unofficial fork of [TA Reborn 1.1.4](https://github.com/Jared-woodruff/TA-Reborn/releases/tag/v1.1.4). Reborn provides the 3D engine and reads the units, maps and campaigns from **your installed copy of Total Annihilation and its expansions**.
+A column of ARM tanks is closing on a CORE fusion plant. Your Brawlers could reach it first, but a flak tower covers the approach. Do you send the tanks ahead to clear the tower, time a strike from three directions, or hit the plant and pull everyone out?
 
-[**Windows setup**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.3/Tidefall-Setup.exe) · [**Manual installation**](#manual-installation) · [Release notes](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/v0.2.0-beta.1.3) · [LAN co-op](#lan-co-op) · [Player discussion](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
+Tidefall builds on [TA Reborn 1.1.4](https://github.com/Jared-woodruff/TA-Reborn/releases/tag/v1.1.4), the 3D engine that reads the units, maps and campaigns from **your own Total Annihilation installation**. You can play the familiar roster in **Original TA**, or choose **Tidefall** for eight additional battlefields, new fleet tactics and two faction flagships.
 
-Setup downloads both Tidefall and TA Reborn (about 407 MiB total). Leave 1.5 GiB free. Manual installation also requires both ZIPs. You do not need Escalation.
+[**Windows setup**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Tidefall-Setup.exe) · [**Download for Windows**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Tidefall-2.0-Windows-x64.zip) · [Install](#install) · [Release notes](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/v2.0.0) · [Player discussion](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
 
-## Can you get all three to fire within five seconds?
+[![Tidefall 2.0 Breach drill. The attack lines of six units converge on a tower before reaching the fusion plant.](https://paconal888-a11y.github.io/tidefall-total-annihilation/media/breach-20-en.png)](https://paconal888-a11y.github.io/tidefall-total-annihilation/#orders)
 
-Three Stumpies are heading for a CORE fusion plant on Blackwater Divide. Two Brawlers could get there first, well ahead of the destroyer. Do you want the earliest possible hit or a short burst of fire from land, sea and air?
-
-[![Three tanks, two gunships and a destroyer target a CORE fusion plant in the Beta 1.3 drill](docs/media/joint-plan-en.png)](docs/media/joint-contact-en.png)
-
-1. Open **Joint strike drill** in the launcher. Your six units are already selected. Point at the enemy reactor on the right.
-2. Press **Shift + Alt + J** to preview departures. The tanks can start now. The destroyer waits 11 seconds and the gunships wait 12.
-3. Press **Alt + J** to issue the orders. The game measures the gap between the first shots from each arm. Reopen the drill and right-click the reactor instead. Which order would you use if the target could move?
-
-On this fixed setup we saw a gap of **1.17 seconds** with Joint Strike and **13.27–13.60 seconds** with a regular attack across four order timings. [See the result in game](docs/media/joint-contact-en.png). These are firing times. Turning, terrain and target movement still affect the engagement.
-
-The same shortcuts work in **Tidefall single-player skirmishes**. Select at least two mobile combat units and point at a visible enemy. A strike replaces the participating units’ current orders. A fresh move or attack order overrides the wait. The maximum delay is 20 seconds.
-
-## What Tidefall adds
-
-- Eight large battlefields, two faction flagships and dedicated docks in Tidefall mode.
-- A factory queue you can edit mid-build. Left-click a waiting unit to move one to the front or right-click to remove one. The unit under construction keeps its progress.
-- Shield charge and recovery indicators, distinct flak bursts and underwater impacts, and a group repair command.
-
-[**Tell us about your first strike**](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1) · [Installation](#install) · [Screenshots](https://paconal888-a11y.github.io/tidefall-total-annihilation/#shots)
-
-## Earlier gameplay
-
-[![Deus fires its ion cannon across the fleets at Caldera Reach](docs/media/breakwater.jpg)](https://youtu.be/cXgJt7OKyD4)
-
-**Breakwater · Beta 1.1 trailer · 1 min 24 sec** · [Watch on YouTube](https://youtu.be/cXgJt7OKyD4) · [Watch with English or Korean subtitles](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay) · [In-game screenshots](https://paconal888-a11y.github.io/tidefall-total-annihilation/#shots)
-
-- [00:22 · Ground](https://youtu.be/cXgJt7OKyD4?t=22) — 528 units on Painted Desert
-- [00:36 · Air](https://youtu.be/cXgJt7OKyD4?t=36) — Gunships skim the trees on Greenhaven
-- [00:49 · Sea](https://youtu.be/cXgJt7OKyD4?t=49) — 100 ships and 52 aircraft at Caldera Reach
-- [01:08 · Impact](https://youtu.be/cXgJt7OKyD4?t=68) — The ion beam from Deus hits the shield on Pelagos
-
-**Flashing lights.** We staged the opening forces and camera moves in Beta 1.1. The game handled targeting and damage. Some shots use faster construction or unlimited resources. We added colour grading, music and effects.
-
-[Beta 1.1 AI match results](https://paconal888-a11y.github.io/tidefall-total-annihilation/#lab) · [Compare the Preview 5 interface with TA Reborn](https://paconal888-a11y.github.io/tidefall-total-annihilation/#compare)
-
-**Playtest feedback** [First game](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=first-game.yml) · [Two-PC co-op](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=lan-test.yml) · [Report a bug](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=playtest.md)
-
-The first two forms each take two selections. You can report an installation failure, too. GitHub issues are public. Please omit names, IP addresses, file paths and logs.
+*Blackwater Divide · In-game screenshot from the 2.0 Breach drill. The red lines lead through the tower to the fusion plant.*
 
 ## Your first match
 
-Choose **Original TA** for the familiar roster and maps. Choose **Tidefall** for eight more maps, two flagships and their docks. Start at Caldera Reach for naval combat. For a land battle, search for **Blackwater Divide** to defend a winding causeway or **Copper Meridian** to fight between the lakes. Both support eight starting positions.
+Open **Breach drill** in the launcher. Point at the enemy fusion plant on the right and hold **Shift + Alt + B** to see which defense your units will take out first. Release the keys and press **Alt + B** to attack. Restart the drill and try **Alt + G** on the same target. Watch which units make it back to their starting positions.
 
-- Left-click to select and right-click to order. Zoom with the wheel, drag with the middle button to pan and drag with the right button to rotate. Press F5 to switch between free and classic views.
-- Select a factory to see its queue, resource draw and time to completion. Hover over a resource bar to spot a shortfall.
-- Select damaged units and idle mobile constructors together. Right-click the group status panel at the bottom to assign repairs to up to 16 units.
-- Open **Conquest** to link battles across territories, or **Campaign** for missions available in your TA installation.
+In a **single-player Tidefall skirmish**, left-click to select and right-click to give orders. Select at least two mobile combat units and point at a visible enemy for the first three tactics. Hold **Shift** with any shortcut to preview the plan.
+
+| Order | What your units do |
+| --- | --- |
+| **Alt + J** · Joint strike | Slower units set out first. Faster units wait up to 20 seconds. Try the Joint strike drill to compare the first shots from land, sea and air. |
+| **Alt + B** · Breach | Attack a nearby defense before the main target. With aircraft selected, anti-air defenses take priority. |
+| **Alt + G** · Strike and return | Each unit moves back to its own starting point after the attack. A new order cancels the return. Obstacles and losses can interrupt it. |
+| **Alt + E** · Escort | Select surface warships and aircraft, then point at a friendly surface combat ship. In open water, escorts spread ahead and to either side. Aircraft guard normally. |
+
+Try **Copper Meridian** for a land offensive between the lakes or **Blackwater Divide** for a fight over the causeway. When a new threat appears, left-click a waiting unit in a factory queue to bring it to the front. Construction already in progress continues.
+
+### A fight for the wreck
+
+On **Caldera Reach**, take a construction ship or advanced constructor into deep water. Give the flagship yard room at both ends. ARM builds **Pelagos**, CORE builds **Deus**.
+
+A penetrating hit can knock out the main weapon, propulsion, sensors or shield generator. A damaged drive still gives you 40% speed. Turn away, cover the retreat and repair the hull. If a component goes eight seconds without another hit, automatic repairs begin. It comes back online at 30% integrity.
+
+A ship lost at sea can leave a wreck on the seabed. Send a constructor to reclaim it before the next salvo destroys it. A Deus wreck yields up to **9,600 metal** and Pelagos **8,900** before income modifiers or storage limits.
+
+### Watch the opening shot again
+
+In a recorded battle, press **−6s** to watch the last six seconds at quarter speed. Playback returns to the previous speed at the original point. Allow time for the battlefield to reload when rewinding.
 
 ## Install
 
-You need Windows x64, .NET Framework 4.8, a GPU that runs TA Reborn and your own copy of Total Annihilation with expansion data. We tested the [Steam Commander Pack](https://store.steampowered.com/app/298030/Total_Annihilation/) on one PC. The [GOG edition](https://www.gog.com/en/game/total_annihilation_commander_pack) is untested.
+You need Windows x64, .NET Framework 4.8, a GPU capable of running TA Reborn, and **Total Annihilation with its expansions**. Keep the original game, TA Reborn and Tidefall in separate folders. Tidefall does not require or bundle TA Escalation. These Windows binaries are unsigned.
 
-The optional [setup helper](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.3/Tidefall-Setup.exe) downloads the two required ZIPs, verifies their SHA-256 hashes and extracts them into a new folder. Choose **Open folder**, run `Tidefall\launch\Tidefall.exe` and check the game folders. Select **Verify files**, then **Joint strike drill** or **Skirmish → Open Skirmish**. The binaries are unsigned. If Windows blocks setup, use the manual steps below.
+Run [Windows setup](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Tidefall-Setup.exe) and select **Install**. Allow 2 GiB free space. The helper downloads Tidefall and TA Reborn, checks their SHA-256 hashes and extracts them into a new folder. To reuse existing ZIPs, place them beside the helper with their original names. Choose **Open folder**, run Tidefall.exe and continue from step 2 below.
 
-[Setup checksums](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.3/Setup-SHA256.txt) · [Setup source](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.3/Tidefall-Setup-source.zip) · [Build instructions](setup/README.md)
+[Setup hashes](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Setup-SHA256.txt) · [Setup source](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Tidefall-Setup-source.zip) · [Build instructions](setup/README.md)
 
 ### Manual installation
 
-1. Extract [TA Reborn 1.1.4 for Windows x64](https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.4/TA-Reborn-1.1.4-windows-x64.zip) and [Tidefall Beta 1.3](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.3/Tidefall-Beta-1.3-Windows-x64.zip) into separate folders. Keep both. Leave your original TA and previous Tidefall installations intact.
-2. Open `Tidefall\launch\Tidefall.exe`. Choose the TA folder with `totala1.hpi` and `totala2.hpi` and the Reborn folder with `ta-reborn.exe` and `assets`.
-3. Select **Verify files**, then **Tidefall → Skirmish → Open Skirmish**. Allow a few minutes for models to load the first time. The launcher offers lower graphics settings for a single session.
+1. Extract the official [TA Reborn 1.1.4 Windows x64 ZIP](https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.4/TA-Reborn-1.1.4-windows-x64.zip) and [Tidefall 2.0](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Tidefall-2.0-Windows-x64.zip) into separate new folders. Keep both. [Check the release hashes](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/SHA256SUMS.txt).
+2. Open `Tidefall\launch\Tidefall.exe`. If needed, select the TA folder containing `totala1.hpi` and `totala2.hpi`, then the Reborn folder containing `ta-reborn.exe` and `assets`.
+3. Select **Verify files**. Open a drill or choose **Tidefall → Skirmish → Open Skirmish**.
 
-Use PowerShell’s `Get-FileHash` to compare the Tidefall ZIP with [SHA256SUMS.txt](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.3/SHA256SUMS.txt).
+Start a new match. Use the original version for older saves and replays. The new profile lives under `%LOCALAPPDATA%\Tidefall\Release20Public`. Automatic resolution scaling adjusts the 3D battlefield during heavy action while keeping text and UI at window resolution.
 
 ## LAN co-op
 
-**Experimental.** In three automated matches with two local TCP peers on one PC, all 1,920 state checks matched. Separate PCs and internet play remain untested.
+**Experimental. We have not verified a match across two physical PCs.** Use matching builds, game data and modes. The co-op preset pairs two players against two computer opponents. The four tactical shortcuts above are for single-player. [LAN guide](LAN.md) · [Report a two-PC session](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=lan-test.yml)
 
-Choose **Co-op / Versus** on both PCs with matching Beta 1.3 packages, TA data and game settings. Use different player names. Host a LAN game and have the second player join. With two seated players and at least four starting positions, use the two-player co-op preset to add two computer opponents. Ready up after changes.
+## Earlier gameplay
 
-[LAN guide](LAN.md) · [한국어](LAN.ko.md) · [Optional log comparison tool](Tidefall-LAN.ps1)
+Compare the Beta 1.3 Joint strike drill. [Approach plan](docs/media/joint-plan-en.png) · [First contact](docs/media/joint-contact-en.png)
 
-<details>
-<summary>Optional maps and flagships</summary>
+[![A fleet engagement at Caldera Reach in Beta 1.1](docs/media/breakwater.jpg)](https://youtu.be/cXgJt7OKyD4)
 
-[Map gallery](https://paconal888-a11y.github.io/tidefall-total-annihilation/#maps) · [Compare flagships](https://paconal888-a11y.github.io/tidefall-total-annihilation/#fleet) · [Fleet battle](https://youtu.be/cXgJt7OKyD4?t=49)
+[Breakwater · Beta 1.1 trailer](https://youtu.be/cXgJt7OKyD4) · [Screenshots from earlier builds](https://paconal888-a11y.github.io/tidefall-total-annihilation/#shots) · [Previous release guide](https://github.com/paconal888-a11y/tidefall-total-annihilation/blob/e3cb7ba83d655e4dd85c5e3a6d4d55d3fad81bf7/README.md) · [Earlier media credits](https://github.com/paconal888-a11y/tidefall-total-annihilation/blob/e3cb7ba83d655e4dd85c5e3a6d4d55d3fad81bf7/NOTICE.md)
 
-Send a **Construction Ship** or **Adv. Construction Aircraft** to deep water. Find **Flagship Dock** in its build menu, leave the exits clear, then select the finished dock to build a ship. Your faction’s flagship is on the first page of the dock’s production menu.
-
-| Side | Ship | Hull | Shield | Metal | Energy |
-|---|---|---:|---:|---:|---:|
-| ARM | Pelagos | 241,000 | 121,000 | 44,500 | 795,000 |
-| CORE | Deus | 320,000 | 96,000 | 48,000 | 820,000 |
-
-**Pelagos** is the faster ship with layered air cover. **Deus** carries an ion array, wide shield and nearby repair support. Each dock costs 6,800 metal and 57,200 energy.
-
-| Caldera Reach · 4 starts | Frostwake Strait · 6 | Vesper Sound · 8 |
-|---|---|---|
-| ![Caldera Reach](docs/media/caldera.png) | ![Frostwake Strait](docs/media/frostwake.png) | ![Vesper Sound](docs/media/vesper.png) |
-
-Also included are Ashen Caldera (8 starts), Driftglass Sound (8) and Viridian Cross (10).
-
-**Open Annihilation players** can [pick a standalone map](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/maps-oa-1.0) and [compare starts with other players](https://github.com/orgs/open-annihilation/discussions/103). The map files contain terrain only. All eight are included in Beta 1.3.
-
-</details>
+**Flashing lights.** The trailer uses staged starting forces and camera moves, some accelerated construction or unlimited resources, and edited colour, music and effects.
 
 ## Saves and feedback
 
-Start a new match in Beta 1.3. Open old saves and replays in their original version. Profiles are separate under `%LOCALAPPDATA%\Tidefall\Beta13Public`, with `base` for Original TA, `sectors` for Tidefall and `drill` for practice. The download excludes the original game, upstream Reborn assets, Escalation and private add-ons.
+[First match](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=first-game.yml) · [Report a bug](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=playtest.md). Include the map, side, mode and steps. GitHub issues are public. Leave out names, addresses, private paths, logs and game archives.
 
-[Report a problem](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new/choose) with your map, side, difficulty, game mode and steps. Remove names and personal paths. Please keep game archives and saves private.
+[Modified engine source and build instructions](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Tidefall-2.0-engine-source.zip) · [Launcher source](launch/Tidefall.cs) · [GPL licence](LICENSE) · [Notices and credits](NOTICE.md). GitHub’s automatic source archive covers this repository only. Download the separate engine source ZIP to rebuild the game.
 
-[Engine source, build script and locked dependencies](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v0.2.0-beta.1.3/Tidefall-Beta-1.3-engine-source.zip) · [Launcher source](launch/Tidefall.cs) · [Notices](NOTICE.md). The engine source is a separate release asset. GitHub’s automatic source archives cover this repository only.
+This is an unofficial fan project. Total Annihilation belongs to its rights holders. The original TA archives and upstream Reborn assets are supplied separately by their respective owners. AI tools assisted with development, testing and writing.
 
-AI tools assisted with development, testing and writing. Total Annihilation belongs to its respective rights holders. Tidefall is independent of the original publisher and the TA Reborn team.

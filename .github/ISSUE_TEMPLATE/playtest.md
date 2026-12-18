@@ -1,7 +1,7 @@
 ---
 name: Playtest feedback / 플레이 의견
 about: Report bugs, performance or balance issues · 버그, 성능 또는 밸런스
-title: "[Beta 1.3] "
+title: "[Tidefall 2.0] "
 ---
 
 **Version, mode and game data / 버전, 플레이 모드, 게임 구성**

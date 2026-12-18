@@ -1,25 +1,12 @@
-# 타이드폴 베타 1.3 설치 도우미 검증
+# 설치 도우미 오프라인 검사 절차 / Offline setup checks
 
-2026년 12월 18일 · Windows x64 · 로컬 설치 전용 시험
+이 절차는 해당 버전의 플레이 ZIP과 공식 TA Reborn 1.1.4 ZIP이 있는 Windows x64 PC에서 진행합니다. 온라인 다운로드, 게임 실행 및 두 PC의 LAN 플레이는 이 검사의 범위에 포함되지 않습니다.
 
-새 설치 도우미를 .NET Framework C# 컴파일러로 빌드했다. 원래 게임과 설정이 없는 격리된 설치 대상에 공개용 타이드폴 ZIP과 TA Reborn 1.1.4 원본 ZIP을 두고 명령줄에서 오프라인 설치를 시험했다. 이 시험에서는 네트워크 다운로드나 사용자 화면을 조작하지 않았다.
+1. 임시 사용자 경로에서 도우미를 빌드하고 `--install --offline`으로 시작합니다.
+2. ZIP이 비어 있는 폴더와 정상 파일의 길이만 맞춘 손상본을 각각 지정합니다. 오류로 중단되고 설치 대상이 생기지 않아야 합니다.
+3. 원래 이름의 ZIP 두 개로 새 폴더에 설치합니다. 같은 폴더로 다시 설치하면 중단되어야 합니다.
+4. 설치 폴더의 모든 파일을 각 ZIP의 원본과 SHA-256으로 대조합니다.
+5. 설치된 실행기의 `--check`로 원본, 타이드폴, 합동 공격 훈련, 돌파 공격 훈련을 검사합니다.
 
-| 시험 | 결과 |
-| --- | --- |
-| ZIP이 없는 상태 | 종료 코드 2, 설치 폴더 미생성 |
-| 같은 길이지만 해시가 다른 파일 | 종료 코드 2, 설치 폴더 미생성 |
-| 두 ZIP을 이용한 정상 설치 | 종료 코드 0, 공개판 62개 파일 모두 ZIP과 바이트 일치 |
-| 이미 설치된 경로로 재시도 | 종료 코드 2, 기존 실행기 보존 |
-| 설치된 실행기의 파일 검사 | TA 원본, 타이드폴, 합동 공격 훈련 모두 통과 |
+Use a new local profile and the two original ZIPs. Exercise the missing and corrupted ZIP cases with `--install --offline`, then install valid archives and check that an existing destination is refused. Compare every extracted file with its archive by SHA-256. Run the installed launcher with `--check` for both modes and both drills. This procedure does not test online downloads, gameplay or LAN connectivity.
 
-기본 설치 폴더와 설정 경로는 별도다. [사용법과 파일 해시](README.md)를 참고한다.
-
-## 공개 후 온라인 설치
-
-2026년 12월 18일에 [GitHub 공개 배포 페이지](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/v0.2.0-beta.1.3)에서 설치 도우미를 다시 내려받아 빌드 결과와 SHA-256을 비교했다. ZIP이 없는 새 폴더에서 명령줄로 도우미를 실행해 타이드폴과 TA Reborn 1.1.4를 모두 내려받고 설치했다.
-
-- 설치 도우미가 정상 종료했고, 설치된 타이드폴 파일 62개가 공개용 ZIP 내부 파일과 바이트 단위로 일치했다.
-- Steam Commander Pack을 설치한 Windows PC에서 한국어판 TA 원본과 타이드폴 구성이 파일 검사를 통과했다.
-- 격리된 프로필에서 합동 공격 훈련을 실행했다. 자동 입력으로 미리 보기와 명령을 실행했을 때 유닛 6기가 선택되고, 지상 즉시 출발·해상 11초 뒤·공중 12초 뒤라는 결과가 양쪽에서 일치했다.
-
-이 시험은 한 PC의 명령줄 설치 및 자동 실행 결과다. 설치 창의 모든 버튼, GOG판, 서로 다른 PC의 LAN 접속은 이 시험으로 확인하지 않았다.

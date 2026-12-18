@@ -9,7 +9,7 @@ $ErrorActionPreference = "Stop"
 
 # 최신 경기에서 시스템이 기록한 숫자만 읽는다. 원본 로그와 사용자 설정은 수정하지 않는다.
 if (-not $LogPath) {
-    $LogPath = Join-Path $env:LOCALAPPDATA "Tidefall\Beta13Public\$Mode\TA Reborn\logs\game.log"
+    $LogPath = Join-Path $env:LOCALAPPDATA "Tidefall\Release20Public\$Mode\TA Reborn\logs\game.log"
 }
 if (-not (Test-Path -LiteralPath $LogPath -PathType Leaf)) {
     throw "게임 기록을 찾지 못했습니다. 실행기에서 고른 구성과 일치하는지 확인하거나 -LogPath로 파일을 지정하세요."

@@ -1,0 +1,86 @@
+# 돌파 공격 훈련 · Breach drill
+# 오른쪽 발전소를 가리키고 Shift+Alt+B로 계획 확인, Alt+B로 방어탑과 발전소를 차례로 공격하세요.
+# Point at the fusion plant. Shift+Alt+B previews the plan. Alt+B attacks the tower, then the plant.
+map = "Blackwater Divide"
+local_human = true
+ai = false
+hud = true
+icons = true
+reveal = false
+unlimited = true
+seed = 7
+time = 13.5
+rain = false
+
+[[player]]
+index = 0
+faction = "ARM"
+color = 0
+team = 0
+
+[[player]]
+index = 1
+faction = "CORE"
+color = 1
+team = 1
+
+[[unit]]
+label = "armor"
+type = "ARMMART"
+side = 0
+at = [7088, 3040]
+heading = 90
+count = 3
+spacing = 72
+hold = true
+
+[[unit]]
+label = "gunships"
+type = "ARMBRAWL"
+side = 0
+at = [7168, 2832]
+heading = 90
+count = 2
+spacing = 112
+airborne = false
+hold = true
+
+[[unit]]
+label = "destroyer"
+type = "ARMROY"
+side = 0
+at = [7312, 3552]
+heading = 65
+hold = true
+
+[[unit]]
+label = "observer"
+type = "ARMCK"
+side = 0
+at = [7952, 2880]
+heading = 202
+hold = true
+
+[[unit]]
+label = "reactor"
+type = "CORFUS"
+side = 1
+at = [8032, 3040]
+heading = 270
+hold = true
+
+[[unit]]
+label = "guard"
+type = "CORRL"
+side = 1
+at = [7856, 3040]
+heading = 270
+hold = true
+
+[[event]]
+t = 0.0
+do = "select"
+units = ["armor", "gunships", "destroyer"]
+
+[camera]
+start = "7584,3104,0.63,0,64"
