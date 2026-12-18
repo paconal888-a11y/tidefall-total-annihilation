@@ -1,0 +1,34 @@
+/* 한 틱은 1/30초다. 눈금은 6초 간격이다. */
+.tf-time,.tf-press{scroll-margin-top:90px;border-top:1px solid var(--line);margin-top:clamp(32px,4vw,58px);padding-top:clamp(24px,2.6vw,38px)}
+.tf-time{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(32px,5vw,82px);row-gap:24px}
+.tf-time h3,.tf-press h3{font-size:clamp(21px,2vw,29px);letter-spacing:-.025em;line-height:1.3;margin:0}
+.tf-time-intro p,.tf-press p{font-size:16px;line-height:1.55;margin:8px 0 0;color:var(--dim);max-width:64ch}
+.tf-control:not([hidden]){display:grid;align-items:center;grid-template-columns:1fr auto;align-self:center;color:var(--ink)}
+.tf-control label{font-weight:600}
+.tf-control output{font:700 20px var(--mono);color:var(--gold)}
+.tf-control input{display:block;grid-column:1/-1;min-width:0;width:100%;height:40px;margin:0;accent-color:var(--gold);cursor:ew-resize;touch-action:pan-y}
+.tf-ticks{grid-column:1/-1;display:flex;justify-content:space-between;font:13px var(--mono);color:var(--dim);line-height:1}
+.tf-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:inherit;grid-column:1/-1}
+.tf-salvo{--tone:var(--gold);font-variant-numeric:tabular-nums}
+.tf-salvo+.tf-salvo{--tone:var(--sea)}
+.tf-salvo h4{display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between;align-items:baseline;font-size:18px;margin:0 0 10px;padding-bottom:9px;color:var(--tone);border-bottom:1px solid var(--line)}
+.tf-count{font-size:14px;font-weight:500;color:var(--ink)}
+.tf-line{display:grid;grid-template-columns:5.4em 1fr;align-items:center;min-height:37px;line-height:1.3;font-size:16px}
+:lang(ko) .tf-line{grid-template-columns:3.8em 1fr}
+.tf-line dd{display:grid;grid-template-columns:minmax(0,1fr) 5.6em;align-items:center}
+.tf-value{font:15px var(--mono);text-align:right;color:var(--dim);white-space:nowrap}
+.tf-rail{display:block;position:relative;height:3px;background:#46565a}
+.tf-rail i{position:absolute;width:12px;height:12px;left:var(--at);top:50%;transform:translate(-50%,-50%);border:2px solid var(--tone);background:var(--bg);border-radius:50%;z-index:1}
+.tf-ready .tf-rail:after{content:"";position:absolute;height:17px;top:-7px;left:var(--progress);width:1px;background:var(--ink)}
+.tf-line.is-fired .tf-rail i{background:var(--tone)}
+.tf-line.is-fired .tf-value{color:var(--ink);font-weight:bold}
+.tf-line.is-fired .tf-rail:before{content:"";position:absolute;inset:0 auto 0 0;width:var(--at);background:var(--tone)}
+.tf-time>.fine{grid-column:1/-1;margin:0;max-width:none}
+.tf-press{display:flex;gap:20px 35px;flex-wrap:wrap;justify-content:space-between;align-items:center}
+.tf-press>div:first-child{flex:1 1 26em}
+.tf-press small{display:block;margin-top:8px;color:var(--dim);font-size:14px}
+.tf-press small a{color:var(--sea)}
+.tf-press .tf-get{display:inline-block;padding:10px 18px;color:var(--ink);text-decoration:none;border:1px solid var(--sea);font-weight:650;border-radius:3px}
+.tf-press .tf-get:is(:hover,:focus-visible){color:var(--bg);background:var(--sea)}
+@media(max-width:820px){.tf-time,.tf-pair{grid-template-columns:minmax(0,1fr)}.tf-press>div{max-width:100%}.tf-control input{height:44px}}
+@media(max-width:430px){.tf-line{font-size:14px;grid-template-columns:5em 1fr}.tf-value{font-size:13px}.tf-salvo h4{font-size:16px}.tf-count{font-size:13px}.tf-line dd{grid-template-columns:minmax(0,1fr) 4.7em}}
