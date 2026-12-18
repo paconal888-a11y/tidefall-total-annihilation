@@ -125,14 +125,14 @@ share.addEventListener('click', async () => {
 const invites = $('#invite');
 if (invites) {
   const page = $('link[rel="canonical"]').href;
-  const title = 'Tidefall Beta 1.1 · Total Annihilation';
+  const title = 'Tidefall Beta 1.3 · Total Annihilation';
   const texts = {
     beta: tr(
-      '원작 토탈 어나이얼레이션을 3D로 즐기는 무료 팬 모드 타이드폴 베타 1.1이 나왔어요. TA Reborn 기반이며 Windows 64비트와 원작 및 확장팩이 필요합니다. Seven Islands에서 첫 공격이 언제 왔는지 알려 주세요!',
-      'Tidefall Beta 1.1 is a free, unofficial TA Reborn mod that plays your copy of Total Annihilation in 3D. You’ll need Windows x64 and TA with its expansions. Try Seven Islands on Hard. When did the first attack hit your base?'),
+      '타이드폴 베타 1.3에서 전차와 건십, 구축함의 첫 사격을 5초 안에 맞춰 보세요. TA Reborn 기반 무료 3D 팬 모드로, Windows 64비트와 토탈 어나이얼레이션 원작 및 확장팩이 필요합니다.',
+      'Can you get your tanks, gunships and destroyer to open fire within five seconds of each other? Try the joint strike drill in Tidefall Beta 1.3, a free 3D fan mod built on TA Reborn. Requires Windows x64 and your own Total Annihilation plus expansions.'),
     lan: tr(
-      '타이드폴 베타 1.1에서 한 팀으로 컴퓨터 둘을 상대해 볼래요? 같은 네트워크에 연결된 Windows 64비트 PC 두 대와 각자 토탈 어나이얼레이션 원작 및 확장팩이 필요해요. LAN 협동전은 아직 시험 중이에요.',
-      'Want to team up against two AIs in Tidefall Beta 1.1? LAN co-op is experimental. We’ll need two Windows x64 PCs on the same network, each with Total Annihilation and its expansions.')
+      '타이드폴 베타 1.3에서 한 팀으로 컴퓨터 둘을 상대해 볼래요? 같은 네트워크에 연결된 Windows 64비트 PC 두 대와 각자 토탈 어나이얼레이션 원작 및 확장팩이 필요해요. LAN 협동전은 아직 시험 중이에요.',
+      'Want to team up against two AIs in Tidefall Beta 1.3? LAN co-op is experimental. We’ll need two Windows x64 PCs on the same network, each with Total Annihilation and its expansions.')
   };
   invites.hidden = false;
   const status = invites.querySelector('p');
@@ -143,7 +143,7 @@ if (invites) {
       status.textContent = hint;
       const kind = button.dataset.invite;
       const text = texts[kind];
-      const url = page + (kind === 'lan' ? '#playtest' : '');
+      const url = page + (kind === 'lan' ? '#playtest' : '#joint-strike');
       if (typeof navigator.share === 'function') {
         try {
           await navigator.share({title, text, url});
@@ -166,7 +166,7 @@ if (invites) {
 }
 
 const archives = [
-  {name:'Tidefall Beta 1.1',bytes:124624400,sha:'4dbc2cde157c6e51e0c3fd7ad736e6d452034f17a8f8e8063fd91545b00cfb2c'},
+  {name:'Tidefall Beta 1.3',bytes:124641632,sha:'dfeade5d44c150b4e6d7f86bb82488942c6c07d90127b3823429b4ea0b188675'},
   {name:'TA Reborn 1.1.4',bytes:302446211,sha:'e8139872c293f350af3db12f54fa2bd97b60490132706b9c64627b66ff936d76'}
 ];
 const file = $('#archive');

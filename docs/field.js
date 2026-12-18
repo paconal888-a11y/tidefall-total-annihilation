@@ -1,5 +1,11 @@
 'use strict';
 (() => {
+  const strikeControls=all('.strike-switch button');
+  const stages=strikeControls.map(btn=>document.getElementById(btn.getAttribute('aria-controls')));
+  const showStage=i=>showGroup(strikeControls, stages, i);
+  strikeControls.forEach((btn,i)=>btn.addEventListener('click',()=>showStage(i)));
+  showStage(location.hash==='#strike-contact' ? 1 : 0);
+  $('.strike-switch').hidden=false;
   const subjects = all('.scenarios button');
   const cases = all('.case');
   const builds = cases.map(el=>Array.from(el.querySelectorAll('.editions button')));

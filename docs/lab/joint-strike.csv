@@ -1,0 +1,9 @@
+command_tick,order,ground_first_fire_ticks_after_order,sea_first_fire_ticks_after_order,air_first_fire_ticks_after_order,spread_seconds
+1,ordinary,498,139,99,13.30
+1,joint,498,469,463,1.17
+30,ordinary,498,139,90,13.60
+30,joint,498,469,463,1.17
+150,ordinary,498,139,100,13.27
+150,joint,498,469,463,1.17
+600,ordinary,498,139,100,13.27
+600,joint,498,469,463,1.17

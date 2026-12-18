@@ -1,13 +1,13 @@
 name: "Two-PC LAN test / PC 두 대로 LAN 시험"
-description: "Beta 1.1 · One report per pair / 두 분 중 한 분만 제출해 주세요."
-title: "[Beta 1.1] Two-PC LAN / PC 두 대로 LAN"
+description: "Beta 1.3 · One report per pair / 두 분 중 한 분만 제출해 주세요."
+title: "[Beta 1.3] Two-PC LAN / PC 두 대로 LAN"
 body:
   - type: markdown
     attributes:
       value: |
-        **Public issue.** No names, IP addresses, file paths or logs. For two separate PCs on the same LAN running Beta 1.1, only the host should post. Add retries to the same issue.
+        **Public issue.** No names, IP addresses, file paths or logs. For two separate PCs on the same LAN running Beta 1.3, only the host should post. Add retries to the same issue.
 
-        **공개 게시글입니다.** 이름, IP 주소, 파일 경로, 로그는 올리지 마세요. 같은 LAN에서 별도 PC 두 대로 베타 1.1을 시험한 경우에만 호스트 한 분이 작성해 주세요. 재시도 결과는 기존 글에 추가하세요.
+        **공개 게시글입니다.** 이름, IP 주소, 파일 경로, 로그는 올리지 마세요. 같은 LAN에서 별도 PC 두 대로 베타 1.3을 시험한 경우에만 호스트 한 분이 작성해 주세요. 재시도 결과는 기존 글에 추가하세요.
   - type: dropdown
     id: join
     attributes:

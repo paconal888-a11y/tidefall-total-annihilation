@@ -1,0 +1,78 @@
+# Coastal strike drill • 합동 공격 훈련
+# Hover over the CORE fusion plant. Shift+Alt+J previews the attack. Alt+J issues it.
+# 적 핵융합 발전소를 가리키고 Shift+Alt+J로 출발 순서를 확인하세요. Alt+J로 공격합니다.
+map = "Blackwater Divide"
+local_human = true
+ai = false
+hud = true
+icons = true
+reveal = false
+unlimited = true
+seed = 7
+time = 13.5
+rain = false
+
+[[player]]
+index = 0
+faction = "ARM"
+color = 0
+team = 0
+
+[[player]]
+index = 1
+faction = "CORE"
+color = 1
+team = 1
+
+[[unit]]
+label = "armor"
+type = "ARMSTUMP"
+side = 0
+at = [7088, 3040]
+heading = 90
+count = 3
+spacing = 72
+hold = true
+
+[[unit]]
+label = "gunships"
+type = "ARMBRAWL"
+side = 0
+at = [7168, 2832]
+heading = 90
+count = 2
+spacing = 112
+airborne = false
+hold = true
+
+[[unit]]
+label = "destroyer"
+type = "ARMROY"
+side = 0
+at = [7312, 3552]
+heading = 65
+hold = true
+
+[[unit]]
+label = "observer"
+type = "ARMCK"
+side = 0
+at = [8096, 2880]
+heading = 202
+hold = true
+
+[[unit]]
+label = "reactor"
+type = "CORFUS"
+side = 1
+at = [8032, 3040]
+heading = 270
+hold = true
+
+[[event]]
+t = 0.0
+do = "select"
+units = ["armor", "gunships", "destroyer"]
+
+[camera]
+start = "7584,3104,0.63,0,64"
