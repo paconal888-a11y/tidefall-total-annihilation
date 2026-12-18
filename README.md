@@ -12,13 +12,13 @@ Setup downloads both Tidefall and TA Reborn (about 407 MiB total). Leave 1.5 GiB
 
 Three Stumpies are heading for a CORE fusion plant on Blackwater Divide. Two Brawlers could get there first, well ahead of the destroyer. Do you want the earliest possible hit or a short burst of fire from land, sea and air?
 
-[![Three tanks, two gunships and a destroyer target a CORE fusion plant in the Beta 1.3 drill](docs/media/joint-plan.png)](docs/media/joint-contact.png)
+[![Three tanks, two gunships and a destroyer target a CORE fusion plant in the Beta 1.3 drill](docs/media/joint-plan-en.png)](docs/media/joint-contact-en.png)
 
 1. Open **Joint strike drill** in the launcher. Your six units are already selected. Point at the enemy reactor on the right.
 2. Press **Shift + Alt + J** to preview departures. The tanks can start now. The destroyer waits 11 seconds and the gunships wait 12.
 3. Press **Alt + J** to issue the orders. The game measures the gap between the first shots from each arm. Reopen the drill and right-click the reactor instead. Which order would you use if the target could move?
 
-On this fixed setup we saw a gap of **1.17 seconds** with Joint Strike and **13.27–13.60 seconds** with a regular attack across four order timings. [See the result in game](docs/media/joint-contact.png). These are firing times. Turning, terrain and target movement still affect the engagement.
+On this fixed setup we saw a gap of **1.17 seconds** with Joint Strike and **13.27–13.60 seconds** with a regular attack across four order timings. [See the result in game](docs/media/joint-contact-en.png). These are firing times. Turning, terrain and target movement still affect the engagement.
 
 The same shortcuts work in **Tidefall single-player skirmishes**. Select at least two mobile combat units and point at a visible enemy. A strike replaces the participating units’ current orders. A fresh move or attack order overrides the wait. The maximum delay is 20 seconds.
 
