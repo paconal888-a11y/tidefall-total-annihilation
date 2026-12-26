@@ -1,16 +1,23 @@
 # Tidefall · Total Annihilation in 3D
 
-**2.0 · Windows x64 · English and Korean**　[한국어](README.ko.md)
+**2.8H12 Public Preview · Windows x64 · English and Korean**　[한국어](README.ko.md)
 
-A column of ARM tanks is closing on a CORE fusion plant. Your Brawlers could reach it first, but a flak tower covers the approach. Do you send the tanks ahead to clear the tower, time a strike from three directions, or hit the plant and pull everyone out?
+**Did the 2.0 installer stop with a 404?** The upstream 1.1.4 ZIP is gone. Download the new helper below. It fetches the official 1.1.6 package and verifies both ZIPs. If you already have the official 1.1.4 folder, you can still select it in the H12 launcher after a manual install.
 
-Tidefall builds on [TA Reborn 1.1.4](https://github.com/Jared-woodruff/TA-Reborn/releases/tag/v1.1.4), the 3D engine that reads the units, maps and campaigns from **your own Total Annihilation installation**. You can play the familiar roster in **Original TA**, or choose **Tidefall** for eight additional battlefields, new fleet tactics and two faction flagships.
+Tidefall is an unofficial fork of [TA Reborn 1.1.4](https://github.com/Jared-woodruff/TA-Reborn/commit/6d6dbd7090e0b942404a3d80d385c602f05ea538). The 3D engine, free camera and ability to read your TA installation are the Reborn team’s work. Tidefall changes how you direct an attack, manage production and fight the AI. The optional roster adds 16 maps, two flagships and area shields.
 
-[**Windows setup**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Tidefall-Setup.exe) · [**Download for Windows**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Tidefall-2.0-Windows-x64.zip) · [Install](#install) · [Release notes](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/v2.0.0) · [Player discussion](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
+[**Windows setup**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-Setup.exe) · [**Download for Windows**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-2.8H12-Windows-x64.zip) · [Install](#install) · [Release notes](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/v2.8.0-h12) · [Player discussion](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
 
-[![Tidefall 2.0 Breach drill. The attack lines of six units converge on a tower before reaching the fusion plant.](https://paconal888-a11y.github.io/tidefall-total-annihilation/media/breach-20-en.png)](https://paconal888-a11y.github.io/tidefall-total-annihilation/#orders)
+## What to try in H12
 
-*Blackwater Divide · In-game screenshot from the 2.0 Breach drill. The red lines lead through the tower to the fusion plant.*
+- Time a push through **Kiln Pass**, fight for a landing in **Broken Halo**, or keep the factories running on **Anvil Zero**, a metal-rich 60 × 60 map. White Knives, Chromium Narrows, Night Tides, Saffron Delta and Switchyard round out the eight new maps.
+- Use an advanced construction aircraft, Kbot or vehicle to put an ARM Aurora or CORE Umbra over your base. A dome absorbs 120,000 damage. Budget 3,000 energy per second, rising to 6,000 while it rebuilds. Torpedoes and strategic missiles pass through.
+- Give Deus a clear line of fire. Its ion cannon charges for 7.5 seconds and holds one target for up to 5.5 seconds. Commander experience now helps construction and repairs. Start a fresh skirmish and keep your older build for old saves.
+
+
+[![Tidefall 2.8H12 Breach drill. The attack lines of six units converge on a tower before reaching the fusion plant.](https://paconal888-a11y.github.io/tidefall-total-annihilation/media/breach-h12-en.png)](https://paconal888-a11y.github.io/tidefall-total-annihilation/#orders)
+
+*Blackwater Divide · In-game screenshot from the 2.8H12 Breach drill. The red lines lead through the tower to the fusion plant.*
 
 ## Your first match
 
@@ -43,17 +50,19 @@ In a recorded battle, press **−6s** to watch the last six seconds at quarter s
 
 You need Windows x64, .NET Framework 4.8, a GPU capable of running TA Reborn, and **Total Annihilation with its expansions**. Keep the original game, TA Reborn and Tidefall in separate folders. Tidefall does not require or bundle TA Escalation. These Windows binaries are unsigned.
 
-Run [Windows setup](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Tidefall-Setup.exe) and select **Install**. Allow 2 GiB free space. The helper downloads Tidefall and TA Reborn, checks their SHA-256 hashes and extracts them into a new folder. To reuse existing ZIPs, place them beside the helper with their original names. Choose **Open folder**, run Tidefall.exe and continue from step 2 below.
+Run [Windows setup](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-Setup.exe) and select **Install**. Allow 2 GiB free space. The helper downloads Tidefall and TA Reborn, checks their SHA-256 hashes and extracts them into a new folder. To reuse existing ZIPs, place them beside the helper with their original names. Choose **Open folder**, run Tidefall.exe and continue from step 2 below.
 
-[Setup hashes](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Setup-SHA256.txt) · [Setup source](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Tidefall-Setup-source.zip) · [Build instructions](setup/README.md)
+[Setup hashes](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Setup-SHA256.txt) · [Setup source](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-Setup-source.zip) · [Build instructions](setup/README.md)
 
 ### Manual installation
 
-1. Extract the official [TA Reborn 1.1.4 Windows x64 ZIP](https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.4/TA-Reborn-1.1.4-windows-x64.zip) and [Tidefall 2.0](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Tidefall-2.0-Windows-x64.zip) into separate new folders. Keep both. [Check the release hashes](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/SHA256SUMS.txt).
+1. Extract the official [TA Reborn 1.1.6 Windows x64 ZIP](https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.6/TA-Reborn-1.1.6-windows-x64.zip) and [Tidefall 2.8H12](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-2.8H12-Windows-x64.zip) into separate new folders. Keep both. [Check the release hashes](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/SHA256SUMS.txt).
 2. Open `Tidefall\launch\Tidefall.exe`. If needed, select the TA folder containing `totala1.hpi` and `totala2.hpi`, then the Reborn folder containing `ta-reborn.exe` and `assets`.
 3. Select **Verify files**. Open a drill or choose **Tidefall → Skirmish → Open Skirmish**.
 
-Start a new match. Use the original version for older saves and replays. The new profile lives under `%LOCALAPPDATA%\Tidefall\Release20Public`. Automatic resolution scaling adjusts the 3D battlefield during heavy action while keeping text and UI at window resolution.
+Start a new match. Use the original version for older saves and replays. The new profile lives under `%LOCALAPPDATA%\Tidefall\Public28H12`. Automatic resolution scaling adjusts the 3D battlefield during heavy action while keeping text and UI at window resolution.
+
+On the first launch, shader compilation can take a few minutes. [Test coverage and known issues](H12-checks.md)
 
 ## LAN co-op
 
@@ -73,7 +82,7 @@ Compare the Beta 1.3 Joint strike drill. [Approach plan](docs/media/joint-plan-e
 
 [First match](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=first-game.yml) · [Report a bug](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=playtest.md). Include the map, side, mode and steps. GitHub issues are public. Leave out names, addresses, private paths, logs and game archives.
 
-[Modified engine source and build instructions](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Tidefall-2.0-engine-source.zip) · [Launcher source](launch/Tidefall.cs) · [GPL licence](LICENSE) · [Notices and credits](NOTICE.md). GitHub’s automatic source archive covers this repository only. Download the separate engine source ZIP to rebuild the game.
+[Modified engine source and build instructions](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-2.8H12-engine-source.zip) · [Launcher source](launch/Tidefall.cs) · [GPL licence](LICENSE) · [Notices and credits](NOTICE.md). GitHub’s automatic source archive covers this repository only. Download the separate engine source ZIP to rebuild the game.
 
 This is an unofficial fan project. Total Annihilation belongs to its rights holders. The original TA archives and upstream Reborn assets are supplied separately by their respective owners. AI tools assisted with development, testing and writing.
 

@@ -1,12 +1,12 @@
-# Tidefall 2.0 · LAN co-op
+# Tidefall 2.8H12 · LAN co-op
 
 [한국어 안내](LAN.ko.md) · [Installation](README.md#install) · [Report a LAN session](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=lan-test.yml)
 
-LAN support is experimental. We have not verified a match across two physical PCs. Use the same version and game data on both machines. Protocol 0x54460004 is incompatible with previous builds. Direct connections use TCP 7890 by default. Lobby discovery uses UDP 7891.
+LAN support is experimental. We have not verified a match across two physical PCs. Use the same version and game data on both machines. Protocol 0x5446001b is incompatible with previous builds. Direct connections use TCP 7890 by default. Lobby discovery uses UDP 7891.
 
 ## Get into the same lobby
 
-1. Use matching copies of Tidefall 2.0, your own TA data with expansions, and TA Reborn 1.1.4 x64 on both PCs. Set both launchers to **Tidefall**, then **Co-op / Versus**. Use two different player names.
+1. Use matching copies of Tidefall 2.8H12, your own TA data with expansions, and TA Reborn 1.1.6 x64 on both PCs. Set both launchers to **Tidefall**, then **Co-op / Versus**. Use two different player names.
 2. One of you hosts a game on the local network. If you set a password, use a temporary one just for this match.
 3. The other player joins from the lobby list. If the room is missing, use the direct join option with the local address and port displayed by the host. Do not share those details in a public post.
 4. Pick a map with at least four starts. Try **Painted Desert** on land or **Seven Islands** at sea. Both players should sit in player slots.

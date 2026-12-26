@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+﻿// SPDX-License-Identifier: GPL-3.0-or-later
 // Windows x64, .NET Framework 4.8, C# 5
 using System;
 using System.IO;
@@ -12,19 +12,33 @@ using System.Windows.Forms;
 using Microsoft.Win32;
 using P=System.IO.Path;
 
-[assembly:System.Reflection.AssemblyTitle("Tidefall 2.0")]
-[assembly:System.Reflection.AssemblyDescription("Tidefall • Windows x64 release")]
-[assembly:System.Reflection.AssemblyVersion("2.0.0.0")]
-[assembly:System.Reflection.AssemblyInformationalVersion("2.0.0-rc")]
+[assembly:System.Reflection.AssemblyTitle("Tidefall 2.8 Combat Preview H12")]
+[assembly:System.Reflection.AssemblyDescription("Tidefall • Windows x64 public preview")]
+[assembly:System.Reflection.AssemblyVersion("2.8.12.0")]
+[assembly:System.Reflection.AssemblyInformationalVersion("2.8.0-h12")]
 
 static class Tidefall {
     static readonly string Here=AppDomain.CurrentDomain.BaseDirectory;
     static readonly string Root=Directory.GetParent(Here.TrimEnd('\\')).FullName;
     static readonly string Game=P.Combine(Root,@"release\tidefall-beta.exe");
     static readonly string Content=P.Combine(Root,"content");
-    static readonly string Local=P.Combine(Environment.GetEnvironmentVariable("LOCALAPPDATA")??Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Tidefall","Release20Public");
+    static readonly string Local=P.Combine(Environment.GetEnvironmentVariable("LOCALAPPDATA")??Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Tidefall","Public28H12");
     static readonly UTF8Encoding U=new UTF8Encoding(false);
-    static bool AdaptiveRequested=true;
+    static bool AdaptiveRequested=false;
+    static bool RememberScale=false;
+    static readonly string ScaleFile=P.Combine(Local,"battle-scale.txt");
+    // 명령행의 일시 지정과 낮은 그래픽 모드는 평소 선택을 덮어쓰지 않는다.
+    static bool SavedScale(){
+        try { return File.Exists(ScaleFile)&&File.ReadAllText(ScaleFile,U).Trim()=="adaptive"; }
+        catch(IOException){ return false; }
+        catch(UnauthorizedAccessException){ return false; }
+    }
+    static void RememberBattleScale() {
+        if(!RememberScale||!AdaptiveAvailable)return;
+        try { File.WriteAllText(ScaleFile,AdaptiveRequested?"adaptive":"fixed",U); }
+        catch(IOException){ }
+        catch(UnauthorizedAccessException){ }
+    }
     static bool FixedScale=false;
     static bool AdaptiveAvailable { get {return !SafeGraphics&&!FixedScale;} }
     static bool UseAdaptive { get {return AdaptiveAvailable&&AdaptiveRequested;} }
@@ -57,12 +71,13 @@ static class Tidefall {
                 yield return Reg(@"HKEY_LOCAL_MACHINE\"+sub+@"GOG.com\Games\1207658880","path");
         } else if(kind=="reborn"){
             string a=Environment.GetEnvironmentVariable("TA_REBORN_ASSETS");
+            
             if(!String.IsNullOrEmpty(a))yield return P.Combine(a,@"..\..");
             foreach(var root in new[]{Root,P.Combine(Root,".."),P.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile),"Downloads")}) {
                 yield return P.Combine(root,"TA Reborn");
                 yield return P.Combine(root,"engine","TA Reborn");
                 yield return P.Combine(root,@"TA Reborn\TA Reborn");
-                yield return P.Combine(root,@"TA-Reborn-1.1.4-windows-x64\TA Reborn");
+                yield return P.Combine(root,@"TA-Reborn-1.1.6-windows-x64\TA Reborn"); yield return P.Combine(root,@"TA-Reborn-1.1.4-windows-x64\TA Reborn");
             }
             yield return P.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"TA Reborn");
             yield return P.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),@"Programs\TA Reborn");
@@ -77,8 +92,15 @@ static class Tidefall {
         try {return Has(folder,file)&&Hash(P.Combine(folder,file))==expected;}
         catch(IOException) {return false;} catch(UnauthorizedAccessException) {return false;}
     }
+    static bool SupportedRuntime(string path) {
+        if(!Has(path,"ta-reborn.exe"))return false;
+        try {
+            var fingerprint=Hash(P.Combine(path,"ta-reborn.exe"));
+            return fingerprint=="F72CC2F92132B0FCED8F2ED6C18FC4EDEEB908FEA51C77464356E3B58792E398" || fingerprint=="CC6FC40441B525E0A03B1EDF4375967832014D50449DA81E3B41B82DE0C805E6";
+        } catch(IOException) {return false;} catch(UnauthorizedAccessException) {return false;}
+    }
     static string Locate(string kind) {
-        var v=Find(kind).FirstOrDefault(p=>kind=="ta"?Has(p,"totala1.hpi")&&Has(p,"totala2.hpi"):Directory.Exists(P.Combine(p??"", @"assets\reborn\maps"))&&Matches(p,"ta-reborn.exe","CC6FC40441B525E0A03B1EDF4375967832014D50449DA81E3B41B82DE0C805E6"));
+        var v=Find(kind).FirstOrDefault(p=>kind=="ta"?Has(p,"totala1.hpi")&&Has(p,"totala2.hpi"):Directory.Exists(P.Combine(p??"", @"assets\reborn\maps"))&&SupportedRuntime(p));
         return v==null?"":P.GetFullPath(v);
     }
     static string NeedDir(string path,string label) {
@@ -117,6 +139,25 @@ static class Tidefall {
         }
         if(seen.Count!=count)throw new IOException(L("Unexpected file count","파일 수를 확인하세요")+"  "+name);
     }
+
+    [System.Runtime.InteropServices.DllImport("kernel32.dll", CharSet=System.Runtime.InteropServices.CharSet.Unicode, SetLastError=true)]
+    static extern Microsoft.Win32.SafeHandles.SafeFileHandle CreateFile(
+        string path, uint access, uint share, IntPtr security, uint disposition, uint flags, IntPtr template);
+    static void CheckProfile(string profile) {
+        var path=P.GetFullPath(profile);
+        var message=L("Cannot write to the profile folder","프로필 폴더에 쓸 수 없습니다");
+        while(!Directory.Exists(path)) {
+            if(File.Exists(path)) throw new IOException(message+"  "+path);
+            var parent=Directory.GetParent(path);
+            if(parent==null) throw new IOException(message+"  "+profile);
+            path=parent.FullName;
+        }
+        // FILE_ADD_SUBDIRECTORY, FILE_ADD_FILE. OPEN_EXISTING + FILE_FLAG_BACKUP_SEMANTICS.
+        uint access=path==profile?6u:4u;
+        using(var h=CreateFile(path,access,7u,IntPtr.Zero,3u,0x02000000u,IntPtr.Zero)) {
+            if(h.IsInvalid) throw new IOException(message+"  "+path);
+        }
+    }
     static string Run(string action,string mode,string ta,string reborn) {
         if(!Environment.Is64BitOperatingSystem)throw new Exception("Windows x64");
         string[] mods=mode=="sectors"?new[]{"sectors","armada"}:mode=="base"?new string[0]:null;
@@ -130,8 +171,8 @@ static class Tidefall {
         foreach(var f in new[]{"ta-reborn.exe","dxcompiler.dll","vcruntime140.dll"})Need(P.Combine(reborn,f));
         if(Hash(P.Combine(reborn,"dxcompiler.dll"))!="0689E2FEE0A1C9DF8662A59680469F24E2A3AD7CE6BBBCC9284F7A83172BFC59"||
            Hash(P.Combine(reborn,"vcruntime140.dll"))!="EB1EE979BF02324712346E5BDBFC59C785388BC50D18CC2688AAE4B0734915A0"||
-           Hash(P.Combine(reborn,"ta-reborn.exe"))!="CC6FC40441B525E0A03B1EDF4375967832014D50449DA81E3B41B82DE0C805E6")
-            throw new IOException(L("Select the official Windows x64 1.1.4 ZIP extracted folder.","공식 Windows x64 1.1.4 ZIP을 압축 해제한 폴더를 선택하세요."));
+           !SupportedRuntime(reborn))
+            throw new IOException(L("Use the official Windows x64 1.1.6 or 1.1.4 ZIP extracted folder.","공식 Windows x64 1.1.6 또는 1.1.4 ZIP을 압축 해제한 폴더를 선택하세요."));
         if(!Directory.Exists(P.Combine(reborn,@"assets\reborn\maps")) || !Directory.EnumerateFiles(P.Combine(reborn,@"assets\reborn\maps"),"*.tnt").Any())
             throw new IOException(L("Missing TA Reborn assets","TA Reborn 자료가 없습니다")+" "+reborn);
         Need(Game);Need(P.Combine(Root,@"release\lang\ko.toml"));Need(P.Combine(Here,"defaults.toml"));
@@ -143,7 +184,7 @@ static class Tidefall {
         }
         if(mode!="base") {
             string armada=P.Combine(Content,"armada");
-            foreach(string id in new[]{"cxdeus","cxdock","axpelag","axdock"}) {
+            foreach(string id in new[]{"cxdeus","cxdock","axpelag","axdock","axaurora","cxumbra"}) {
                 var unit=P.Combine(armada,"units",id+".fbi");
                 Need(unit);Need(P.Combine(armada,"objects3d",id+".3do"));Need(P.Combine(armada,"scripts",id+".cob"));
                 if(!Regex.IsMatch(File.ReadAllText(unit,U),@"(?im)^\s*UnitName\s*=\s*"+id+@"\s*;"))
@@ -151,14 +192,15 @@ static class Tidefall {
             }
             foreach(var f in new[]{@"download\tidefall.tdf",@"textures\cxdeus.gaf",@"textures\tfdock.gaf",@"textures\tfnaval.gaf",@"weapons\dxcrown.tdf",@"weapons\axaurora.tdf"})
                 Need(P.Combine(armada,f));
-            foreach(string map in new[]{"Caldera Reach","Frostwake Strait","Vesper Sound","Ashen Caldera","Driftglass Sound","Viridian Cross","Blackwater Divide","Copper Meridian"}) {
+            foreach(var entry in new Dictionary<string,int>{{"Anvil Zero",1920},{"Ashen Caldera",1280},{"Blackwater Divide",1280},{"Broken Halo",1280},{"Caldera Reach",1280},{"Chromium Narrows",1920},{"Copper Meridian",1280},{"Driftglass Sound",1280},{"Frostwake Strait",1280},{"Kiln Pass",1280},{"Night Tides",1536},{"Saffron Delta",1536},{"Switchyard",1792},{"Vesper Sound",1280},{"Viridian Cross",1280},{"White Knives",1280}}) {
+                string map=entry.Key; int side=entry.Value;
                 string path=P.Combine(Content,@"sectors\maps",map);
                 Need(path+".ota");Need(path+".tnt");
                 if(!Regex.IsMatch(File.ReadAllText(path+".ota",U),@"(?im)^\s*missionname\s*=\s*"+Regex.Escape(map)+@"\s*;"))
                     throw new IOException(L("Map name mismatch","전장 이름 불일치")+" "+map);
                 using(var reader=new BinaryReader(File.OpenRead(path+".tnt"))) {
-                    if(reader.BaseStream.Length<1280L*1280 ||reader.ReadUInt32()!=8192||reader.ReadUInt32()!=1280||reader.ReadUInt32()!=1280)
-                        throw new IOException(L("Invalid 40 × 40 map","40 × 40 전장 자료를 확인해 주세요")+" "+map);
+                    if(reader.BaseStream.Length<(long)side*side ||reader.ReadUInt32()!=8192||reader.ReadUInt32()!=side||reader.ReadUInt32()!=side)
+                        throw new IOException(L("Invalid map dimensions","전장 크기를 확인해 주세요")+" "+map);
                 }
             }
         }
@@ -168,10 +210,11 @@ static class Tidefall {
         string configDir=P.Combine(profile,"TA Reborn"),config=P.Combine(configDir,"config.toml");
         string status=detail+"\n"+L("Profile","프로필")+"  "+profile;
         if(action=="--check") {
-            VerifyManifest("FILES.sha256",65);
+            VerifyManifest("FILES.sha256",83);
+            CheckProfile(profile);
             string scale=SafeGraphics?L("Low graphics","낮은 그래픽"):UseAdaptive?L("Adaptive resolution","전투 중 해상도 자동 조절"):L("Fixed render scale","렌더 배율 고정");
             return L("File checks passed","파일 검사 통과")+"\n"+status+"\n"+scale+
-                (mode=="sectors"?L("\n8 maps · 2 flagships · 2 shipyards","\n전장 8개 · 기함 2척 · 전용 조선소 2개"):"");
+                (mode=="sectors"?L("\n16 maps · 2 flagships · 2 shipyards · 2 shields","\n전장 16개 · 기함 2척 · 전용 조선소 2개 · 광역 방어막 2종"):"");
         }
         if(action!="--plan") {
             Directory.CreateDirectory(configDir);
@@ -211,7 +254,7 @@ static class Tidefall {
         }
         if(action=="--plan") {
             // Inspect the same ProcessStartInfo used by --play. No config writes and no child process.
-            var lines=new List<string>();
+            var lines=new List<string>{"CLIENT="+start.FileName,"ARGS="+start.Arguments,"WORKDIR="+start.WorkingDirectory,"ASSETS="+e["TA_REBORN_ASSETS"]};
             foreach(var k in new[]{"APPDATA","LOCALAPPDATA","TA_LANG","TIDEFALL_MESH_CACHE","TIDEFALL_ADAPTIVE","TIDEFALL_DRILL","TIDEFALL_BREACH"})
                 if(e.ContainsKey(k))lines.Add(k+"="+e[k]);
             if(e.ContainsKey("TA_STAGE"))lines.Add("STAGE="+P.GetFileName(e["TA_STAGE"]));
@@ -222,9 +265,10 @@ static class Tidefall {
             File.WriteAllText(P.Combine(Local,"ta.txt"),ta,U);
             File.WriteAllText(P.Combine(Local,"reborn.txt"),reborn,U);
             File.WriteAllText(P.Combine(Local,"lang.txt"),ko?"ko":"en",U);
-            using(var proc=Process.Start(start)) {
-                if(proc==null)throw new IOException(L("Unable to start the game.","게임을 열지 못했습니다."));
-            }
+            var run=Process.Start(start);
+            if(run==null)throw new IOException(L("Unable to start the game.","게임을 열지 못했습니다."));
+            if(Drill && Application.MessageLoop)TrainingProcess=run;else run.Dispose();
+            RememberBattleScale();
             if(!Drill)File.WriteAllText(P.Combine(Local,"mode.txt"),mode,U);
             if(!Drill && Destination=="skirmish")File.WriteAllText(P.Combine(profile,"skirmish.opened"),"1",U);
             return status;
@@ -248,7 +292,7 @@ static class Tidefall {
     }
     static string RebornRoot(string path) {
         if(String.IsNullOrWhiteSpace(path))return path;
-        foreach(var sub in new[]{"","TA Reborn",@"TA Reborn\TA Reborn",@"TA-Reborn-1.1.4-windows-x64\TA Reborn"}) {
+        foreach(var sub in new[]{"","TA Reborn",@"TA Reborn\TA Reborn",@"TA-Reborn-1.1.6-windows-x64\TA Reborn",@"TA-Reborn-1.1.4-windows-x64\TA Reborn"}) {
             string folder=P.Combine(path,sub);
             if(Has(folder,"ta-reborn.exe"))return folder;
         }
@@ -260,7 +304,7 @@ static class Tidefall {
         string mode=File.Exists(path)?File.ReadAllText(path,U).Trim():"";
         return Modes().Contains(mode)?mode:"sectors";
     }
-    const string Zip="https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.4/TA-Reborn-1.1.4-windows-x64.zip";
+    const string Zip="https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.6/TA-Reborn-1.1.6-windows-x64.zip";
     static int Gui(string mode,string ta,string reborn) {
         Application.EnableVisualStyles();
         using(var form=new Form())
@@ -272,7 +316,7 @@ static class Tidefall {
             var soft=System.Drawing.Color.FromArgb(162,185,201);
             var gold=System.Drawing.Color.FromArgb(238,192,110);
             var dark=System.Drawing.Color.FromArgb(25,28,30);
-            form.Text="Tidefall   ·   2.0";
+            form.Text="Tidefall   ·   2.8 Combat Preview H12";
             form.Font=new System.Drawing.Font("Malgun Gothic",10f);
             form.BackColor=bg;form.ForeColor=ink;
             form.StartPosition=FormStartPosition.CenterScreen;
@@ -296,7 +340,7 @@ static class Tidefall {
             };
             var title=label(25,13,210,48);title.Font=new System.Drawing.Font("Segoe UI",21f,System.Drawing.FontStyle.Bold);
             title.Text="T I D E F A L L"; title.ForeColor=ink;
-            var tag=label(245,21,140,36);tag.Text="2.0";tag.ForeColor=gold;
+            var tag=label(245,21,140,36);tag.Text="2.8 H12";tag.ForeColor=gold;
             var language=combo(586,25,130);
             var controls=button(402,22,166);
             form.Controls.Add(controls);
@@ -310,7 +354,7 @@ static class Tidefall {
             var note=label(28,249,687,38);
             var sources=label(27,296,510,26);
             var options=Modes();var paths=new[]{ta,reborn};
-            var labels=new[]{"Total Annihilation","TA Reborn 1.1.4"};
+            var labels=new[]{"Total Annihilation","TA Reborn"};
             var inputs=new TextBox[2];var buttons=new Button[2];
             for(int i=0;i<2;i++) {
                 int n=i,y=333+i*42;
@@ -380,13 +424,13 @@ static class Tidefall {
                 version.Text=L("Game data","게임 구성");section.Text=L("Play","플레이");sources.Text=L("Installation folders","설치 폴더");
                 choice.Items.Clear();
                 choice.Items.AddRange(new object[]{L("Original TA   ·   No add-ons","TA 원본   ·   추가 모드 없음"),
-                    L("Tidefall   ·   Eight new maps, flagships and shipyards","타이드폴   ·   신규 전장 8개, 양 진영 기함과 전용 조선소")});
+                    L("Tidefall   ·   16 maps, flagships and area shields","타이드폴   ·   전장 16개, 양 진영 기함과 광역 방어막")});
                 choice.SelectedIndex=prev>=0?prev:Array.IndexOf(options,mode);
                 string[] names=ko?new[]{"스커미시","저장 불러오기","협동 · 대전","정복전","캠페인","리플레이","훈련","메인 메뉴"}
                    :new[]{"Skirmish","Load game","Co-op / Versus","Conquest","Campaign","Replays","Tutorial","Main menu"};
                 for(int i=0;i<names.Length;i++)destinations[i].Text=names[i];
                 foreach(var b in buttons)b.Text=L("Browse…","찾기…");
-                link.Text=L("Copy TA Reborn 1.1.4 link","TA Reborn 1.1.4 주소 복사");
+                link.Text=L("Copy TA Reborn 1.1.6 link","TA Reborn 1.1.6 주소 복사");
                 controls.Text=L("Tactical orders","전술 명령 안내");
                 controls.AccessibleDescription=L(
                     "Tidefall single-player skirmish\nSelect mobile combat units. Point at an enemy for J, B or G.\n\nAlt+J   Joint strike. Time the approach of different units.\nAlt+B   Breach. Clear a nearby defense first.\nAlt+G   Strike and return. Go back to each unit's start point.\nAlt+E   Escort. Select ships and aircraft, then point at a friendly warship.\n\nHold Shift with a shortcut to preview before giving the order.",
@@ -423,7 +467,18 @@ static class Tidefall {
             EventHandler training=(s,e)=>{
                 try {
                     form.UseWaitCursor=true;drill.Enabled=breach.Enabled=false;
-                    RunDrill("--play",inputs[0].Text,inputs[1].Text,s==breach);form.Close();
+                    RunDrill("--play",inputs[0].Text,inputs[1].Text,s==breach);
+                    var current=TrainingProcess;
+                    if(current!=null){
+                        form.Hide();
+                        var timer=new System.Windows.Forms.Timer{Interval=600};
+                        timer.Tick+=(sender2,e2)=>{
+                            if(!current.HasExited)return;
+                            timer.Stop();timer.Dispose();current.Dispose();TrainingProcess=null;
+                            if(!form.IsDisposed){form.Show();form.ActiveControl=play;}
+                        };
+                        timer.Start();
+                    }
                 } catch(Exception ex){MessageBox.Show(form,ex.Message,form.Text,MessageBoxButtons.OK,MessageBoxIcon.Warning);}
                 finally {if(!form.IsDisposed){form.UseWaitCursor=false;drill.Enabled=breach.Enabled=true;}}
             };
@@ -440,6 +495,7 @@ static class Tidefall {
     static bool SafeGraphics=false;
     static string Stage=null;
     static bool Drill=false;
+    static Process TrainingProcess;
     static bool Breach=false;
     static string RunDrill(string action,string ta,string reborn,bool breach) {
         var dest=Destination;var old=Stage;
@@ -458,7 +514,7 @@ static class Tidefall {
             var opts=new Dictionary<string,string>();string action=null,training=null,scale=null;
             for(int i=0;i<args.Length;i++) {
                 string a=args[i];
-                if(a=="--version"){Console.WriteLine("Tidefall 2.0");return 0;}
+                if(a=="--version"){Console.WriteLine("Tidefall 2.8 Combat Preview H12");return 0;}
                 if(a=="--drill"||a=="--breach"){
                     if(training!=null)throw new ArgumentException("--drill | --breach");
                     training=a;continue;
@@ -470,8 +526,8 @@ static class Tidefall {
                 }
                 if(a=="--help"||a=="/?"){
                     Console.WriteLine("Tidefall.exe [--check | --plan | --prepare | --smoke | --play] [--mode base|sectors] [--adaptive | --fixed-scale] [--safe-graphics] [--go skirmish|records|multiplayer|conquest|campaign|replays|tutorial|home] [--ta DIR] [--reborn DIR] [--lang en|ko] [--stage FILE with --smoke] [--drill | --breach]");
-                    Console.WriteLine("--plan shows the profile and selected launch options without starting a game. Adaptive resolution defaults to on. Low graphics overrides it.");
-                    Console.WriteLine("--plan은 게임을 열지 않고 프로필과 실행 옵션을 표시합니다. 해상도 자동 조절은 기본으로 켜져 있으며 낮은 그래픽에서는 꺼집니다.");
+                    Console.WriteLine("--plan shows the profile and selected launch options without starting a game. Fixed resolution by default. The launcher remembers your choice. Low graphics overrides it.");
+                    Console.WriteLine("--plan은 게임을 열지 않고 프로필과 실행 옵션을 표시합니다. 기본값은 배율 고정이며 실행기에서 선택한 설정을 기억합니다. 낮은 그래픽에서는 자동 조절이 꺼집니다.");
                     return 0;
                 }
                 if(new[]{"--check","--plan","--prepare","--smoke","--play"}.Contains(a)&&action==null)action=a;
@@ -482,6 +538,8 @@ static class Tidefall {
                 Destination=opts["--go"];
                 if(!Destinations.Contains(Destination))throw new ArgumentException("--go  "+String.Join(" | ",Destinations));
             }
+            RememberScale = action==null && scale==null;
+            AdaptiveRequested = scale==null ? SavedScale() : scale=="--adaptive";
             string lastLanguage=P.Combine(Local,"lang.txt");
             if(!opts.ContainsKey("--lang")&&File.Exists(lastLanguage))ko=File.ReadAllText(lastLanguage,U).Trim()=="ko";
             if(opts.ContainsKey("--lang")){

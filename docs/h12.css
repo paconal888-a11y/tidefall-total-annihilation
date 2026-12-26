@@ -1,0 +1,8 @@
+#h12{padding:var(--space) 0;border-block-start:1px solid var(--line);scroll-margin-top:65px}
+#h12 h2{font-size:clamp(30px,3.3vw,54px);margin:0 0 1em;line-height:1.12}
+#h12>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,4vw,72px)}
+#h12 article{border-top:1px solid var(--line);padding-top:20px}
+#h12 h3{font-size:clamp(22px,2vw,31px);margin:0 0 10px;letter-spacing:-.02em}
+#h12 article p,#h12 .fine{color:var(--dim);line-height:1.65;text-wrap:pretty}
+#h12 .fine{margin:22px 0}
+@media(max-width:760px){#h12>div{grid-template-columns:1fr}#h12 article p{margin:5px 0}}

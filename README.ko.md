@@ -1,16 +1,23 @@
 # 타이드폴 · 3D로 즐기는 토탈 어나이얼레이션
 
-**2.0 · Windows x64 · 한국어와 영어 지원**　[English](README.md)
+**2.8H12 공개 시험판 · Windows x64 · 한국어와 영어 지원**　[English](README.md)
 
-ARM 전차대가 CORE의 핵융합 발전소로 향합니다. 브롤러 편대라면 먼저 도착할 수 있지만, 진입로에 대공포가 버티고 있습니다. 전차로 대공포부터 걷어낼까요? 해안의 구축함까지 기다렸다가 일제히 포문을 열까요? 발전소만 치고 빠지는 방법도 있습니다.
+**2.0을 설치하다가 404 오류를 봤다면** 이 페이지의 새 설치 도우미를 받으세요. 기존 도우미가 사용하던 TA Reborn 1.1.4 다운로드가 사라졌습니다. 새 도우미는 1.1.6을 받습니다. 이미 1.1.4가 있다면 수동 설치에서 그대로 선택할 수 있습니다.
 
-타이드폴은 **직접 설치한 토탈 어나이얼레이션**의 유닛과 전장, 캠페인을 읽는 [TA Reborn 1.1.4](https://github.com/Jared-woodruff/TA-Reborn/releases/tag/v1.1.4)의 3D 엔진을 바탕으로 만들었습니다. 익숙한 구성을 즐기려면 **TA 원본**을, 새 전장 여덟 곳과 함대 전술, 진영별 기함을 만나려면 **타이드폴**을 고르세요.
+타이드폴은 [TA Reborn 1.1.4](https://github.com/Jared-woodruff/TA-Reborn/commit/6d6dbd7090e0b942404a3d80d385c602f05ea538)에서 갈라져 나온 비공식 팬 프로젝트입니다. 원작 설치 자료를 읽는 3D 엔진과 자유 시점은 TA Reborn 팀의 작업입니다. 타이드폴은 합동 지휘, 생산 관리와 AI를 다듬고, 선택 모드에 전장 16곳과 기함, 광역 방어막을 더했습니다.
 
-[**설치 도우미 받기**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Tidefall-Setup.exe) · [**Windows용 ZIP 받기**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Tidefall-2.0-Windows-x64.zip) · [설치 방법](#설치) · [버전 안내](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/v2.0.0) · [플레이어 게시판](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
+[**설치 도우미 받기**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-Setup.exe) · [**Windows용 ZIP 받기**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-2.8H12-Windows-x64.zip) · [설치 방법](#설치) · [버전 안내](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/v2.8.0-h12) · [플레이어 게시판](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
 
-[![타이드폴 2.0 돌파 공격 훈련에서 여섯 기의 공격 경로가 방어탑과 발전소로 이어지는 장면](https://paconal888-a11y.github.io/tidefall-total-annihilation/media/breach-20-ko.png)](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#orders)
+## H12에서 달라진 전장
 
-*블랙워터 디바이드 · 2.0 한국어 훈련 화면. 붉은 점선이 첫 번째 목표인 방어탑을 거쳐 발전소까지 이어집니다.*
+- 좁은 고갯길 **Kiln Pass**에서 합동 공격을 연습하거나, **Broken Halo**에서 상륙로를 두고 싸우세요. **Anvil Zero**는 메탈이 풍부한 60×60 전장입니다. White Knives, Chromium Narrows, Night Tides, Saffron Delta, Switchyard도 추가했습니다.
+- 고급 건설기·건설 Kbot·건설 차량으로 지상에 ARM 오로라 또는 CORE 엄브라를 지으세요. 12만 피해를 감당하며 평소 초당 3,000, 재구성 중 6,000의 전력이 필요합니다. 어뢰와 전략탄은 통과합니다.
+- 사격선이 확보된 데우스는 7.5초간 충전하고 최대 5.5초간 한 표적을 공격합니다. 사령관 숙련도에 따라 건설·수리 효율이 높아집니다. 이전 판과 저장을 분리합니다.
+
+
+[![타이드폴 2.8H12 돌파 공격 훈련에서 여섯 기의 공격 경로가 방어탑과 발전소로 이어지는 장면](https://paconal888-a11y.github.io/tidefall-total-annihilation/media/breach-h12-ko.png)](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#orders)
+
+*블랙워터 디바이드 · 2.8H12 한국어 훈련 화면. 붉은 점선이 첫 번째 목표인 방어탑을 거쳐 발전소까지 이어집니다.*
 
 ## 첫 전투
 
@@ -43,17 +50,19 @@ ARM 전차대가 CORE의 핵융합 발전소로 향합니다. 브롤러 편대�
 
 Windows x64, .NET Framework 4.8, TA Reborn을 구동할 수 있는 그래픽 카드와 **토탈 어나이얼레이션 원작 및 확장팩**이 필요합니다. 원작과 TA Reborn, 타이드폴은 별도 폴더에 두세요. TA Escalation을 설치할 필요는 없습니다. 실행 파일에는 코드 서명이 없습니다.
 
-[설치 도우미](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Tidefall-Setup.exe)를 실행하고 **설치**를 누르세요. 2 GiB 이상 여유가 있는 드라이브를 고르면 타이드폴과 TA Reborn을 받아 SHA-256을 확인하고 새 폴더에 설치합니다. 이미 받았다면 원래 이름의 두 ZIP을 도우미 옆에 두세요. 설치가 끝나면 **폴더 열기**를 누르고 Tidefall.exe를 열어 아래 2단계부터 진행하세요.
+[설치 도우미](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-Setup.exe)를 실행하고 **설치**를 누르세요. 2 GiB 이상 여유가 있는 드라이브를 고르면 타이드폴과 TA Reborn을 받아 SHA-256을 확인하고 새 폴더에 설치합니다. 이미 받았다면 원래 이름의 두 ZIP을 도우미 옆에 두세요. 설치가 끝나면 **폴더 열기**를 누르고 Tidefall.exe를 열어 아래 2단계부터 진행하세요.
 
-[설치 도우미 해시](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Setup-SHA256.txt) · [설치 도우미 소스](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Tidefall-Setup-source.zip) · [빌드 안내](setup/README.md)
+[설치 도우미 해시](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Setup-SHA256.txt) · [설치 도우미 소스](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-Setup-source.zip) · [빌드 안내](setup/README.md)
 
 ### 수동 설치
 
-1. 공식 [TA Reborn 1.1.4 Windows x64 ZIP](https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.4/TA-Reborn-1.1.4-windows-x64.zip)과 [타이드폴 2.0](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Tidefall-2.0-Windows-x64.zip)을 받아 각각 새 폴더에 모두 풉니다. 두 폴더 모두 유지하세요. [배포 파일의 SHA-256 확인](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/SHA256SUMS.txt)
+1. 공식 [TA Reborn 1.1.6 Windows x64 ZIP](https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.6/TA-Reborn-1.1.6-windows-x64.zip)과 [타이드폴 2.8H12](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-2.8H12-Windows-x64.zip)을 받아 각각 새 폴더에 모두 풉니다. 두 폴더 모두 유지하세요. [배포 파일의 SHA-256 확인](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/SHA256SUMS.txt)
 2. `Tidefall\launch\Tidefall.exe`를 엽니다. 경로가 비어 있으면 `totala1.hpi`와 `totala2.hpi`가 있는 원작 폴더, `ta-reborn.exe`와 `assets`가 있는 Reborn 폴더를 차례로 선택합니다.
 3. **파일 검사**를 누릅니다. 훈련을 열거나 **타이드폴 → 스커미시 → 스커미시 시작**을 선택하세요.
 
-처음에는 새 판을 여세요. 이전 저장과 리플레이는 해당 버전에서 엽니다. 새 프로필은 `%LOCALAPPDATA%\Tidefall\Release20Public` 아래에 생깁니다. 전투 중 해상도 자동 조절은 3D 전장에만 적용되며 글자와 조작 화면의 해상도는 그대로 유지됩니다.
+처음에는 새 판을 여세요. 이전 저장과 리플레이는 해당 버전에서 엽니다. 새 프로필은 `%LOCALAPPDATA%\Tidefall\Public28H12` 아래에 생깁니다. 전투 중 해상도 자동 조절은 3D 전장에만 적용되며 글자와 조작 화면의 해상도는 그대로 유지됩니다.
+
+기존 설치 도우미와 설치 경로를 분리합니다. 첫 실행에 그래픽 드라이버가 셰이더를 준비하면서 몇 분이 걸릴 수 있습니다. [검증 범위와 알려진 문제](H12-checks.md)
 
 ## LAN 협동전
 
@@ -73,7 +82,7 @@ Windows x64, .NET Framework 4.8, TA Reborn을 구동할 수 있는 그래픽 카
 
 [첫 전투 후기](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=first-game.yml) · [버그 제보](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues/new?template=playtest.md). 전장 이름과 진영, 게임 모드, 문제가 생긴 순서를 남겨 주세요. 공개 게시판이므로 이름과 주소, 개인 경로, 로그, 게임 파일은 올리지 마세요.
 
-[수정 엔진 소스와 빌드 안내](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/Tidefall-2.0-engine-source.zip) · [실행기 소스](launch/Tidefall.cs) · [GPL 라이선스](LICENSE) · [출처와 배포 고지](NOTICE.md). 엔진을 빌드하려면 별도 엔진 소스 ZIP을 받으세요. GitHub가 자동 생성하는 소스 압축에는 이 저장소의 파일만 들어 있습니다.
+[수정 엔진 소스와 빌드 안내](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-2.8H12-engine-source.zip) · [실행기 소스](launch/Tidefall.cs) · [GPL 라이선스](LICENSE) · [출처와 배포 고지](NOTICE.md). 엔진을 빌드하려면 별도 엔진 소스 ZIP을 받으세요. GitHub가 자동 생성하는 소스 압축에는 이 저장소의 파일만 들어 있습니다.
 
 타이드폴은 비공식 팬 프로젝트입니다. 원작의 권리는 각 권리자에게 있습니다. 원작 게임 자료와 공식 Reborn 자료는 별도로 준비해야 합니다. 개발과 시험, 소개 글 작성에 AI 도구를 사용했습니다.
 

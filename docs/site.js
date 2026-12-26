@@ -125,14 +125,14 @@ share.addEventListener('click', async () => {
 const invites = $('#invite');
 if (invites) {
   const page = $('link[rel="canonical"]').href;
-  const title = 'Tidefall 2.0 · Total Annihilation';
+  const title = 'Tidefall 2.8H12 · Total Annihilation';
   const texts = {
     game: tr(
-      '타이드폴 2.0에서 토탈 어나이얼레이션을 3D로 즐겨 보세요. 돌파 공격 훈련에서 대공포를 먼저 칠지, 발전소만 치고 돌아올지 결정해 보세요. Windows x64와 원작 및 확장팩이 필요합니다.',
+      '타이드폴 2.8H12에서 토탈 어나이얼레이션을 3D로 즐겨 보세요. 돌파 공격 훈련에서 대공포를 먼저 칠지, 발전소만 치고 돌아올지 결정해 보세요. Windows x64와 원작 및 확장팩이 필요합니다.',
       'Play Total Annihilation in 3D with Tidefall 2.0. Try the Breach drill. Will you clear the flak tower or hit the fusion plant and head home? Requires Windows x64, TA and its expansions.'),
     lan: tr(
-      '타이드폴 2.0에서 한 팀으로 컴퓨터 둘을 상대해 볼까요? 같은 네트워크의 Windows x64 PC 두 대와 각자 가진 토탈 어나이얼레이션과 확장팩이 필요합니다. LAN은 실험 단계이며 실제 두 PC에서의 경기는 아직 미검증입니다.',
-      'Want to team up against two AIs in Tidefall 2.0? We need two Windows x64 PCs on the same network, each with Total Annihilation and its expansions. LAN co-op is experimental and unverified across two physical PCs.')
+      '타이드폴 2.8H12에서 한 팀으로 컴퓨터 둘을 상대해 볼까요? 같은 네트워크의 Windows x64 PC 두 대와 각자 가진 토탈 어나이얼레이션과 확장팩이 필요합니다. LAN은 실험 단계이며 실제 두 PC에서의 경기는 아직 미검증입니다.',
+      'Want to team up against two AIs in Tidefall 2.8H12? We need two Windows x64 PCs on the same network, each with Total Annihilation and its expansions. LAN co-op is experimental and unverified across two physical PCs.')
   };
   invites.hidden = false;
   const status = invites.querySelector('p');
@@ -166,8 +166,8 @@ if (invites) {
 }
 
 const archives = [
-  {name:'Tidefall 2.0',bytes:117173809,sha:'65ebcbaec1121dfb0844818407bc74d8815fedf4fb30adb41b6aa2bc83a4ac52'},
-  {name:'TA Reborn 1.1.4',bytes:302446211,sha:'e8139872c293f350af3db12f54fa2bd97b60490132706b9c64627b66ff936d76'}
+  {name:'Tidefall 2.8H12',bytes:191080625,sha:'fd6c4fc5ed9868b8170420c2cb19bb53b45095cf610f09844e42f1d22b9c67ea'},
+  {name:'TA Reborn 1.1.6',bytes:317084209,sha:'8673f2ab8b2748e7554e1211cfe3c8b106073af99245b85d78f903087589bc95'}
 ];
 const file = $('#archive');
 const message = $('output');

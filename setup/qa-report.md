@@ -1,12 +1,11 @@
-# 설치 도우미 오프라인 검사 절차 / Offline setup checks
+# H12 · 설치 도우미 검증 / Setup checks
 
-이 절차는 해당 버전의 플레이 ZIP과 공식 TA Reborn 1.1.4 ZIP이 있는 Windows x64 PC에서 진행합니다. 온라인 다운로드, 게임 실행 및 두 PC의 LAN 플레이는 이 검사의 범위에 포함되지 않습니다.
+Windows x64 · Steam Commander Pack · TA Reborn 1.1.6 Windows x64 · .NET Framework 4.8
 
-1. 임시 사용자 경로에서 도우미를 빌드하고 `--install --offline`으로 시작합니다.
-2. ZIP이 비어 있는 폴더와 정상 파일의 길이만 맞춘 손상본을 각각 지정합니다. 오류로 중단되고 설치 대상이 생기지 않아야 합니다.
-3. 원래 이름의 ZIP 두 개로 새 폴더에 설치합니다. 같은 폴더로 다시 설치하면 중단되어야 합니다.
-4. 설치 폴더의 모든 파일을 각 ZIP의 원본과 SHA-256으로 대조합니다.
-5. 설치된 실행기의 `--check`로 원본, 타이드폴, 합동 공격 훈련, 돌파 공격 훈련을 검사합니다.
+1. 빈 입력 폴더와 바이트 수만 같은 손상 ZIP을 각각 거부하고 설치 폴더를 남기지 않았다.
+2. 정상 ZIP 두 개로 새 폴더에 설치한 뒤 압축 안의 각 파일과 설치 파일의 SHA-256을 대조했다. 기존 경로에 다시 설치하면 중단한다.
+3. TA 원본과 타이드폴, 합동 공격과 돌파 공격 훈련을 각각 두 언어에서 파일 검사했다. 실행 계획 16개는 설정만 검사했다.
 
-Use a new local profile and the two original ZIPs. Exercise the missing and corrupted ZIP cases with `--install --offline`, then install valid archives and check that an existing destination is refused. Compare every extracted file with its archive by SHA-256. Run the installed launcher with `--check` for both modes and both drills. This procedure does not test online downloads, gameplay or LAN connectivity.
+The installer rejected missing and same-size damaged files, installed both verified archives offline, and refused to overwrite an existing folder. Every extracted file was compared with the original ZIP entry. Verify files ran in English and Korean for both modes and both drills. The sixteen additional launch plans check arguments and profile selection only.
 
+These checks used one PC. No claim is made about separate hardware, physical LAN sessions, or other operating systems.

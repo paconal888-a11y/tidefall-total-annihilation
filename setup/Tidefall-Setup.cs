@@ -14,15 +14,15 @@ using System.Windows.Forms;
 using P = System.IO.Path;
 
 [assembly: AssemblyTitle("Tidefall Setup")]
-[assembly: AssemblyDescription("Tidefall 2.0 and TA Reborn 1.1.4")]
+[assembly: AssemblyDescription("Tidefall 2.8H12 and TA Reborn 1.1.6")]
 [assembly: AssemblyProduct("Tidefall")]
-[assembly: AssemblyVersion("2.0.0.0")]
-[assembly: AssemblyInformationalVersion("2.0.0")]
+[assembly: AssemblyVersion("2.8.12.0")]
+[assembly: AssemblyInformationalVersion("2.8.0-h12")]
 
 static class Setup {
     public static bool Korean = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName == "ko";
     public static string T(string en, string ko) { return Korean ? ko : en; }
-    public static readonly string DefaultFolder = P.Combine(Environment.GetEnvironmentVariable("LOCALAPPDATA") ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Tidefall\Install\Release20Public");
+    public static readonly string DefaultFolder = P.Combine(Environment.GetEnvironmentVariable("LOCALAPPDATA") ?? Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), @"Tidefall\Install\Public28H12");
     public static readonly string Here = AppDomain.CurrentDomain.BaseDirectory;
     public const string Launcher = @"Tidefall\launch\Tidefall.exe";
 
@@ -35,14 +35,14 @@ static class Setup {
         }
     }
     static readonly Package[] Packages = {
-        new Package("Tidefall 2.0",
-            "https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.0.0/",
-            "Tidefall-2.0-Windows-x64.zip", 117173809, 354771986,
-            "65ebcbaec1121dfb0844818407bc74d8815fedf4fb30adb41b6aa2bc83a4ac52"),
-        new Package("TA Reborn 1.1.4",
-            "https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.4/",
-            "TA-Reborn-1.1.4-windows-x64.zip", 302446211, 656709108,
-            "e8139872c293f350af3db12f54fa2bd97b60490132706b9c64627b66ff936d76")
+        new Package("Tidefall 2.8H12",
+            "https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/",
+            "Tidefall-2.8H12-Windows-x64.zip", 191080625, 562083870,
+            "fd6c4fc5ed9868b8170420c2cb19bb53b45095cf610f09844e42f1d22b9c67ea"),
+        new Package("TA Reborn 1.1.6",
+            "https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.6/",
+            "TA-Reborn-1.1.6-windows-x64.zip", 317084209, 699972797,
+            "8673f2ab8b2748e7554e1211cfe3c8b106073af99245b85d78f903087589bc95")
     };
 
     public static string Sources(string folder) {
@@ -79,7 +79,7 @@ static class Setup {
                 throw new IOException(T("Unexpected download host.", "예상하지 않은 다운로드 주소입니다."));
             var request = (HttpWebRequest)WebRequest.Create(url);
             request.AllowAutoRedirect = false;
-            request.UserAgent = "Tidefall-Setup/2.0.0.0";
+            request.UserAgent = "Tidefall-Setup/2.8.12.0";
             request.Timeout = 120000;
             request.ReadWriteTimeout = 120000;
             using (stop.Register(request.Abort))
@@ -183,7 +183,13 @@ static class Setup {
                     zip = P.Combine(work,p.FileName);
                     string label = T("Downloading ", "다운로드 중  ") + p.Name;
                     report((int)(done*999/total),label);
-                    Fetch(p, zip, n=>report((int)((done+n)*999/total),label), stop);
+                    try { Fetch(p, zip, n=>report((int)((done+n)*999/total),label), stop); }
+                    catch (WebException ex) {
+                        stop.ThrowIfCancellationRequested();
+                        var reply = ex.Response as HttpWebResponse;
+                        if (reply == null || reply.StatusCode != HttpStatusCode.NotFound) throw;
+                        throw new IOException(p.FileName + T(" is no longer available at this address. Get the current setup helper from ", " 파일의 배포 주소가 만료되었습니다. 최신 설치 도우미를 받으세요. ") + "https://paconal888-a11y.github.io/tidefall-total-annihilation/#install");
+                    }
                     done += p.Bytes;
                 }
                 Unpack(p, zip, stage,
@@ -260,7 +266,7 @@ sealed class SetupWindow : Form {
     static string T(string en, string ko) { return Setup.T(en,ko); }
 
     public SetupWindow() {
-        Text = "Tidefall   /   2.0";
+        Text = "Tidefall   /   2.8H12";
         Font = SystemFonts.MessageBoxFont;
         StartPosition = FormStartPosition.CenterScreen;
         AutoScaleMode = AutoScaleMode.Dpi;
@@ -314,9 +320,9 @@ sealed class SetupWindow : Form {
         CancelButton = close;
         browse.Click += (s,e)=>{
             using (var picker = new FolderBrowserDialog()) {
-                picker.Description=T("Choose where to create the Tidefall 2.0 folder.","Tidefall 2.0 폴더를 만들 위치를 고르세요.");
+                picker.Description=T("Choose where to create the Tidefall 2.8H12 folder.","Tidefall 2.8H12 폴더를 만들 위치를 고르세요.");
                 picker.ShowNewFolderButton=false;
-                if (picker.ShowDialog(this)==DialogResult.OK) path.Text=P.Combine(picker.SelectedPath,"Tidefall 2.0");
+                if (picker.ShowDialog(this)==DialogResult.OK) path.Text=P.Combine(picker.SelectedPath,"Tidefall 2.8H12");
             }
         };
         start.Click += (s,e)=>{
@@ -344,7 +350,7 @@ sealed class SetupWindow : Form {
             : T("You'll need your own copy of Total Annihilation.\nSetup downloads missing ZIPs from GitHub and checks each file with SHA-256.",
                 "원작 Total Annihilation을 먼저 설치하세요.\n없는 ZIP만 GitHub에서 받습니다. 압축을 풀기 전에 각 파일의 SHA-256을 검사합니다.");
         packages.Text=ready
-            ? T("Both ZIPs passed SHA-256 verification.\nTidefall 2.0    +    TA Reborn 1.1.4","두 ZIP의 SHA-256 검사 통과\nTidefall 2.0    +    TA Reborn 1.1.4")
+            ? T("Both ZIPs passed SHA-256 verification.\nTidefall 2.8H12    +    TA Reborn 1.1.6","두 ZIP의 SHA-256 검사 통과\nTidefall 2.8H12    +    TA Reborn 1.1.6")
             : Setup.Sources(Setup.Here);
         caption.Text=ready ? T("Launcher","실행기 경로") : T("New installation folder","새로 만들 설치 폴더");
         browse.Text=T("Browse…","찾기…");
