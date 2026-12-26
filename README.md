@@ -1,16 +1,25 @@
-# Tidefall · Total Annihilation in 3D
+# Tidefall for Total Annihilation
 
 **2.8H12 Public Preview · Windows x64 · English and Korean**　[한국어](README.ko.md)
 
-**Did the 2.0 installer stop with a 404?** The upstream 1.1.4 ZIP is gone. Download the new helper below. It fetches the official 1.1.6 package and verifies both ZIPs. If you already have the official 1.1.4 folder, you can still select it in the H12 launcher after a manual install.
-
-Tidefall is an unofficial fork of [TA Reborn 1.1.4](https://github.com/Jared-woodruff/TA-Reborn/commit/6d6dbd7090e0b942404a3d80d385c602f05ea538). The 3D engine, free camera and ability to read your TA installation are the Reborn team’s work. Tidefall changes how you direct an attack, manage production and fight the AI. The optional roster adds 16 maps, two flagships and area shields.
+Your Brawlers can be over the enemy base while the tanks are still halfway there. In **Tidefall**, you can give tanks, gunships and a destroyer one target and time their opening shots.
 
 [**Windows setup**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-Setup.exe) · [**Download for Windows**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-2.8H12-Windows-x64.zip) · [Install](#install) · [Release notes](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/v2.8.0-h12) · [Player discussion](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
+
+[![On My Mark, Tidefall’s combined arms trailer](docs/media/trailer27.jpg)](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay)
+
+[**Watch · On My Mark · 01:08**](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay) · [English and Korean subtitles](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay) · [MP4](https://paconal888-a11y.github.io/tidefall-total-annihilation/media/trailer27.mp4)
+
+**Filmed in the H16 development build. Class titles and perks are not in the H12 download. The AI builds its base at 00:18. Scenes use arranged forces, full vision and unlimited resources. The ace faces damaged bombers.** Staged battles · Original music and radio dialogue added · Flashing lights.
+
+A fighter ace can get 10% faster service at a repair pad. An engineer earns credit for getting damaged units back in the fight. Those class perks are being tested in H16.
+
+Tidefall is an unofficial fork of [TA Reborn 1.1.4](https://github.com/Jared-woodruff/TA-Reborn/commit/6d6dbd7090e0b942404a3d80d385c602f05ea538). The 3D engine, free camera and ability to read your TA installation are the Reborn team’s work. Tidefall changes how you direct an attack, manage production and fight the AI. The optional roster adds 16 maps, two flagships and area shields.
 
 ## What to try in H12
 
 - Time a push through **Kiln Pass**, fight for a landing in **Broken Halo**, or keep the factories running on **Anvil Zero**, a metal-rich 60 × 60 map. White Knives, Chromium Narrows, Night Tides, Saffron Delta and Switchyard round out the eight new maps.
+- Follow enemy transports along the coast. The AI can switch beaches if it spots new defenses. It can also adjust production to replace a landing force’s losses.
 - Use an advanced construction aircraft, Kbot or vehicle to put an ARM Aurora or CORE Umbra over your base. A dome absorbs 120,000 damage. Budget 3,000 energy per second, rising to 6,000 while it rebuilds. Torpedoes and strategic missiles pass through.
 - Give Deus a clear line of fire. Its ion cannon charges for 7.5 seconds and holds one target for up to 5.5 seconds. Commander experience now helps construction and repairs. Start a fresh skirmish and keep your older build for old saves.
 
@@ -47,6 +56,10 @@ A ship lost at sea can leave a wreck on the seabed. Send a constructor to reclai
 In a recorded battle, press **−6s** to watch the last six seconds at quarter speed. Playback returns to the previous speed at the original point. Allow time for the battlefield to reload when rewinding.
 
 ## Install
+
+**Did the 2.0 installer stop with a 404?** The upstream 1.1.4 ZIP is gone. Download the new helper below. It fetches the official 1.1.6 package and verifies both ZIPs. If you already have the official 1.1.4 folder, you can still select it in the H12 launcher after a manual install.
+
+[ModDB · 2.8H12 · Windows + source](https://www.moddb.com/mods/tidefall/downloads/tidefall-28h12-windows-x64-and-engine-source)
 
 You need Windows x64, .NET Framework 4.8, a GPU capable of running TA Reborn, and **Total Annihilation with its expansions**. Keep the original game, TA Reborn and Tidefall in separate folders. Tidefall does not require or bundle TA Escalation. These Windows binaries are unsigned.
 

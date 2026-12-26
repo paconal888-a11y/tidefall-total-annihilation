@@ -1,16 +1,25 @@
-# 타이드폴 · 3D로 즐기는 토탈 어나이얼레이션
+# 타이드폴 · 토탈 어나이얼레이션
 
 **2.8H12 공개 시험판 · Windows x64 · 한국어와 영어 지원**　[English](README.md)
 
-**2.0을 설치하다가 404 오류를 봤다면** 이 페이지의 새 설치 도우미를 받으세요. 기존 도우미가 사용하던 TA Reborn 1.1.4 다운로드가 사라졌습니다. 새 도우미는 1.1.6을 받습니다. 이미 1.1.4가 있다면 수동 설치에서 그대로 선택할 수 있습니다.
-
-타이드폴은 [TA Reborn 1.1.4](https://github.com/Jared-woodruff/TA-Reborn/commit/6d6dbd7090e0b942404a3d80d385c602f05ea538)에서 갈라져 나온 비공식 팬 프로젝트입니다. 원작 설치 자료를 읽는 3D 엔진과 자유 시점은 TA Reborn 팀의 작업입니다. 타이드폴은 합동 지휘, 생산 관리와 AI를 다듬고, 선택 모드에 전장 16곳과 기함, 광역 방어막을 더했습니다.
+전차가 고갯길을 반쯤 올랐는데 건십은 이미 적 대공포 사거리 안으로 들어갔습니다. **타이드폴**에서는 전차와 건십, 구축함을 함께 선택하고 한 목표를 향해 첫 포화를 집중시킬 수 있습니다.
 
 [**설치 도우미 받기**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-Setup.exe) · [**Windows용 ZIP 받기**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-2.8H12-Windows-x64.zip) · [설치 방법](#설치) · [버전 안내](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/v2.8.0-h12) · [플레이어 게시판](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
+
+[![타이드폴 육해공 합동작전 영상 On My Mark](docs/media/trailer27.jpg)](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay)
+
+[**영상 보기 · On My Mark · 01:08**](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay) · [한국어 및 영어 자막](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay) · [MP4](https://paconal888-a11y.github.io/tidefall-total-annihilation/media/trailer27.mp4)
+
+**H16 개발판에서 촬영했습니다. 병과별 칭호와 특기는 H12 공개판에 포함되지 않습니다. 18초부터 AI의 기지 건설을 빠르게 보여줍니다. 촬영용 병력 배치와 전체 시야, 무제한 자원을 사용했고 승급 장면의 폭격기는 미리 피해를 입었습니다.** 전투 장면 연출 · 음악과 무전 대사 추가 · 섬광 주의.
+
+에이스 전투기는 정비대에서 10% 더 빨리 수리받고, 공병은 손상된 아군을 수리해 전공을 쌓습니다. H16 개발판에서 시험 중인 병과별 특기입니다.
+
+타이드폴은 [TA Reborn 1.1.4](https://github.com/Jared-woodruff/TA-Reborn/commit/6d6dbd7090e0b942404a3d80d385c602f05ea538)에서 갈라져 나온 비공식 팬 프로젝트입니다. 원작 설치 자료를 읽는 3D 엔진과 자유 시점은 TA Reborn 팀의 작업입니다. 타이드폴은 합동 지휘, 생산 관리와 AI를 다듬고, 선택 모드에 전장 16곳과 기함, 광역 방어막을 더했습니다.
 
 ## H12에서 달라진 전장
 
 - 좁은 고갯길 **Kiln Pass**에서 합동 공격을 연습하거나, **Broken Halo**에서 상륙로를 두고 싸우세요. **Anvil Zero**는 메탈이 풍부한 60×60 전장입니다. White Knives, Chromium Narrows, Night Tides, Saffron Delta, Switchyard도 추가했습니다.
+- 상대 수송선을 추적해 보세요. AI는 해안에 새로 지은 포대를 발견하면 상륙 지점을 바꾸기도 합니다. 상륙군에 손실이 생기면 후속 병력을 생산할 수 있습니다.
 - 고급 건설기·건설 Kbot·건설 차량으로 지상에 ARM 오로라 또는 CORE 엄브라를 지으세요. 12만 피해를 감당하며 평소 초당 3,000, 재구성 중 6,000의 전력이 필요합니다. 어뢰와 전략탄은 통과합니다.
 - 사격선이 확보된 데우스는 7.5초간 충전하고 최대 5.5초간 한 표적을 공격합니다. 사령관 숙련도에 따라 건설·수리 효율이 높아집니다. 이전 판과 저장을 분리합니다.
 
@@ -47,6 +56,10 @@
 저장된 전투 기록에서 **6초 복기**를 누르세요. 직전 6초를 ¼배속으로 다시 보여 준 뒤 원래 재생 속도로 돌아갑니다. 되감기에는 전장을 다시 불러오는 시간이 필요합니다.
 
 ## 설치
+
+**2.0을 설치하다가 404 오류를 봤다면** 이 페이지의 새 설치 도우미를 받으세요. 기존 도우미가 사용하던 TA Reborn 1.1.4 다운로드가 사라졌습니다. 새 도우미는 1.1.6을 받습니다. 이미 1.1.4가 있다면 수동 설치에서 그대로 선택할 수 있습니다.
+
+[ModDB · 2.8H12 · Windows판 및 소스](https://www.moddb.com/mods/tidefall/downloads/tidefall-28h12-windows-x64-and-engine-source)
 
 Windows x64, .NET Framework 4.8, TA Reborn을 구동할 수 있는 그래픽 카드와 **토탈 어나이얼레이션 원작 및 확장팩**이 필요합니다. 원작과 TA Reborn, 타이드폴은 별도 폴더에 두세요. TA Escalation을 설치할 필요는 없습니다. 실행 파일에는 코드 서명이 없습니다.
 

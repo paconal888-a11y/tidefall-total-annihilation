@@ -33,7 +33,7 @@ $('.cuebar').hidden = false;
 all('.cuebar button').forEach(cue => cue.addEventListener('click', () => {
   const bounds = video.getBoundingClientRect();
   if (bounds.top < 0 || bounds.bottom > window.innerHeight) {
-    $('.reel').scrollIntoView({block:'center'});
+    video.scrollIntoView({block:'center'});
   }
   pendingChapter = Number(cue.dataset.time);
   seekChapter();
@@ -128,8 +128,8 @@ if (invites) {
   const title = 'Tidefall 2.8H12 · Total Annihilation';
   const texts = {
     game: tr(
-      '타이드폴 2.8H12에서 토탈 어나이얼레이션을 3D로 즐겨 보세요. 돌파 공격 훈련에서 대공포를 먼저 칠지, 발전소만 치고 돌아올지 결정해 보세요. Windows x64와 원작 및 확장팩이 필요합니다.',
-      'Play Total Annihilation in 3D with Tidefall 2.0. Try the Breach drill. Will you clear the flak tower or hit the fusion plant and head home? Requires Windows x64, TA and its expansions.'),
+      '타이드폴의 새 소개 영상 On My Mark를 보세요. H16 개발판으로 촬영했습니다. 2.8H12 공개 시험판에서 육해공 합동 공격과 광역 방어막을 써 볼 수 있습니다. Windows x64, 원작 TA와 두 확장팩이 필요합니다.',
+      'Watch On My Mark, filmed in Tidefall H16. Try joint strikes and area shields in the free 2.8H12 preview. Requires Windows x64, Total Annihilation and both expansions.'),
     lan: tr(
       '타이드폴 2.8H12에서 한 팀으로 컴퓨터 둘을 상대해 볼까요? 같은 네트워크의 Windows x64 PC 두 대와 각자 가진 토탈 어나이얼레이션과 확장팩이 필요합니다. LAN은 실험 단계이며 실제 두 PC에서의 경기는 아직 미검증입니다.',
       'Want to team up against two AIs in Tidefall 2.8H12? We need two Windows x64 PCs on the same network, each with Total Annihilation and its expansions. LAN co-op is experimental and unverified across two physical PCs.')
@@ -143,7 +143,7 @@ if (invites) {
       status.textContent = hint;
       const kind = button.dataset.invite;
       const text = texts[kind];
-      const url = page + (kind === 'lan' ? '#playtest' : '#orders');
+      const url = page + (kind === 'lan' ? '#playtest' : '#gameplay');
       if (typeof navigator.share === 'function') {
         try {
           await navigator.share({title, text, url});

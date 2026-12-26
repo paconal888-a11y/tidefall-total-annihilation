@@ -23,24 +23,6 @@
   builds.forEach(buttons=>buttons.forEach((button,i)=>button.addEventListener('click',()=>selectVersion(i))));
   selectCase(0);
   all('.editions,.scenarios').forEach(el=>el.hidden=false);
-  const feature = $('.vista');
-  const shots = all('#scene-buttons button');
-  $('#scene-buttons').hidden=false;
-  let pick=0;
-  shots.forEach((btn,i)=>btn.addEventListener('click',()=>{
-    pick=i;
-    const file='media/'+btn.dataset.shot+'.jpg';
-    const next = new Image();
-    next.onload = () => {
-      if(pick!==i)return;
-      shots.forEach((opt,j)=>opt.setAttribute('aria-pressed',String(j===i)));
-      feature.src=file;
-      feature.alt=btn.getAttribute('aria-label')+' · '+btn.dataset.name;
-      $('#where').textContent=btn.dataset.name;
-      $('.fullshot').href=file;
-    };
-    next.src=file;
-  }));
   const trailer=$('.reel video');
   const seekInfo=document.createElement('p');
   seekInfo.className='fine';
@@ -62,9 +44,14 @@
       else b.removeAttribute('aria-current');
     });
   });
-  $('.watch-link').addEventListener('click',e=>{
-    if(e.ctrlKey||e.shiftKey||e.metaKey||e.altKey)return;
-    trailer.play().catch(()=>trailer.focus());
+  all('[data-scene]').forEach(button=>{
+    const cue=chapters[Number(button.dataset.scene)];
+    if(!cue)return;
+    button.hidden=false;
+    button.addEventListener('click',()=>{
+      cue.click();
+      trailer.focus({preventScroll:true});
+    });
   });
   function reveal(){
     if(location.hash==='#lab')$('#lab details').open=true;
