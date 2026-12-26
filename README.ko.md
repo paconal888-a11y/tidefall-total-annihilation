@@ -6,9 +6,9 @@
 
 [**설치 도우미 받기**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-Setup.exe) · [**Windows용 ZIP 받기**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-2.8H12-Windows-x64.zip) · [설치 방법](#설치) · [버전 안내](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/v2.8.0-h12) · [플레이어 게시판](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
 
-[![타이드폴 육해공 합동작전 영상 On My Mark](docs/media/trailer27.jpg)](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay)
+[![타이드폴 육해공 합동작전 영상 On My Mark](docs/media/trailer27.jpg)](https://youtu.be/4ypNZr_lU6g)
 
-[**영상 보기 · On My Mark · 01:08**](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay) · [한국어 및 영어 자막](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay) · [MP4](https://paconal888-a11y.github.io/tidefall-total-annihilation/media/trailer27.mp4)
+[**영상 보기 · On My Mark · 01:08**](https://youtu.be/4ypNZr_lU6g) · [한국어 및 영어 자막](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html#gameplay) · [MP4](https://paconal888-a11y.github.io/tidefall-total-annihilation/media/trailer27.mp4)
 
 **H16 개발판에서 촬영했습니다. 병과별 칭호와 특기는 H12 공개판에 포함되지 않습니다. 18초부터 AI의 기지 건설을 빠르게 보여줍니다. 촬영용 병력 배치와 전체 시야, 무제한 자원을 사용했고 승급 장면의 폭격기는 미리 피해를 입었습니다.** 전투 장면 연출 · 음악과 무전 대사 추가 · 섬광 주의.
 

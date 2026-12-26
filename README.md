@@ -6,9 +6,9 @@ Your Brawlers can be over the enemy base while the tanks are still halfway there
 
 [**Windows setup**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-Setup.exe) · [**Download for Windows**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v2.8.0-h12/Tidefall-2.8H12-Windows-x64.zip) · [Install](#install) · [Release notes](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/v2.8.0-h12) · [Player discussion](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1)
 
-[![On My Mark, Tidefall’s combined arms trailer](docs/media/trailer27.jpg)](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay)
+[![On My Mark, Tidefall’s combined arms trailer](docs/media/trailer27.jpg)](https://youtu.be/4ypNZr_lU6g)
 
-[**Watch · On My Mark · 01:08**](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay) · [English and Korean subtitles](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay) · [MP4](https://paconal888-a11y.github.io/tidefall-total-annihilation/media/trailer27.mp4)
+[**Watch · On My Mark · 01:08**](https://youtu.be/4ypNZr_lU6g) · [English and Korean subtitles](https://paconal888-a11y.github.io/tidefall-total-annihilation/#gameplay) · [MP4](https://paconal888-a11y.github.io/tidefall-total-annihilation/media/trailer27.mp4)
 
 **Filmed in the H16 development build. Class titles and perks are not in the H12 download. The AI builds its base at 00:18. Scenes use arranged forces, full vision and unlimited resources. The ace faces damaged bombers.** Staged battles · Original music and radio dialogue added · Flashing lights.
 
