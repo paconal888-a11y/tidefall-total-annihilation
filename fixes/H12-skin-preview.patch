@@ -1,0 +1,11 @@
+--- a/crates/ta_render/src/shaders/unit.wgsl
++++ b/crates/ta_render/src/shaders/unit.wgsl
+@@ -657,7 +657,7 @@
+     let bank = liveries.banks[select(0u, 1u, (in.emissive & 256u) != 0u)];
+     let reborn_paint = frame.ao.w > 0.5 && !(painted && livery_original(bank));
+     // Keep the original finish on lamps, team colours, treads and author-painted skins.
+-    s.brushed = reborn_paint && !painted && frame.detail.x > 0.5
++    s.brushed = reborn_paint && (!painted || bank.finish.x <= 0.0) && frame.detail.x > 0.5
+         && (in.emissive & (1u | 4u | 8u | 64u | 512u | 1024u)) == 0u && (in.tint & 255u) == 0u;
+     if ((in.emissive & 512u) != 0u) {
+         // A model's own surface: its material's colour, the player's colour where its specular

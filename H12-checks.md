@@ -17,3 +17,11 @@ The installer fetched the official Reborn ZIP with a local H12 ZIP. All 84 Tidef
 공개판 스커미시의 두 저장 지점에서 상태가 일치했습니다. 같은 PC의 TCP 세션 두 개를 끊었다 복구하는 시험에서 72개 지점이 일치했습니다. 실제 두 PC에서의 LAN 경기는 아직 확인하지 못했습니다.
 
 엔진 시험 2,582건이 통과했습니다. 게임에서 열리지 않는 스킨 편집기에서 도색을 초기화한 뒤 금속 광택이 달라지는 비교 시험 한 건이 실패했습니다. 제작 도구 시험은 402건이 통과했습니다. 대규모 부하 시험에서 일부 병력의 정체가 남았습니다. 모든 전장의 실전, 전체 캠페인, GOG 설치본과 다른 기종에 대한 검증을 마쳤다는 뜻은 아닙니다.
+
+## After publication / 게시 후 확인
+
+The new setup executable was downloaded from this release into an empty test folder. It retrieved both archives online, extracted 1,085 matching files and passed the launcher's file check with automatic Reborn detection.
+
+For engine developers, the [one-line preview fix](fixes/H12-skin-preview.patch) passed the unchanged GPU comparison on a separate build with two models and 19 built-in paint schemes. The fix is optional, applies to the extracted H12 engine source tree, and is **not included in the release ZIP**. No player action is needed.
+
+배포 주소에서 새 설치 도우미를 직접 받아 미리 준비한 ZIP 없이 설치했습니다. 두 압축 파일을 내려받아 1,085개 파일 대조와 Reborn 자동 인식 검사를 통과했습니다. 편집기 비교 오류는 별도 빌드에서 셰이더 한 줄을 수정해 모델 2개와 기본 도색 19종으로 다시 검사했습니다. 배포 ZIP은 유지했습니다. 일반 플레이에 패치를 적용할 필요가 없습니다.
