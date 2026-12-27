@@ -56,6 +56,7 @@ video::cue{font:16px "Segoe UI",sans-serif;background:#0b1013d9;color:white}
 .installer summary{font-size:16px}
 .installer>details .fine{overflow-wrap:anywhere}
 .installer .downloads{margin-top:20px}
+#manual{scroll-margin-top:84px}
 #manual ol{margin:24px 0 0}
 @media(min-width:1900px){.cover-body{min-height:850px}.cover .vista{object-position:70% 42%}}
 @media(max-width:1080px){.cover-copy{max-width:70%}.case,.feature{gap:32px}.cuebar button{font-size:13px}}

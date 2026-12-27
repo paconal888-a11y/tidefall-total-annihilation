@@ -55,7 +55,6 @@
   });
   function reveal(){
     if(location.hash==='#lab')$('#lab details').open=true;
-    if(location.hash==='#manual')$('#manual').open=true;
     if(location.hash==='#test-group'||location.hash==='#test-factory'){
       selectCase(location.hash==='#test-group'?1:0);
       requestAnimationFrame(()=>$('#compare').scrollIntoView());

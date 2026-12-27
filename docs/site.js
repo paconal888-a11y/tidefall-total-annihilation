@@ -125,14 +125,14 @@ share.addEventListener('click', async () => {
 const invites = $('#invite');
 if (invites) {
   const page = $('link[rel="canonical"]').href;
-  const title = 'Tidefall 2.8H12 · Total Annihilation';
+  const title = 'Tidefall 3.0 · Total Annihilation';
   const texts = {
     game: tr(
-      '타이드폴의 새 소개 영상 On My Mark를 보세요. H16 개발판으로 촬영했습니다. 2.8H12 공개 시험판에서 육해공 합동 공격과 광역 방어막을 써 볼 수 있습니다. Windows x64, 원작 TA와 두 확장팩이 필요합니다.',
-      'Watch On My Mark, filmed in Tidefall H16. Try joint strikes and area shields in the free 2.8H12 preview. Requires Windows x64, Total Annihilation and both expansions.'),
+      '타이드폴 3.0에서 전차와 건십, 함대의 공격 시점을 맞춰 보세요. 원작 유닛만으로 새 규칙을 즐기거나 추가 전장 16곳과 기함을 선택할 수 있습니다. Windows x64, 토탈 어나이얼레이션과 두 확장팩, 공식 TA Reborn 자료가 필요합니다.',
+      'Try Tidefall 3.0. Coordinate tanks, gunships and ships in 3D. Use the original roster or add 16 maps and two flagships. Requires Windows x64, Total Annihilation with both expansions and official TA Reborn files.'),
     lan: tr(
-      '타이드폴 2.8H12에서 한 팀으로 컴퓨터 둘을 상대해 볼까요? 같은 네트워크의 Windows x64 PC 두 대와 각자 가진 토탈 어나이얼레이션과 확장팩이 필요합니다. LAN은 실험 단계이며 실제 두 PC에서의 경기는 아직 미검증입니다.',
-      'Want to team up against two AIs in Tidefall 2.8H12? We need two Windows x64 PCs on the same network, each with Total Annihilation and its expansions. LAN co-op is experimental and unverified across two physical PCs.')
+      '타이드폴 3.0에서 한 팀으로 컴퓨터 둘을 상대해 볼까요? 같은 네트워크의 Windows x64 PC 두 대와 각자 가진 토탈 어나이얼레이션과 확장팩이 필요합니다. LAN은 실험 단계이며 실제 두 PC에서의 경기는 아직 미검증입니다.',
+      'Want to team up against two AIs in Tidefall 3.0? We need two Windows x64 PCs on the same network, each with Total Annihilation and its expansions. LAN co-op is experimental and unverified across two physical PCs.')
   };
   invites.hidden = false;
   const status = invites.querySelector('p');
@@ -166,7 +166,7 @@ if (invites) {
 }
 
 const archives = [
-  {name:'Tidefall 2.8H12',bytes:191080625,sha:'fd6c4fc5ed9868b8170420c2cb19bb53b45095cf610f09844e42f1d22b9c67ea'},
+  {name:'Tidefall 3.0',bytes:169473344,sha:'2d85f9912a9735877ea700feac555ffb4199e8ff3118ec28030add94bdc5f978'},
   {name:'TA Reborn 1.1.6',bytes:317084209,sha:'8673f2ab8b2748e7554e1211cfe3c8b106073af99245b85d78f903087589bc95'}
 ];
 const file = $('#archive');
