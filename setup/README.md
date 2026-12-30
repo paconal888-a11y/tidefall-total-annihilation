@@ -1,3 +1,5 @@
+> Archived setup helper. For 3.1, use the launcher in the [Windows ZIP](../README.md#install).
+
 # Tidefall Setup · Windows x64 · 2.8H12
 
 [한국어 설치 안내](https://github.com/paconal888-a11y/tidefall-total-annihilation/blob/v2.8.0-h12/README.ko.md#설치) · [English instructions](https://github.com/paconal888-a11y/tidefall-total-annihilation/blob/v2.8.0-h12/README.md#install) · [오프라인 검사 절차 / Offline checks](qa-report.md)

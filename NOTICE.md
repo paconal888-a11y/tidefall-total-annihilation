@@ -1,6 +1,6 @@
-# Tidefall 3.0 · Notices / 배포 고지
+# Tidefall 3.1.0 · Notices / 배포 고지
 
-2026-12-27 · Unofficial modified version · 비공식 수정판
+2026-12-30 · Unofficial modified version · 비공식 수정판
 
 ## Engine and launcher
 
@@ -8,9 +8,11 @@ The engine is a modified version of [TA Reborn v1.1.4](https://github.com/Jared-
 
 The modified engine and launcher are free software under the GNU General Public License, version 3 or, at your option, any later version. They are supplied without warranty. See the [licence](LICENSE) and dependency notices in the download.
 
-- [Tidefall-3.0-engine-source.zip](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v3.0.0/Tidefall-3.0-engine-source.zip) contains the corresponding engine source, locked dependencies, change lists and a bilingual build guide. GitHub’s automatic source archives cover this repository only.
-- [Tidefall-3.0-Windows-x64.zip](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v3.0.0/Tidefall-3.0-Windows-x64.zip) includes the launcher source and `build.cmd` in `Tidefall\launch`. Rebuild it on Windows x64 with .NET Framework 4.8. The 3.0 launcher uses separate profiles and disables update checks. The previous setup helper is for older releases only.
-- [SHA256SUMS.txt](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v3.0.0/SHA256SUMS.txt) lists the checksums for both archives.
+- [Tidefall-3.1-engine-source.zip](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v3.1.0/Tidefall-3.1-engine-source.zip) contains the corresponding engine source, locked dependencies, change lists and a bilingual build guide. GitHub’s automatic source archives cover this repository only.
+- [Tidefall-3.1-Windows-x64.zip](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v3.1.0/Tidefall-3.1-Windows-x64.zip) includes the launcher source and `build.cmd` in `Tidefall\launch`. Rebuild it on Windows x64 with .NET Framework 4.8. The 3.1 launcher uses separate profiles and disables update checks. The previous setup helper is for older releases only.
+- [SHA256SUMS.txt](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v3.1.0/SHA256SUMS.txt) lists the checksums for both archives.
+
+[3.0 archive · 이전 배포본](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/v3.0.0) · [Windows ZIP](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v3.0.0/Tidefall-3.0-Windows-x64.zip) · [Engine source](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v3.0.0/Tidefall-3.0-engine-source.zip) · [SHA-256](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v3.0.0/SHA256SUMS.txt)
 
 ## Game data and media
 

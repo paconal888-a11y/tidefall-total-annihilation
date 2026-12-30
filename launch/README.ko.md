@@ -1,3 +1,5 @@
+> 이전 버전 기록입니다. [3.1 설치 방법](../README.ko.md#설치)을 따라 Windows ZIP에 포함된 실행기를 사용하세요.
+
 # 타이드폴 2.8H12
 
 보유한 Total Annihilation 설치본을 읽어 TA Reborn 1.1.4 기반의 3D 엔진으로 플레이합니다. Windows x64용 비공식 커뮤니티 배포판입니다.

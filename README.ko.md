@@ -1,12 +1,22 @@
-# 토탈 어나이얼레이션 타이드폴 3.0
+# 토탈 어나이얼레이션 타이드폴 3.1.0
 
 **Windows x64 · 한국어 및 영어**　[English](README.md) · [게임 소개](https://paconal888-a11y.github.io/tidefall-total-annihilation/ko.html) · [ModDB](https://www.moddb.com/mods/tidefall)
 
-[**타이드폴 3.0 Windows판 다운로드**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v3.0.0/Tidefall-3.0-Windows-x64.zip) · [설치 방법](#설치) · [변경점](변경점.md) · [SHA-256](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v3.0.0/SHA256SUMS.txt)
+[**타이드폴 3.1 Windows판 다운로드**](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v3.1.0/Tidefall-3.1-Windows-x64.zip) · [설치 방법](#설치) · [변경점](변경점.md) · [SHA-256](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v3.1.0/SHA256SUMS.txt)
 
 타이드폴은 보유한 **토탈 어나이얼레이션**의 유닛과 전장을 3D로 불러와 자유롭게 시점을 바꾸며 전투를 지휘하는 비공식 팬 프로젝트입니다. 원작 유닛만으로 새 전투 규칙을 경험하거나 전장 16개와 양 진영의 기함, 광역 방어막을 함께 즐길 수 있습니다. 원작 자료를 읽는 3D 엔진과 자유 시점은 [TA Reborn 개발진](https://github.com/Jared-woodruff/TA-Reborn)이 만들었습니다. 타이드폴은 이 엔진을 바탕으로 전투 규칙과 작전 명령, 스커미시 AI를 개발했습니다.
 
-## 3.0에서 달라진 전투
+## 3.1에서 달라진 상륙전
+
+적 수송선이 해안에 닿았습니다. 상륙 지점에 방어 병력을 몰아넣기 전에 수평선 너머의 호위함과 접근하는 항공기도 확인하세요.
+
+- **화력 지원**　해안에서 공격을 받은 AI 상륙군은 주변 함대와 출격 가능한 항공기에 지원을 요청합니다.
+- **해안에서 기지까지**　호버 수송선은 탑승 병력이 육지로 이동할 수 있는 곳을 찾아 내립니다. 해안에서 교전을 마친 부대는 정찰로 확인한 적 공장이나 발전소를 향해 다시 진격할 수 있습니다.
+- **후속 부대**　AI는 건물을 배치할 때 공장을 빠져나올 길과 함선이 바다로 나갈 길을 확인합니다. 대규모 부대의 이동 경로를 계산할 때 같은 지형을 반복해서 확인하는 작업도 줄였습니다.
+
+3.0과 같은 전장과 유닛을 사용합니다. 공개판에 개인용 모드나 저장 파일은 들어 있지 않습니다.
+
+## 전투 조작
 
 체력이 충분한 중전차가 갑자기 사격을 멈춘다면 어느 부위에 피격됐는지 살펴보세요.
 
@@ -16,26 +26,26 @@
 
 [![타이드폴 3.0 한국어판 돌파 공격 훈련 화면](docs/media/breach-30-ko.png)](#첫-작전)
 
-*돌파 공격 훈련 · TA Reborn 1.1.6 자료를 사용한 타이드폴 3.0 공개판 화면.*
+*이전 화면 · 돌파 공격 훈련 · TA Reborn 1.1.6 자료를 사용한 타이드폴 3.0 공개판 화면.*
 
 ## 설치
 
 Windows x64, .NET Framework 4.8, TA Reborn을 구동할 수 있는 그래픽 카드와 **토탈 어나이얼레이션 원작 및 확장팩 두 편**이 필요합니다. 원작과 Reborn, 타이드폴은 각각 다른 폴더에 설치하세요. 기존 Escalation 설치는 그대로 두셔도 됩니다.
 
-1. 원작과 확장팩을 설치합니다. 실행기가 경로를 물으면 `totala1.hpi`와 `totala2.hpi`가 있는 원작 폴더를 선택하세요.
+1. 원작과 두 확장팩 The Core Contingency, Battle Tactics을 설치합니다. 실행기가 경로를 물으면 `totala1.hpi`와 `totala2.hpi`가 있는 원작 폴더를 선택하세요.
 2. [공식 TA Reborn 1.1.6 Windows판](https://github.com/Jared-woodruff/TA-Reborn/releases/download/v1.1.6/TA-Reborn-1.1.6-windows-x64.zip)을 별도 폴더에 풉니다. `ta-reborn.exe`와 `assets`가 들어 있는 폴더를 유지하세요. 기존에 공식 1.1.4를 설치했다면 그 폴더도 쓸 수 있습니다.
-3. [Tidefall-3.0-Windows-x64.zip](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v3.0.0/Tidefall-3.0-Windows-x64.zip)을 쓰기 권한이 있는 새 폴더에 풉니다. `Tidefall\launch\Tidefall.exe`를 열고 경로가 비어 있으면 위의 두 폴더를 지정합니다.
+3. [Tidefall-3.1-Windows-x64.zip](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v3.1.0/Tidefall-3.1-Windows-x64.zip)을 쓰기 권한이 있는 새 폴더에 풉니다. `Tidefall\launch\Tidefall.exe`를 열고 경로가 비어 있으면 위의 두 폴더를 지정합니다.
 4. **파일 검사**를 누른 뒤 원하는 모드를 고르고 **스커미시**를 엽니다. 첫 실행 때 그래픽 드라이버가 셰이더를 준비하는 데 몇 분이 걸릴 수 있습니다.
 
-이 배포본은 코드 서명이 없으며 관리자 권한 없이 실행할 수 있습니다. 기존 설치 도우미 **Tidefall-Setup.exe**는 구버전 전용입니다. 3.0은 위의 Windows용 ZIP으로 설치하세요.
+이 배포본은 코드 서명이 없으며 관리자 권한 없이 실행할 수 있습니다. 기존 설치 도우미 **Tidefall-Setup.exe**는 구버전 전용입니다. 3.1은 위의 Windows용 ZIP으로 설치하세요.
 
 | 실행기에서 선택 | 유닛과 전장 | 전투 규칙 |
 | --- | --- | --- |
-| **원본 유닛** | 원작 유닛과 전장 | 타이드폴 3.0 |
-| **타이드폴** | 전장 16개와 기함, 도크, 광역 방어막 각 2종 추가 | 타이드폴 3.0 |
+| **원본 유닛** | 원작 유닛과 전장 | 타이드폴 3.1 |
+| **타이드폴** | 전장 16개와 기함, 도크, 광역 방어막 각 2종 추가 | 타이드폴 3.1 |
 | **TA 원본** | 원작 유닛과 전장 | 같은 엔진에서 추가 모드 없이 실행 |
 
-새 스커미시로 시작하세요. 설정과 저장은 `%LOCALAPPDATA%\Tidefall\Public30` 아래에 모드별로 나뉩니다. 구버전에서 저장한 게임과 리플레이는 해당 버전으로 여세요.
+새 스커미시로 시작하세요. 설정과 저장은 `%LOCALAPPDATA%\Tidefall\Public31` 아래에 모드별로 나뉩니다. 구버전에서 저장한 게임과 리플레이는 해당 버전으로 여세요. [3.0 배포 기록](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/tag/v3.0.0)
 
 ## 첫 작전
 
@@ -58,7 +68,7 @@ Windows x64, .NET Framework 4.8, TA Reborn을 구동할 수 있는 그래픽 카
 
 ## 시험 범위와 의견 보내기
 
-Windows PC 한 대에서 공식 1.1.6 자료로 세 가지 모드와 두 가지 훈련을 확인했습니다. 공식 1.1.4 자료로는 원본 유닛에 타이드폴 규칙을 적용한 교전 한 장면을 확인했습니다. **LAN은 실험 기능입니다.** 서로 다른 PC 사이의 경기는 검증하지 못했습니다. 게임 버전, 설치 자료, 전장과 설정을 맞춰 주세요. 협동전은 시작 위치가 네 곳 이상인 전장을 선택하세요.
+게임을 실행하지 않고 3.1의 전투 시뮬레이션과 경로 탐색을 별도로 시험했습니다. 실제 게임 화면과 소리, 플레이 중 프레임은 확인하지 않았습니다. **LAN은 실험 기능입니다.** 서로 다른 두 PC의 연결과 플레이는 아직 검증하지 않았습니다. 게임 버전, 설치 자료, 전장과 설정을 맞춰 주세요. 협동전은 시작 위치가 네 곳 이상인 전장을 선택하세요.
 
 [문제 제보](https://github.com/paconal888-a11y/tidefall-total-annihilation/issues) · [플레이 후기](https://github.com/paconal888-a11y/tidefall-total-annihilation/discussions/1). 전장 이름과 진영, 모드, 언어, 문제가 발생한 순서를 남겨 주세요. 공개 게시판에는 개인 경로와 로그, 게임 파일을 올리지 마세요.
 
@@ -70,7 +80,7 @@ Windows PC 한 대에서 공식 1.1.6 자료로 세 가지 모드와 두 가지 
 
 ## 소스와 출처
 
-[엔진 소스 및 빌드 안내](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v3.0.0/Tidefall-3.0-engine-source.zip) · [라이선스](LICENSE) · [출처와 배포 고지](NOTICE.md)
+[엔진 소스 및 빌드 안내](https://github.com/paconal888-a11y/tidefall-total-annihilation/releases/download/v3.1.0/Tidefall-3.1-engine-source.zip) · [라이선스](LICENSE) · [출처와 배포 고지](NOTICE.md)
 
 엔진을 다시 빌드하려면 의존성이 포함된 별도 엔진 소스 ZIP을 받으세요. 실행기 소스는 Windows ZIP의 `Tidefall\launch`에 있습니다. GitHub 자동 생성 소스 압축에는 이 저장소의 파일만 들어 있습니다.
 
